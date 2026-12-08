@@ -6,7 +6,13 @@
  "missed": {},
  "paused": false,
  "posted": {},
- "previewed": {},
+ "previewed": {
+  "tue-coming-soon": {
+   "at": "2026-12-08T17:59:21+05:30",
+   "hash": "1aa06a7dca607109",
+   "message_id": 4
+  }
+ },
  "reminded": {},
  "telegram_offset": 849049932,
  "token": {}
