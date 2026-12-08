@@ -164,6 +164,9 @@ class Instagram:
             clock.sleep(15 * (attempt + 1))
         raise last
 
+    def container_status(self, container_id):
+        return self._call("GET", container_id, {"fields": "status_code"}).get("status_code")
+
     # ---- reading back ----
     def media_info(self, media_id):
         return self._call("GET", media_id, {"fields": "id,permalink,media_type,media_product_type,timestamp"})

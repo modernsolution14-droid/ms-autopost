@@ -222,6 +222,22 @@ class Agent:
                 self.state.save(f"remind {it.id}")
 
     # ------------------------------------------------------------------ posting
+    def repeats(self):
+        """Items that would put the same thing on Instagram twice: the same files, or the same feed caption,
+        as another item in the schedule (posted or not). Those are never previewed or posted."""
+        out = {}
+        for it in self.items:
+            if self.done(it):
+                continue
+            for o in self.items:
+                if o.id == it.id:
+                    continue
+                if list(o.media) == list(it.media):
+                    out[it.id] = f"same files as '{o.title or o.id}' ({clock.fmt(o.when)}), so it would post the same thing twice"
+                elif it.feed and o.feed and (it.caption or "").strip() and (it.caption or "").strip() == (o.caption or "").strip():
+                    out[it.id] = f"same caption as '{o.title or o.id}' ({clock.fmt(o.when)}), so it would look like a repeat"
+        return out
+
     def due_items(self):
         hi = clock.now() + timedelta(minutes=LOOKAHEAD_MIN)
         return [i for i in self.items if not self.done(i) and i.when <= hi]
@@ -300,7 +316,44 @@ class Agent:
         print(f"{it.id}: already on Instagram ({info.get('permalink')}), not posting again")
         return True
 
+    def resolve_pending(self, it):
+        """A run wrote 'publishing' for this item but never recorded the result (crash, lost reply, failed save).
+        Asks Instagram whether that container went live. Returns True if the item must not be published now."""
+        pend = self.state["publishing"].get(it.id)
+        if not pend:
+            return False
+        try:
+            status = self.ig.container_status(pend["container"])
+        except IGError as e:
+            print(f"{it.id}: can't check the earlier publish ({e}); not posting this run")
+            return True                              # unknown: never risk a second post
+        if status == "PUBLISHED":
+            try:
+                since = datetime.fromisoformat(pend["at"])
+            except (KeyError, ValueError):
+                since = it.when
+            found = self.already_live(it, since)
+            info = {}
+            if found:
+                try:
+                    info = self.ig.media_info(found["id"])
+                except IGError:
+                    info = {"id": found["id"]}
+            self.state["posted"][it.id] = {"media_id": found["id"] if found else None, "permalink": info.get("permalink"),
+                                           "at": pend.get("at"), "late_min": 0, "recovered": True}
+            self.state["publishing"].pop(it.id, None)
+            self.state.save(f"posted {it.id} (confirmed)")
+            link = f"\n{info['permalink']}" if info.get("permalink") else ""
+            self.alert(f"✅ <b>Live</b> (confirmed after a lost reply, not posted again)\n{self.header(it)}{link}")
+            return True
+        self.state["publishing"].pop(it.id, None)    # FINISHED / IN_PROGRESS / EXPIRED / ERROR: never went live
+        self.state.save(f"cleared unfinished publish {it.id}")
+        return False
+
     def post(self, it):
+        self.state.sync()
+        if self.done(it) or self.resolve_pending(it):
+            return
         now = clock.now()
         if now > it.when + timedelta(minutes=GRACE_MIN):
             held = it.id in self.state["holds"]
@@ -324,9 +377,6 @@ class Agent:
         if self.base_url is None:
             self.alert("❌ Media URL unknown (MEDIA_BASE_URL / GitHub Pages). Nothing posted.")
             return
-        self.state.sync()                            # never act on an old copy of the records
-        if self.done(it):
-            return
         if self.live_copy(it):
             return
         bad = self.check_urls(it)
@@ -347,6 +397,12 @@ class Agent:
         if not self.approved(it) or self.state["paused"]:
             self.alert(f"⏸ Not posted (held or paused at the last moment): {esc(it.title or it.id)}")
             return
+        self.state["publishing"][it.id] = {"container": cid, "at": clock.now().isoformat(timespec="seconds")}
+        if not self.state.save(f"publishing {it.id}"):
+            self.state["publishing"].pop(it.id, None)
+            self.alert(f"⚠️ <b>Not posted yet:</b> I couldn't save my records, so I won't risk a double post. "
+                       f"Trying again on the next run.\n{self.header(it)}")
+            return
         try:
             media_id = self.ig.publish(cid)
         except IGError as e:
@@ -363,6 +419,7 @@ class Agent:
         self.state["posted"][it.id] = {"media_id": media_id, "permalink": info.get("permalink"),
                                        "at": clock.now().isoformat(timespec="seconds"), "late_min": late}
         self.state["failed"].pop(it.id, None)
+        self.state["publishing"].pop(it.id, None)
         self.state.save(f"posted {it.id}")
         link = f"\n{info['permalink']}" if info.get("permalink") else ""
         if self.ig.dropped:
@@ -444,7 +501,11 @@ class Agent:
         self.read_telegram()
         if self.ig:
             self.refresh_token()
-        report = preflight.check([i for i in self.items if not self.done(i)])
+        for iid in [k for k in self.state["publishing"] if k in self.state["posted"]]:
+            self.state["publishing"].pop(iid, None)
+        report = dict(preflight.check([i for i in self.items if not self.done(i)]))
+        for iid, why in self.repeats().items():
+            report.setdefault(iid, {"errors": [], "warnings": []})["errors"].append(why)
         blocked = {iid for iid, r in report.items() if r["errors"]}
         for iid in blocked:
             it = self.by_id[iid]

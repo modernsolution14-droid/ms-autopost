@@ -59,3 +59,16 @@ Messages you get: previews, the evening summary, "⚠️ Not approved yet" remin
 - `media/`: the files (public through GitHub Pages)
 - `state/state.json`: approvals and what's been posted (written by the bot; don't edit)
 - `autopost/`: the code · `tests/test_agent.py`: a full simulated week (`python tests/test_agent.py`)
+
+## It never posts the same thing twice
+
+Every run, in this order:
+
+1. **Fresh records.** The run checks out the newest `state/state.json` (not the copy from when it was queued), and pulls it again right before posting.
+2. **Already posted?** Anything in `posted` is skipped. When two runs save at once, their records are merged; a "posted" record can never be overwritten or lost.
+3. **Already on Instagram?** For posts and reels, the bot looks at your latest posts. If one with the same caption is already there, it records that post instead of publishing.
+4. **Intent first.** Before pressing publish, the bot saves "publishing X with container Y". If anything goes wrong after that (lost reply, crash, failed save), the next run asks Instagram whether container Y went live and only records it. This also covers stories, which have no caption to match. If the bot can't save that note, it doesn't publish.
+5. **No repeats in the schedule.** An item with the same files, or the same feed caption, as another item is blocked before it's even previewed, with a Telegram alert.
+6. **Your approval.** Only what you approved, in the version you saw, is posted.
+
+To remove a duplicate that slipped through: Actions → autopost → Run workflow → `delete`, with its media ID. The bot refuses to delete the copy its records say should stay. Deleting needs the delete permission on the access key; without it, delete the post in the Instagram app.

@@ -20,6 +20,7 @@ DEFAULT = {
     "posted": {},         # id -> {"media_id", "permalink", "at", "late_min"}
     "failed": {},         # id -> {"error", "at", "attempts"}
     "missed": {},         # id -> {"at"}
+    "publishing": {},     # id -> {"container", "at"}: written BEFORE publishing, so a lost reply can be checked
     "removed": {},        # media_id -> {"permalink", "at", "why"}  (duplicates deleted from Instagram)
     "digests": {},        # "YYYY-MM-DD" -> {"message_id", "at"}
     "token": {},          # {"refreshed_at", "expires_at", "alerted_on"}
@@ -67,12 +68,15 @@ class State(dict):
             self._absorb(merge(remote, dict(self)))
 
     def save(self, message=None):
+        """Writes the state (and on GitHub commits and pushes it). Returns False only if the push failed."""
         STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
         STATE_FILE.write_text(_dump(self))
         if message and in_ci():
-            merged = commit(message)
+            pushed, merged = commit(message)
             if merged is not None:
                 self._absorb(merged)
+            return pushed
+        return True
 
 
 def _git(*args):
@@ -95,15 +99,16 @@ def _remote():
 
 def commit(message):
     """Commits and pushes the state. If GitHub has a newer copy, merges the two and pushes the result.
-    Returns the merged state when a merge happened, so the running agent can see what the other run did."""
+    Returns (pushed, merged): merged is the merged state when a merge happened, so the running agent can see
+    what the other run did."""
     rel, merged = _rel(), None
     _git("add", rel)
     if _git("diff", "--cached", "--quiet").returncode == 0:
-        return None
+        return True, None
     _git("commit", "-q", "-m", f"autopost: {message} [skip ci]")
     for _ in range(5):
         if _git("push", "-q", "origin", "HEAD:main").returncode == 0:
-            return merged
+            return True, merged
         remote = _remote()
         if remote is None:
             continue
@@ -113,4 +118,4 @@ def commit(message):
         _git("add", rel)
         _git("commit", "-q", "-m", f"autopost: {message} [skip ci]")
     print("WARNING: could not push state; it will be retried on the next run")
-    return merged
+    return False, merged

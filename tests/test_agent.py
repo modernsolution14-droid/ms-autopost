@@ -250,6 +250,33 @@ s2["previewed"][it2.id] = {"hash": "old-version", "message_id": 1, "at": "x"}
 msg = a2.apply("ap", it2.id)
 ok("out of date" in msg and it2.id not in s2["approvals"], "refused: you can't approve something you haven't seen")
 
+print("A lost reply after publishing a story (no caption to match)")
+story = next(x for x in ig_server.published if x["p"].get("media_type") == "STORIES")
+sid = next(k for k, v in st["posted"].items() if v["media_id"] == story["mid"])
+s3 = State(_json.loads(_json.dumps(st)))
+s3["posted"].pop(sid)
+s3["publishing"][sid] = {"container": story["cid"], "at": story["at"].isoformat(timespec="seconds")}
+it3 = next(i for i in load() if i.id == sid)
+before = len(ig_server.published)
+NOW[0] = it3.when + timedelta(minutes=5)
+Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=load(), state=s3, base_url="https://x.github.io/ms-autopost/").tick()
+ok(len(ig_server.published) == before and s3["posted"][sid].get("recovered") and sid not in s3["publishing"],
+   "story already live: confirmed from Instagram, not posted again")
+
+print("Same thing scheduled twice")
+import copy
+items4 = load()
+twin = copy.copy(next(i for i in items4 if i.id == "sat-howwework-reel"))
+twin.id = "sun-howwework-again"; twin.when = twin.when + timedelta(days=1)
+items4.append(twin)
+s4 = State(_json.loads(_json.dumps(st))); s4["missed"].pop("sat-howwework-reel", None); s4["previewed"].pop("sat-howwework-reel", None)
+n = len(tg.sent); before = len(ig_server.published)
+at(12, 18, 0)
+a4 = Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=items4, state=s4, base_url="https://x.github.io/ms-autopost/")
+a4.tick()
+ok("sun-howwework-again" not in s4["previewed"] and any("same files as" in t for t in tg.texts(n)),
+   "a repeat is blocked before it is even previewed, with an alert")
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):
