@@ -2,8 +2,8 @@ name: autopost
 
 on:
   schedule:
-    # every 10 minutes from 6:34 AM to 12:24 AM India time (cron is in UTC)
-    - cron: "4,14,24,34,44,54 1-18 * * *"
+    # every 10 minutes from 6:33 AM to 12:23 AM India time (cron is in UTC)
+    - cron: "3,13,23,33,43,53 1-18 * * *"
   workflow_dispatch:
     inputs:
       action:
