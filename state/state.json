@@ -19,6 +19,14 @@
   "wed-5kaam-teaser-story": {
    "at": "2026-12-08T21:00:37+05:30",
    "hash": "4b00fef1d4325737"
+  },
+  "wed-am-tip-catalogue": {
+   "at": "2026-12-08T22:50:28+05:30",
+   "hash": "2b1c1f8860620b29"
+  },
+  "wed-pm-myth-bot": {
+   "at": "2026-12-08T22:50:27+05:30",
+   "hash": "5f437aa5898a6fa1"
   }
  },
  "digests": {
@@ -112,6 +120,6 @@
   "tue-intro-carousel": "80fbc6d16a1e6932"
  },
  "removed": {},
- "telegram_offset": 849049956,
+ "telegram_offset": 849049960,
  "token": {}
 }
