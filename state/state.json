@@ -76,7 +76,9 @@
    "message_id": 24
   }
  },
- "reminded": {},
+ "reminded": {
+  "tue-intro-carousel": "80fbc6d16a1e6932"
+ },
  "telegram_offset": 849049947,
  "token": {}
 }
