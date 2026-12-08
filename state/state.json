@@ -1,6 +1,11 @@
 {
  "approvals": {},
- "digests": {},
+ "digests": {
+  "2026-12-08": {
+   "at": "2026-12-08T17:59:43+05:30",
+   "message_id": 27
+  }
+ },
  "failed": {},
  "holds": {},
  "missed": {},
