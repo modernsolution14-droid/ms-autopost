@@ -1,16 +1,20 @@
 {
  "approvals": {
   "tue-case-study-carousel": {
-   "at": "2026-12-08T19:50:38+05:30",
-   "hash": "9805c9a604b08a4e"
+   "at": "2026-12-08T21:09:47+05:30",
+   "hash": "0cdc2bb7d585acab"
   },
   "tue-coming-soon": {
    "at": "2026-12-08T18:03:04+05:30",
    "hash": "1aa06a7dca607109"
   },
   "tue-intro-carousel": {
-   "at": "2026-12-08T19:50:38+05:30",
-   "hash": "23ac3dab03af2f6a"
+   "at": "2026-12-08T21:09:46+05:30",
+   "hash": "80fbc6d16a1e6932"
+  },
+  "wed-5kaam-reel": {
+   "at": "2026-12-08T21:09:45+05:30",
+   "hash": "aabf52d179b4608a"
   },
   "wed-5kaam-teaser-story": {
    "at": "2026-12-08T21:00:37+05:30",
@@ -84,6 +88,6 @@
   "tue-case-study-carousel": "0cdc2bb7d585acab",
   "tue-intro-carousel": "80fbc6d16a1e6932"
  },
- "telegram_offset": 849049950,
+ "telegram_offset": 849049956,
  "token": {}
 }
