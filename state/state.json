@@ -1,5 +1,14 @@
 {
- "approvals": {},
+ "approvals": {
+  "tue-coming-soon": {
+   "at": "2026-12-08T18:03:04+05:30",
+   "hash": "1aa06a7dca607109"
+  },
+  "tue-intro-carousel": {
+   "at": "2026-12-08T18:03:04+05:30",
+   "hash": "23ac3dab03af2f6a"
+  }
+ },
  "digests": {
   "2026-12-08": {
    "at": "2026-12-08T17:59:43+05:30",
@@ -57,6 +66,6 @@
   }
  },
  "reminded": {},
- "telegram_offset": 849049932,
+ "telegram_offset": 849049935,
  "token": {}
 }
