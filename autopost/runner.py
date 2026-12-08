@@ -281,6 +281,25 @@ class Agent:
                     return m
         return None
 
+    def live_copy(self, it):
+        """Second guard against double posting: if a feed post with this caption already went out around
+        its time, records that post instead of publishing again. (Stories have no caption to match, so for
+        them the state sync is the guard.)"""
+        if it.type == "story" or not (it.caption or "").strip():
+            return False
+        found = self.already_live(it, it.when - timedelta(hours=3))
+        if not found:
+            return False
+        try:
+            info = self.ig.media_info(found["id"])
+        except IGError:
+            info = {"id": found["id"]}
+        self.state["posted"][it.id] = {"media_id": found["id"], "permalink": info.get("permalink"),
+                                       "at": found.get("timestamp"), "late_min": 0, "found_live": True}
+        self.state.save(f"already live {it.id}")
+        print(f"{it.id}: already on Instagram ({info.get('permalink')}), not posting again")
+        return True
+
     def post(self, it):
         now = clock.now()
         if now > it.when + timedelta(minutes=GRACE_MIN):
@@ -305,6 +324,11 @@ class Agent:
         if self.base_url is None:
             self.alert("❌ Media URL unknown (MEDIA_BASE_URL / GitHub Pages). Nothing posted.")
             return
+        self.state.sync()                            # never act on an old copy of the records
+        if self.done(it):
+            return
+        if self.live_copy(it):
+            return
         bad = self.check_urls(it)
         if bad:
             self.fail(it, "files not reachable on GitHub Pages: " + "; ".join(bad))
@@ -317,6 +341,9 @@ class Agent:
             return
         clock.sleep_until(it.when)
         self.read_telegram()                         # a last-second Hold still wins
+        self.state.sync()
+        if self.done(it) or self.live_copy(it):
+            return
         if not self.approved(it) or self.state["paused"]:
             self.alert(f"⏸ Not posted (held or paused at the last moment): {esc(it.title or it.id)}")
             return

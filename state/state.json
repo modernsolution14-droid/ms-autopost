@@ -41,10 +41,10 @@
  "paused": false,
  "posted": {
   "tue-case-study-carousel": {
-   "at": "2026-12-08T21:23:20+05:30",
-   "late_min": 3,
-   "media_id": "18098996837170484",
-   "permalink": "https://www.instagram.com/p/DgsXs-kHF0R/"
+   "at": "2026-12-08T21:20:06+05:30",
+   "late_min": 0,
+   "media_id": "18107102537652601",
+   "permalink": "https://www.instagram.com/p/DgsWVZhD8lK/"
   },
   "tue-coming-soon": {
    "at": "2026-12-08T18:03:25+05:30",
@@ -53,10 +53,10 @@
    "permalink": "https://www.instagram.com/stories/modernsolutionhq/4047613808633433328"
   },
   "tue-intro-carousel": {
-   "at": "2026-12-08T21:21:58+05:30",
-   "late_min": 21,
-   "media_id": "18137556256794508",
-   "permalink": "https://www.instagram.com/p/DgsXkbQHN1N/"
+   "at": "2026-12-08T21:10:31+05:30",
+   "late_min": 10,
+   "media_id": "18148824370609465",
+   "permalink": "https://www.instagram.com/p/DgsWQOzpQr2/"
   }
  },
  "previewed": {
@@ -100,6 +100,7 @@
   "tue-case-study-carousel": "0cdc2bb7d585acab",
   "tue-intro-carousel": "80fbc6d16a1e6932"
  },
+ "removed": {},
  "telegram_offset": 849049956,
  "token": {}
 }

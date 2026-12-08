@@ -223,6 +223,33 @@ igc = Instagram("TOKEN", "178414"); cid = igc.create_video("https://x/r.mp4", "R
 ok(cid and igc.dropped == ["share_to_feed"] and "cover_url" in ig_server.containers[cid]["p"], "retried without share_to_feed, kept the cover")
 ig_server.reject_share = False
 
+print("A run with an old copy of the records (the 8 Dec double post)")
+import json as _json
+stale = State(_json.loads(_json.dumps(st)))
+stale["posted"].pop("thu-orders-reel")
+before = len(ig_server.published)
+at(10, 19, 1)
+Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=load(), state=stale, base_url="https://x.github.io/ms-autopost/").tick()
+ok(len(ig_server.published) == before, "old records: the reel already on Instagram is not posted again")
+ok(stale["posted"]["thu-orders-reel"].get("found_live") and
+   stale["posted"]["thu-orders-reel"]["media_id"] == st["posted"]["thu-orders-reel"]["media_id"], "records the live post instead")
+
+print("Merging two copies of the records")
+from autopost.state import merge
+m = merge({"posted": {"a": {"media_id": "m1"}}, "approvals": {"x": 1}, "telegram_offset": 9},
+          {"posted": {"a": {"media_id": "m2"}, "b": {"media_id": "m3"}}, "approvals": {"y": 2}, "telegram_offset": 7})
+ok(m["posted"]["a"]["media_id"] == "m1" and m["posted"]["b"]["media_id"] == "m3", "first record of a post wins, nothing lost")
+ok(m["approvals"] == {"x": 1, "y": 2} and m["telegram_offset"] == 9, "approvals combined, Telegram position never goes back")
+
+print("Approve tapped on an out-of-date preview")
+s2 = State(_json.loads(_json.dumps(st)))
+a2 = Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=load(), state=s2, base_url="https://x.github.io/ms-autopost/")
+it2 = next(i for i in a2.items if not a2.done(i)) if any(not a2.done(i) for i in a2.items) else a2.items[-1]
+s2["posted"].pop(it2.id, None); s2["missed"].pop(it2.id, None); s2["approvals"].pop(it2.id, None)
+s2["previewed"][it2.id] = {"hash": "old-version", "message_id": 1, "at": "x"}
+msg = a2.apply("ap", it2.id)
+ok("out of date" in msg and it2.id not in s2["approvals"], "refused: you can't approve something you haven't seen")
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):

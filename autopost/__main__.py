@@ -4,6 +4,8 @@
   digest   send previews for everything in the next 48 hours, with approve buttons, right now
   test     check every connection and say hello on Telegram (run this once after setup)
   status   send the status to Telegram
+  delete   delete the posts whose media IDs are in DELETE_IDS (duplicates); refuses any post the
+           records say is the real one
   check    check every file and caption against Instagram's rules (no network)
   plan     print the schedule
 """
@@ -94,6 +96,43 @@ def action_test():
     return 0 if ok else 1
 
 
+def action_delete():
+    """Removes duplicate posts. Only touches the IDs it is given, and never one the records say is the post
+    that should stay up."""
+    from .instagram import IGError
+    from .runner import esc
+    ids = [x for x in (env("DELETE_IDS") or "").replace(" ", ",").split(",") if x.strip()]
+    if not ids:
+        print("Give the media IDs to delete in the media_ids box."); return 2
+    a = make_agent()
+    a.state.sync()
+    keep = {p.get("media_id") for p in a.state["posted"].values()}
+    lines, ok = [], True
+    for mid in ids:
+        mid = mid.strip()
+        if mid in keep:
+            print(f"✗ {mid} is the post that should stay up. Not deleting it."); ok = False; continue
+        try:
+            info = a.ig.media_info(mid)
+        except IGError as e:
+            print(f"✗ {mid}: can't read it ({e}). Already deleted?"); ok = False; continue
+        link = info.get("permalink") or mid
+        try:
+            a.ig.delete_media(mid)
+        except IGError as e:
+            print(f"✗ {link}: Instagram refused the delete: {e}"); ok = False
+            lines.append(f"❌ Couldn't delete {esc(link)}: {esc(str(e))}\nPlease delete it in the Instagram app.")
+            continue
+        a.state["removed"][mid] = {"permalink": info.get("permalink"), "at": clock.now().isoformat(timespec="seconds"),
+                                   "why": "duplicate"}
+        a.state.save(f"removed duplicate {mid}")
+        print(f"✓ deleted {link}")
+        lines.append(f"🗑 Deleted duplicate: {esc(link)}")
+    if lines:
+        a.alert("\n".join(lines))
+    return 0 if ok else 1
+
+
 def main(argv):
     action = (argv[1] if len(argv) > 1 else "tick").strip().lower()
     if action == "check":
@@ -118,6 +157,8 @@ def main(argv):
         for d in days:
             a.send_digest(day=d, force=True)
         return 0
+    if action == "delete":
+        return action_delete()
     if action == "status":
         a = make_agent(need_ig=False); a.read_telegram(); a.send_status(); return 0
     print(__doc__); return 2

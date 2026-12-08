@@ -50,8 +50,9 @@ class Instagram:
         last = None
         for attempt in range(tries):
             try:
-                r = session.request(method, url, params=params if method == "GET" else None,
-                                    data=params if method != "GET" else None, timeout=60)
+                q = method in ("GET", "DELETE")
+                r = session.request(method, url, params=params if q else None,
+                                    data=None if q else params, timeout=60)
             except requests.RequestException as e:
                 last = IGError(f"network error: {e}", transient=True)
             else:
@@ -170,6 +171,10 @@ class Instagram:
     def recent_media(self, limit=5):
         return self._call("GET", f"{self.user_id}/media",
                           {"fields": "id,caption,permalink,media_product_type,timestamp", "limit": limit}).get("data", [])
+
+    def delete_media(self, media_id):
+        """Deletes one post, reel or story from the account (Meta's IG Media delete endpoint)."""
+        return self._call("DELETE", str(media_id), tries=1)
 
     def recent_stories(self):
         return self._call("GET", f"{self.user_id}/stories", {"fields": "id,permalink,timestamp"}).get("data", [])

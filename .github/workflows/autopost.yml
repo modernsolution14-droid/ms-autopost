@@ -9,8 +9,12 @@ on:
       action:
         description: "What to run"
         type: choice
-        options: [tick, test, digest, status]
+        options: [tick, test, digest, status, delete]
         default: tick
+      media_ids:
+        description: "Only for delete: media IDs of duplicate posts, comma-separated"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -25,6 +29,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # always the newest records, never the copy from when the run was queued
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -38,6 +44,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_PAT: ${{ secrets.GH_PAT }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          DELETE_IDS: ${{ inputs.media_ids }}
         run: |
           git config user.name "autopost"
           git config user.email "autopost@users.noreply.github.com"
