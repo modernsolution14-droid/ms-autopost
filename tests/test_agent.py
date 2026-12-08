@@ -125,7 +125,9 @@ def ok(cond, msg):
 # ---------------- the week ----------------
 print("Tue 2:00 PM, first run after setup")
 run(8, 14, 0)
-ok(set(st["previewed"]) == {"tue-coming-soon", "tue-intro-carousel", "tue-case-study-carousel"}, "previews Tuesday's 3 items")
+_by = {i.id: i for i in load()}
+ok({"tue-coming-soon", "tue-intro-carousel", "tue-case-study-carousel"} <= set(st["previewed"]) and
+   all(_by[k].when <= NOW[0] + timedelta(hours=20) for k in st["previewed"]), "previews Tuesday's items (only what's within 20 h)")
 ok(not ig_server.published, "nothing posted without approval")
 
 print("Tue 5:50 PM, story approved at 3 PM")
@@ -147,7 +149,7 @@ ok(sum("Not approved yet" in t for t in tg.texts(n)) == 1, "one reminder for the
 print("Tue 8:34 PM, evening digest")
 n = len(tg.sent); run(8, 20, 34)
 ok({"wed-5kaam-reel", "wed-live-story", "wed-5kaam-teaser-story"} <= set(st["previewed"]), "previews Wednesday's items")
-ok(any("Tomorrow, Wed 9 Dec: 3 items" in t for t in tg.texts(n)), "digest summary for Wednesday")
+ok(any("Tomorrow, Wed 9 Dec: 5 items" in t for t in tg.texts(n)), "digest summary for Wednesday")
 ok("2026-12-09" in st["digests"], "digest recorded once")
 n = len(tg.sent); run(8, 20, 44); ok(not any("Tomorrow" in t for t in tg.texts(n)), "digest not repeated")
 

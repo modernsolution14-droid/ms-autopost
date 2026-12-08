@@ -67,6 +67,18 @@ posts:
       #whatsappbusiness #ordermanagement #manufacturingindia #msmeindia #ghaziabad
 
   # ───────────── Wed 9 Dec · public launch: the full range first ─────────────
+  - id: wed-am-tip-catalogue
+    when: 2026-12-09 08:30
+    type: story
+    title: "Morning story: Aaj ka tip, rate list WhatsApp catalogue mein"
+    media: media/stories/am-tip-catalogue.jpg
+
+  - id: wed-pm-myth-bot
+    when: 2026-12-09 14:30
+    type: story
+    title: "Afternoon story: Myth vs Fact, WhatsApp bot robot jaisa?"
+    media: media/stories/pm-myth-bot.jpg
+
   - id: wed-5kaam-reel
     when: 2026-12-09 19:00
     type: reel
@@ -101,6 +113,12 @@ posts:
     media: media/stories/teaser-5kaam.mp4
 
   # ───────────── Thu 10 Dec · proof: the live order bot ─────────────
+  - id: thu-am-tip-order-number
+    when: 2026-12-10 08:30
+    type: story
+    title: "Morning story: Aaj ka tip, har order ko ek number"
+    media: media/stories/am-tip-order-number.jpg
+
   - id: thu-orders-poll-story
     when: 2026-12-10 13:00
     type: story
@@ -131,6 +149,12 @@ posts:
     media: media/stories/teaser-orders.mp4
 
   # ───────────── Fri 11 Dec · the owner's dashboard ─────────────
+  - id: fri-am-q-payment
+    when: 2026-12-11 08:30
+    type: story
+    title: "Morning story: Subah ka sawaal, payment yaad kaun dilata hai?"
+    media: media/stories/am-q-payment.jpg
+
   - id: fri-question-story
     when: 2026-12-11 13:00
     type: story
@@ -165,6 +189,12 @@ posts:
     media: media/stories/teaser-dashboard.mp4
 
   # ───────────── Sat 12 Dec · how we work ─────────────
+  - id: sat-am-know-gst
+    when: 2026-12-12 08:30
+    type: story
+    title: "Morning story: Kya aap jaante the, WhatsApp pe GST bill"
+    media: media/stories/am-know-gst.jpg
+
   - id: sat-free-check-story
     when: 2026-12-12 13:00
     type: story
