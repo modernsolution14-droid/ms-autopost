@@ -105,6 +105,10 @@ class Agent:
             it = self.by_id[arg]
             if self.done(it):
                 return "Already posted"
+            shown = self.state["previewed"].get(arg)
+            if shown and shown.get("hash") != it.content_hash():
+                # The content changed after this preview went out: never approve what you haven't seen.
+                return "This preview is out of date. A new one is coming in a few minutes: approve that one."
             self.state["approvals"][arg] = {"hash": it.content_hash(), "at": now}
             self.state["holds"].pop(arg, None)
             self._mark(arg, buttons_approved(arg), message_id)
