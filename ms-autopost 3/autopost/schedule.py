@@ -1,0 +1,108 @@
+"""Reads schedule.yaml into Items."""
+import hashlib
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+
+import yaml
+
+from .config import ROOT, SCHEDULE_FILE, TZ
+
+TYPES = ("story", "image", "carousel", "reel")
+VIDEO_EXT = (".mp4", ".mov")
+IMAGE_EXT = (".jpg", ".jpeg")
+LABEL = {"story": "Story", "image": "Post", "carousel": "Carousel", "reel": "Reel"}
+
+
+class ScheduleError(Exception):
+    pass
+
+
+@dataclass
+class Item:
+    id: str
+    when: datetime
+    type: str
+    media: list
+    title: str = ""
+    caption: str = ""
+    cover: str = None
+    collaborators: list = field(default_factory=list)
+    share_to_feed: bool = True
+
+    @property
+    def is_video(self):
+        return self.type in ("reel",) or (self.type == "story" and self.media[0].lower().endswith(VIDEO_EXT))
+
+    @property
+    def feed(self):
+        return self.type in ("image", "carousel", "reel")
+
+    @property
+    def label(self):
+        if self.type == "story":
+            return "Video story" if self.is_video else "Story"
+        return LABEL[self.type]
+
+    def files(self):
+        out = list(self.media)
+        if self.cover:
+            out.append(self.cover)
+        return out
+
+    def content_hash(self):
+        """Changes whenever anything that would be posted changes; an approval is tied to it."""
+        h = hashlib.sha256()
+        for part in (self.type, self.when.isoformat(), self.caption or "", self.cover or "",
+                     ",".join(self.collaborators), str(self.share_to_feed)):
+            h.update(part.encode()); h.update(b"\0")
+        for f in self.files():
+            h.update(f.encode()); h.update(b"\0")
+            p = ROOT / f
+            if p.exists():
+                h.update(hashlib.sha256(p.read_bytes()).digest())
+        return h.hexdigest()[:16]
+
+
+def _parse_when(v, item_id):
+    if isinstance(v, datetime):
+        dt = v
+    else:
+        s = str(v).strip()
+        for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M", "%Y-%m-%d %I:%M %p"):
+            try:
+                dt = datetime.strptime(s, fmt); break
+            except ValueError:
+                dt = None
+        if dt is None:
+            raise ScheduleError(f"{item_id}: can't read time '{s}' (use 2026-12-09 19:00)")
+    return dt.replace(tzinfo=TZ) if dt.tzinfo is None else dt.astimezone(TZ)
+
+
+def load(path=SCHEDULE_FILE):
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    items, seen = [], set()
+    for raw in data.get("posts") or []:
+        iid = str(raw.get("id", "")).strip()
+        if not iid:
+            raise ScheduleError("every post needs an id")
+        if iid in seen:
+            raise ScheduleError(f"duplicate id: {iid}")
+        if len(iid.encode()) > 48 or "|" in iid:
+            raise ScheduleError(f"{iid}: id must be under 48 characters and have no '|'")
+        seen.add(iid)
+        typ = str(raw.get("type", "")).strip().lower()
+        if typ not in TYPES:
+            raise ScheduleError(f"{iid}: type must be one of {', '.join(TYPES)}")
+        media = raw.get("media")
+        media = [media] if isinstance(media, str) else list(media or [])
+        if not media:
+            raise ScheduleError(f"{iid}: no media")
+        items.append(Item(
+            id=iid, when=_parse_when(raw.get("when"), iid), type=typ, media=[str(m) for m in media],
+            title=str(raw.get("title", "")).strip(), caption=(raw.get("caption") or "").strip(),
+            cover=raw.get("cover"), collaborators=[str(c).lstrip("@") for c in raw.get("collaborators") or []],
+            share_to_feed=bool(raw.get("share_to_feed", True)),
+        ))
+    items.sort(key=lambda i: i.when)
+    return items

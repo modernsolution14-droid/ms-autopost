@@ -1,0 +1,211 @@
+# modern solutions · Instagram schedule
+# Times are India time (IST). Every item is previewed on Telegram and is posted only after you tap Approve.
+# Types: story (one .jpg or .mp4), image (one .jpg), carousel (2-10 files), reel (one .mp4 + optional cover .jpg)
+# Claude edits this file; if anything changes after you approved it, you'll be asked to approve again.
+
+posts:
+
+  # ───────────── Tue 8 Dec · soft launch: fill the profile before anyone is told ─────────────
+  - id: tue-coming-soon
+    when: 2026-12-08 18:00
+    type: story
+    title: "Teaser story: Kuch naya aa raha hai (also the first live test)"
+    media: media/stories/story-coming-soon.jpg
+
+  - id: tue-intro-carousel
+    when: 2026-12-08 21:00
+    type: carousel
+    title: "Intro carousel: hum kya banate hain (7 slides)"
+    media:
+      - media/carousels/intro/intro-1.jpg
+      - media/carousels/intro/intro-2.jpg
+      - media/carousels/intro/intro-3.jpg
+      - media/carousels/intro/intro-4.jpg
+      - media/carousels/intro/intro-5.jpg
+      - media/carousels/intro/intro-6.jpg
+      - media/carousels/intro/intro-7.jpg
+    caption: |
+      Jo kaam aapka staff roz haath se karta hai, hum use automatic bana dete hain. WhatsApp pe, bina naye app ke.
+
+      modern solutions chhote aur medium businesses ke liye automation banata hai:
+      → WhatsApp order bot: salesman chat mein order bharta hai
+      → Owner dashboard: sale, team aur deliveries live
+      → Payment aur reorder reminders, apne aap
+      → Roz ki reports aur invoices
+
+      Ghaziabad ki ek spray-paint company mein ye abhi live hai.
+
+      Save kar lijiye, ya kisi business owner ko bhej dijiye jinke kaam aaye. Baat karni ho toh DM "AUTOMATE".
+
+      #businessautomation #whatsappautomation #msmeindia #smallbusinessindia #delhincr
+
+  - id: tue-case-study-carousel
+    when: 2026-12-08 21:20
+    type: carousel
+    title: "Case-study carousel: paint factory orders (7 slides)"
+    media:
+      - media/carousels/case-study/case-study-1.jpg
+      - media/carousels/case-study/case-study-2.jpg
+      - media/carousels/case-study/case-study-3.jpg
+      - media/carousels/case-study/case-study-4.jpg
+      - media/carousels/case-study/case-study-5.jpg
+      - media/carousels/case-study/case-study-6.jpg
+      - media/carousels/case-study/case-study-7.jpg
+    caption: |
+      Case study: ek spray-paint company ka order system, ab WhatsApp pe.
+
+      Pehle orders call, text aur slip pe aate the, aur office mein dobara type hote the. Ab:
+      → Salesman WhatsApp pe guided chat se order leta hai: customer, product, size, colour, rate, quantity
+      → Har order ek reference number ke saath ek jagah save hota hai
+      → Owner ko dashboard pe aaj ki sale, team ka kaam aur pending deliveries dikhti hain
+      → Office ke liye Excel ya Tally export
+
+      Salesmen ko koi naya app nahi seekhna pada.
+
+      Aapke business ke liye aisa kuch chahiye? DM "AUTOMATE".
+
+      #whatsappbusiness #ordermanagement #manufacturingindia #msmeindia #ghaziabad
+
+  # ───────────── Wed 9 Dec · public launch: the full range first ─────────────
+  - id: wed-5kaam-reel
+    when: 2026-12-09 19:00
+    type: reel
+    title: "LAUNCH reel: 5 kaam jo automatic ho sakte hain (24 s)"
+    media: media/reels/5kaam-reel.mp4
+    cover: media/covers/5-kaam-reel-cover.jpg
+    caption: |
+      5 kaam jo aapka staff roz haath se karta hai, aur jo automatic ho sakte hain:
+
+      1. WhatsApp pe orders, seedhe ek list mein
+      2. Udhaar ki yaad: payment reminders apne aap
+      3. Stock khatam hone se pehle alert
+      4. Raat 9 baje roz ki sales report
+      5. GST bill ek tap mein, PDF WhatsApp pe
+
+      Hum hain modern solutions: jo kaam aapki team roz haath se karti hai, hum use automatic bana dete hain. Number 1 ek manufacturer ke yahan already live hai.
+
+      Aapke business ke liye kaunsa sabse zaroori hai? Comment mein number likhiye: 1, 2, 3, 4 ya 5.
+
+      #businessautomation #smallbusinessindia #msmeindia #whatsappautomation #businessowner
+
+  - id: wed-live-story
+    when: 2026-12-09 19:02
+    type: story
+    title: "Story: Hum live hain (DM AUTOMATE)"
+    media: media/stories/story-live.jpg
+
+  - id: wed-5kaam-teaser-story
+    when: 2026-12-09 19:03
+    type: story
+    title: "Video story: 5 kaam reel teaser (13 s)"
+    media: media/stories/teaser-5kaam.mp4
+
+  # ───────────── Thu 10 Dec · proof: the live order bot ─────────────
+  - id: thu-orders-poll-story
+    when: 2026-12-10 13:00
+    type: story
+    title: "Story: Aapke orders kaise aate hain? (reply 1-4)"
+    media: media/stories/story-orders-poll.jpg
+
+  - id: thu-orders-reel
+    when: 2026-12-10 19:00
+    type: reel
+    title: "Reel: WhatsApp pe orders (27 s)"
+    media: media/reels/orders-reel.mp4
+    cover: media/covers/orders-reel-cover.jpg
+    caption: |
+      Orders abhi bhi call, slip aur 10 WhatsApp groups mein aate hain?
+
+      Ghaziabad ki ek spray-paint company mein humne ordering seedha WhatsApp ke andar daal di. Salesman bas chat mein jawab deta hai: customer, product, size, colour (naam ya photo), rate, quantity, delivery date. Confirm karte hi order number milta hai, aur order owner ke dashboard pe pahunch jata hai.
+
+      Na naya app, na lambi training. Wahi WhatsApp jo team roz chalati hai.
+
+      Aapki team orders kaise leti hai? Comment mein "AUTOMATE" likhiye, hum DM karenge.
+
+      #whatsappbusiness #ordermanagement #msmeindia #manufacturingindia #ghaziabadbusiness
+
+  - id: thu-orders-teaser-story
+    when: 2026-12-10 19:02
+    type: story
+    title: "Video story: orders reel teaser (12 s)"
+    media: media/stories/teaser-orders.mp4
+
+  # ───────────── Fri 11 Dec · the owner's dashboard ─────────────
+  - id: fri-question-story
+    when: 2026-12-11 13:00
+    type: story
+    title: "Story: Kaunsa kaam sabse zyada time khaata hai? (reply)"
+    media: media/stories/story-question.jpg
+
+  - id: fri-dashboard-reel
+    when: 2026-12-11 19:00
+    type: reel
+    title: "Reel: owner dashboard (23 s)"
+    media: media/reels/dashboard-reel.mp4
+    cover: media/covers/dashboard-reel-cover.jpg
+    caption: |
+      Raat ko 4 salesmen ko call karke poochte ho, "aaj kitna bika?"
+
+      Ek dashboard jo bina call kiye batata hai:
+      → Aaj ki sale aur is mahine ka total
+      → Kaunsa salesman aage hai
+      → Kaunsa product chal raha hai
+      → Kaunsi delivery pending hai
+
+      Orders WhatsApp se seedhe yahan aate hain. Excel ya Tally ke liye export bhi.
+
+      Aapke business ke liye chahiye? DM "AUTOMATE".
+
+      #businessowner #salesteam #businessautomation #msmeindia #delhincr
+
+  - id: fri-dashboard-teaser-story
+    when: 2026-12-11 19:02
+    type: story
+    title: "Video story: dashboard reel teaser (10 s)"
+    media: media/stories/teaser-dashboard.mp4
+
+  # ───────────── Sat 12 Dec · how we work ─────────────
+  - id: sat-free-check-story
+    when: 2026-12-12 13:00
+    type: story
+    title: "Story: Free 15-minute automation check"
+    media: media/stories/story-free-check.jpg
+
+  - id: sat-howwework-reel
+    when: 2026-12-12 19:00
+    type: reel
+    title: "Reel: hum kaise kaam karte hain (24 s)"
+    media: media/reels/howwework-reel.mp4
+    cover: media/covers/howwework-reel-cover.jpg
+    caption: |
+      Software banwana matlab lakhs ka kharcha aur mahino ka wait? Nahi.
+
+      Hum aise kaam karte hain:
+      1. Aap problem batao: ek voice note ya 15 minute ki call kaafi hai
+      2. Hum build karte hain: mahino mein nahi, dinon mein, har step aapko dikhate hue
+      3. Team use karti hai: WhatsApp pe hi, kuch naya seekhna nahi
+
+      Kharcha? Chhota setup aur simple monthly plan, chhote business ke hisaab se.
+
+      Aapke business ki uljhan kya hai? DM "AUTOMATE" kijiye.
+
+      #businessautomation #smallbusinessindia #msmeindia #whatsappautomation #digitalindia
+
+  - id: sat-howwework-teaser-story
+    when: 2026-12-12 19:02
+    type: story
+    title: "Video story: how-we-work reel teaser (11.5 s)"
+    media: media/stories/teaser-howwework.mp4
+
+  # ───────────── Sun 13 Dec · no feed post ─────────────
+  - id: sun-myth-story
+    when: 2026-12-13 11:00
+    type: story
+    title: "Story: Automation sirf badi companies ke liye? Nahi. (reply)"
+    media: media/stories/story-myth.jpg
+
+  - id: sun-three-ideas-story
+    when: 2026-12-13 18:30
+    type: story
+    title: "Story: Apna business batayiye, hum 3 ideas denge (reply)"
+    media: media/stories/story-three-ideas.jpg

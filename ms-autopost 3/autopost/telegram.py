@@ -1,0 +1,90 @@
+"""Telegram bot: previews, approve/hold buttons, alerts. Only talks to your own chat."""
+import html
+import json
+from pathlib import Path
+
+import requests
+
+session = requests.Session()
+
+
+def esc(s):
+    return html.escape(str(s), quote=False)
+
+
+def kb(rows):
+    return {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row] for row in rows]}
+
+
+class Telegram:
+    def __init__(self, token, chat_id):
+        self.base = f"https://api.telegram.org/bot{token}"
+        self.chat_id = str(chat_id) if chat_id else None
+
+    def _call(self, method, data=None, files=None, quiet=False):
+        try:
+            r = session.post(f"{self.base}/{method}", data=data, files=files, timeout=120)
+            body = r.json()
+        except Exception as e:
+            if quiet:
+                return None
+            raise RuntimeError(f"Telegram {method} failed: {e}")
+        if not body.get("ok"):
+            if quiet:
+                return None
+            raise RuntimeError(f"Telegram {method}: {body.get('description')}")
+        return body["result"]
+
+    def _payload(self, text=None, buttons=None, caption=None):
+        d = {"chat_id": self.chat_id, "parse_mode": "HTML"}
+        if text is not None:
+            d["text"] = text[:4096]; d["disable_web_page_preview"] = "true"
+        if caption is not None:
+            d["caption"] = caption[:1024]
+        if buttons:
+            d["reply_markup"] = json.dumps(buttons)
+        return d
+
+    # ---- sending ----
+    def send(self, text, buttons=None):
+        return self._call("sendMessage", self._payload(text=text, buttons=buttons))["message_id"]
+
+    def send_photo(self, path, caption="", buttons=None):
+        with open(path, "rb") as f:
+            return self._call("sendPhoto", self._payload(caption=caption, buttons=buttons), {"photo": f})["message_id"]
+
+    def send_video(self, path, caption="", buttons=None):
+        with open(path, "rb") as f:
+            return self._call("sendVideo", {**self._payload(caption=caption, buttons=buttons), "supports_streaming": "true"},
+                              {"video": f})["message_id"]
+
+    def send_album(self, paths, caption=""):
+        paths = [Path(p) for p in paths][:10]
+        media, files = [], {}
+        for i, p in enumerate(paths):
+            key = f"f{i}"
+            kind = "video" if p.suffix.lower() in (".mp4", ".mov") else "photo"
+            entry = {"type": kind, "media": f"attach://{key}"}
+            if i == 0 and caption:
+                entry["caption"] = caption[:1024]; entry["parse_mode"] = "HTML"
+            media.append(entry); files[key] = open(p, "rb")
+        try:
+            res = self._call("sendMediaGroup", {"chat_id": self.chat_id, "media": json.dumps(media)}, files)
+        finally:
+            for f in files.values(): f.close()
+        return [m["message_id"] for m in res]
+
+    def set_buttons(self, message_id, buttons):
+        self._call("editMessageReplyMarkup", {"chat_id": self.chat_id, "message_id": message_id,
+                                               "reply_markup": json.dumps(buttons or {"inline_keyboard": []})}, quiet=True)
+
+    def answer(self, callback_id, text):
+        self._call("answerCallbackQuery", {"callback_query_id": callback_id, "text": text[:200]}, quiet=True)
+
+    # ---- receiving ----
+    def updates(self, offset):
+        return self._call("getUpdates", {"offset": offset, "timeout": 0,
+                                         "allowed_updates": json.dumps(["message", "callback_query"])}) or []
+
+    def me(self):
+        return self._call("getMe")
