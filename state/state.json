@@ -27,7 +27,14 @@
  "holds": {},
  "missed": {},
  "paused": false,
- "posted": {},
+ "posted": {
+  "tue-coming-soon": {
+   "at": "2026-12-08T18:03:25+05:30",
+   "late_min": 3,
+   "media_id": "17995799733054581",
+   "permalink": "https://www.instagram.com/stories/modernsolutionhq/4047613808633433328"
+  }
+ },
  "previewed": {
   "thu-orders-poll-story": {
    "at": "2026-12-08T17:59:41+05:30",
