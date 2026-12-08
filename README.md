@@ -1,6 +1,6 @@
 # ms-autopost
 
-Posts to the modern solutions Instagram account on a schedule, but only what you approve on Telegram.
+Posts to the Modern Solution Instagram account (@modernsolution.in) on a schedule, but only what you approve on Telegram.
 
 ```
 Claude prepares files + captions ──► schedule.yaml + media/ (this repo)

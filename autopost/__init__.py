@@ -1,1 +1,1 @@
-"""Telegram-approved, scheduled Instagram posting for modern solutions."""
+"""Telegram-approved, scheduled Instagram posting for Modern Solution."""
