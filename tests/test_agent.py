@@ -149,7 +149,7 @@ ok(sum("Not approved yet" in t for t in tg.texts(n)) == 1, "one reminder for the
 print("Tue 8:34 PM, evening digest")
 n = len(tg.sent); run(8, 20, 34)
 ok({"wed-5kaam-reel", "wed-live-story", "wed-5kaam-teaser-story"} <= set(st["previewed"]), "previews Wednesday's items")
-ok(any("Tomorrow, Wed 9 Dec: 5 items" in t for t in tg.texts(n)), "digest summary for Wednesday")
+ok(any("Tomorrow, Wed 9 Dec: 6 items" in t for t in tg.texts(n)), "digest summary for Wednesday")
 ok("2026-12-09" in st["digests"], "digest recorded once")
 n = len(tg.sent); run(8, 20, 44); ok(not any("Tomorrow" in t for t in tg.texts(n)), "digest not repeated")
 

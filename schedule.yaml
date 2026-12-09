@@ -112,6 +112,29 @@ posts:
     title: "Video story: 5 kaam reel teaser (13 s)"
     media: media/stories/teaser-5kaam.mp4
 
+  - id: wed-order-group-film
+    when: 2026-12-09 21:00
+    type: reel
+    title: "HERO film: Orders WhatsApp group mein kho jaate hain (79 s, animated)"
+    media: media/reels/order-group-story.mp4
+    cover: media/covers/order-group-story-cover.jpg
+    caption: |
+      Salesman ne order group mein daala. Phir order gaya kahan?
+
+      Ek spray paint company mein har salesman ka har order ek hi WhatsApp group mein jaata tha. Photo, voice note, "Good morning"... aur beech mein dealer ka order scroll mein kho jaata. Truck aaya, aur khaali chala gaya.
+
+      Humne group ki jagah ek order bot lagaya:
+      → Dealer, shade, quantity: teen tap mein order
+      → Har order ko number, ek saaf list mein
+      → Godown ko turant pata, maalik ke phone pe sab live
+
+      Aapke orders kahan khote hain? Comment mein bataiye.
+      Aisa system chahiye? DM kijiye "AUTOMATE".
+
+      Voice: Built with Indic-Speak from Bodhan AI / AI4Bharat
+
+      #whatsappautomation #msmeindia #businessautomation #smallbusinessindia #ordermanagement
+
   # ───────────── Thu 10 Dec · proof: the live order bot ─────────────
   - id: thu-am-tip-order-number
     when: 2026-12-10 08:30
