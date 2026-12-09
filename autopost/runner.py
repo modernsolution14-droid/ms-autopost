@@ -12,6 +12,7 @@ from .instagram import IGError
 from .schedule import load
 from .state import State
 from .telegram import esc, kb
+from .youtube import YTError
 
 
 def buttons_pending(iid):
@@ -36,9 +37,10 @@ def buttons_held(iid):
 
 
 class Agent:
-    def __init__(self, tg=None, ig=None, items=None, state=None, base_url=None):
+    def __init__(self, tg=None, ig=None, items=None, state=None, base_url=None, yt=None):
         self.tg = tg
         self.ig = ig
+        self.yt = yt
         self.items = items if items is not None else load()
         self.by_id = {i.id: i for i in self.items}
         self.state = state if state is not None else State.load()
@@ -242,6 +244,9 @@ class Agent:
             else:
                 self.tg.send_photo(files[0], h)
             extra = ""
+            if it.youtube:
+                extra += (f"\n\n<b>Also on YouTube (Short)</b>\n{esc(it.youtube['title'])}"
+                          + ("" if it.youtube["privacy"] == "public" else f" · {it.youtube['privacy']}"))
             if it.collaborators:
                 extra += "\nCollab invite: " + ", ".join("@" + esc(c) for c in it.collaborators)
             mid = self.tg.send(f"{h}\n\n<b>Caption</b>\n{esc(it.caption) or '(none)'}{extra}", buttons_pending(it.id))
@@ -588,6 +593,82 @@ class Agent:
             lines.append(f"Instagram key valid until {exp[:10]}")
         self.alert("\n".join(lines))
 
+    # ------------------------------------------------------------------ youtube
+    def post_youtube(self):
+        """Reels with a youtube block go to YouTube as a Short once they are live on Instagram (same approval).
+        Retried on later runs for 24 h; never uploaded twice."""
+        for it in self.items:
+            if not it.youtube or it.id not in self.state["posted"] or it.id in self.state["yt_posted"]:
+                continue
+            ig_at = datetime.fromisoformat(self.state["posted"][it.id]["at"])
+            if clock.now() - ig_at > timedelta(hours=24):
+                continue
+            f = self.state["yt_failed"].get(it.id) or {}
+            if f.get("attempts", 0) >= 3:
+                continue
+            if not self.yt:
+                if not f.get("nokeys"):
+                    self.state["yt_failed"][it.id] = {"attempts": 0, "nokeys": True, "error": "YouTube keys missing",
+                                                      "at": clock.now().isoformat(timespec="seconds")}
+                    self.state.save(f"youtube keys missing {it.id}")
+                    self.alert(f"ℹ️ Not on YouTube yet: the YouTube keys aren't in GitHub Secrets.\n{self.header(it)}\n"
+                               "It goes up automatically if they're added within 24 hours.")
+                continue
+            try:
+                self.upload_youtube(it)
+            except Exception as e:
+                traceback.print_exc()
+                self.yt_fail(it, f"unexpected error: {e}")
+
+    def upload_youtube(self, it):
+        self.state.sync()
+        if it.id in self.state["yt_posted"]:
+            return
+        y = it.youtube
+        if it.id in self.state["yt_uploading"]:      # an earlier run started this upload: look before retrying
+            try:
+                same = next((v for v in self.yt.recent_uploads() if v["title"] == y["title"]), None)
+            except (YTError, requests.RequestException) as e:
+                self.yt_fail(it, f"couldn't check YouTube for an earlier upload: {e}")
+                return
+            if same:
+                self.yt_done(it, same["id"])
+                return
+        self.state["yt_uploading"][it.id] = {"at": clock.now().isoformat(timespec="seconds")}
+        if not self.state.save(f"youtube uploading {it.id}"):
+            self.state["yt_uploading"].pop(it.id, None)
+            return
+        try:
+            vid = self.yt.upload(ROOT / it.media[0], y["title"], y["description"], y["tags"], y["privacy"])
+        except YTError as e:
+            if not e.transient:
+                self.state["yt_uploading"].pop(it.id, None)   # refused outright: nothing reached YouTube
+            hint = ("\nThe YouTube sign-in expired. On your Mac run: python3 ~/ms-voicelab/youtube/get_youtube_token.py"
+                    if e.signin else "")
+            self.yt_fail(it, str(e), hint)
+            return
+        except requests.RequestException as e:
+            self.yt_fail(it, f"network error during upload: {e}")   # yt_uploading stays: next run checks first
+            return
+        self.yt_done(it, vid)
+
+    def yt_done(self, it, vid):
+        url = f"https://youtube.com/shorts/{vid}"
+        self.state["yt_posted"][it.id] = {"video_id": vid, "url": url, "at": clock.now().isoformat(timespec="seconds")}
+        self.state["yt_uploading"].pop(it.id, None)
+        self.state["yt_failed"].pop(it.id, None)
+        self.state.save(f"youtube {it.id}")
+        self.alert(f"▶️ <b>Also live on YouTube</b>\n{self.header(it)}\n{url}")
+
+    def yt_fail(self, it, why, hint=""):
+        f = self.state["yt_failed"].get(it.id) or {}
+        f = {"attempts": f.get("attempts", 0) + 1, "error": why, "at": clock.now().isoformat(timespec="seconds")}
+        self.state["yt_failed"][it.id] = f
+        self.state.save(f"youtube failed {it.id}")
+        if f["attempts"] in (1, 3):
+            more = "I'll try again on the next run." if f["attempts"] < 3 else "Still failing. Send this to Claude."
+            self.alert(f"❌ <b>Couldn't put it on YouTube</b> (Instagram is fine)\n{self.header(it)}\n{esc(why)}{hint}\n{more}")
+
     # ------------------------------------------------------------------ the run
     def tick(self):
         self.read_telegram()
@@ -616,3 +697,6 @@ class Agent:
             except Exception as e:
                 traceback.print_exc()
                 self.fail(it, f"unexpected error: {e}")
+        for iid in [k for k in self.state["yt_uploading"] if k in self.state["yt_posted"]]:
+            self.state["yt_uploading"].pop(iid, None)
+        self.post_youtube()

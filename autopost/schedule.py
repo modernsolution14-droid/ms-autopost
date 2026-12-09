@@ -1,5 +1,6 @@
 """Reads schedule.yaml into Items."""
 import hashlib
+import json
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -29,6 +30,7 @@ class Item:
     cover: str = None
     collaborators: list = field(default_factory=list)
     share_to_feed: bool = True
+    youtube: dict = None          # reels only: {title, description, tags, privacy}; posts a Short after Instagram
 
     @property
     def is_video(self):
@@ -61,6 +63,8 @@ class Item:
             p = ROOT / f
             if p.exists():
                 h.update(hashlib.sha256(p.read_bytes()).digest())
+        if self.youtube:                     # only when set, so older approvals keep their hash
+            h.update(b"youtube\0" + json.dumps(self.youtube, sort_keys=True, ensure_ascii=False).encode())
         return h.hexdigest()[:16]
 
 
@@ -98,11 +102,23 @@ def load(path=SCHEDULE_FILE):
         media = [media] if isinstance(media, str) else list(media or [])
         if not media:
             raise ScheduleError(f"{iid}: no media")
+        yt = raw.get("youtube")
+        if yt is True:
+            yt = {}
+        if yt is not None and yt is not False:
+            if not isinstance(yt, dict):
+                raise ScheduleError(f"{iid}: youtube must be a block with title, description, tags")
+            yt = {"title": str(yt.get("title") or "").strip(),
+                  "description": str(yt.get("description") or raw.get("caption") or "").strip(),
+                  "tags": [str(t).strip() for t in yt.get("tags") or [] if str(t).strip()],
+                  "privacy": str(yt.get("privacy") or "public").strip().lower()}
+        else:
+            yt = None
         items.append(Item(
             id=iid, when=_parse_when(raw.get("when"), iid), type=typ, media=[str(m) for m in media],
             title=str(raw.get("title", "")).strip(), caption=(raw.get("caption") or "").strip(),
             cover=raw.get("cover"), collaborators=[str(c).lstrip("@") for c in raw.get("collaborators") or []],
-            share_to_feed=bool(raw.get("share_to_feed", True)),
+            share_to_feed=bool(raw.get("share_to_feed", True)), youtube=yt,
         ))
     items.sort(key=lambda i: i.when)
     return items

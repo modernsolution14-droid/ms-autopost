@@ -134,6 +134,26 @@ def check(items, now=None, posted=()):
                 r["errors"].append(f"missing cover: {it.cover}")
             else:
                 e, w = _image_problems(p, "cover"); r["errors"] += e; r["warnings"] += w
+        if it.youtube is not None:
+            y = it.youtube
+            if it.type != "reel":
+                r["errors"].append("only reels can also go to YouTube")
+            if not y["title"]:
+                r["errors"].append("youtube: title missing")
+            elif len(y["title"]) > 100:
+                r["errors"].append(f"youtube: title is {len(y['title'])} characters, YouTube allows 100")
+            for k in ("title", "description"):
+                if "<" in y[k] or ">" in y[k]:
+                    r["errors"].append(f"youtube: {k} can't contain < or >")
+            if len(y["description"].encode()) > 5000:
+                r["errors"].append("youtube: description is over 5,000 bytes")
+            if sum(len(t) + 1 for t in y["tags"]) > 500:
+                r["errors"].append("youtube: tags are over 500 characters together")
+            if y["privacy"] not in ("public", "unlisted", "private"):
+                r["errors"].append("youtube: privacy must be public, unlisted or private")
+            info = _probe(ROOT / it.media[0]) if (ROOT / it.media[0]).exists() else None
+            if info and "error" not in info and float(info.get("format", {}).get("duration", 0)) > 180:
+                r["errors"].append("youtube: over 3 minutes, so it would not be a Short")
         if now and it.when < now and it.id not in posted:
             r["warnings"].append("time is in the past and it hasn't been posted")
     for day, ids in feed_days.items():

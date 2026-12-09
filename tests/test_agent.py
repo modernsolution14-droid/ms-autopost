@@ -326,6 +326,89 @@ a8 = Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=load(), state=s8, base_
 at(14, 21, 0)
 ok("Too old" in a8.apply("pn", "sat-howwework-reel"), "older than 24 h: refused, ask for a new time")
 
+print("YouTube: an approved reel also goes up as a Short, exactly once")
+import dataclasses, json as _j2
+from autopost import youtube as yt_mod
+from autopost.youtube import YouTube
+from autopost import preflight as _pf
+class YResp:
+    def __init__(self, status, body=None, headers=None): self.status_code, self._b, self.headers = status, body or {}, headers or {}
+    @property
+    def ok(self): return self.status_code < 400
+    def json(self): return self._b
+    text = ""
+class FakeYT:
+    def __init__(self): self.uploads = []; self.metas = []; self.lose_reply_once = False; self.token_ok = True; self.puts = 0
+    def request(self, method, url, params=None, data=None, headers=None, timeout=None):
+        if url == yt_mod.TOKEN_URL:
+            return YResp(200, {"access_token": "YT"}) if self.token_ok else \
+                YResp(400, {"error": "invalid_grant", "error_description": "Token has been expired or revoked."})
+        assert headers and headers.get("Authorization") == "Bearer YT", "every YouTube call is signed in"
+        if url == yt_mod.UPLOAD_URL and method == "POST":
+            self.metas.append(_j2.loads(data)); return YResp(200, {}, {"Location": "https://upload.example/s1"})
+        if method == "PUT":
+            self.puts += 1
+            vid = f"yt{len(self.uploads) + 1}"; self.uploads.append({"id": vid, "title": self.metas[-1]["snippet"]["title"]})
+            if self.lose_reply_once:
+                self.lose_reply_once = False; raise requests.ConnectionError("reply lost after upload")
+            return YResp(200, {"id": vid})
+        if url.endswith("/channels"):
+            return YResp(200, {"items": [{"snippet": {"title": "Modern Solution"}, "contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]})
+        if url.endswith("/playlistItems"):
+            return YResp(200, {"items": [{"snippet": {"title": u["title"], "resourceId": {"videoId": u["id"]}}} for u in reversed(self.uploads)]})
+        raise AssertionError(f"unexpected YouTube call {method} {url}")
+yts = FakeYT()
+reels = [i for i in load() if i.type == "reel"]; base = reels[0]
+ytb = {"title": "Dukaan Diaries Ep 1: Kal pakka", "description": "Udhaar ka naya tareeka", "tags": ["dukaan diaries"], "privacy": "public"}
+r1 = dataclasses.replace(base, id="yt-reel-1", when=datetime(2026, 12, 14, 13, 30, tzinfo=TZ), youtube=dict(ytb))
+r0 = dataclasses.replace(base, id="yt-reel-1", when=datetime(2026, 12, 14, 13, 30, tzinfo=TZ))
+ok(r1.content_hash() != r0.content_hash() and base.content_hash() == dataclasses.replace(base).content_hash(),
+   "the YouTube title is part of what you approve; items without it keep their old approval")
+ok(any("youtube: title is" in e for e in _pf.check([dataclasses.replace(r1, youtube=dict(ytb, title="x" * 101))]).get("yt-reel-1", {}).get("errors", [])),
+   "preflight stops a YouTube title over 100 characters")
+s9 = State({k: (v.copy() if isinstance(v, dict) else v) for k, v in state_mod.DEFAULT.items()})
+tg.queue = []
+def ytrun(day, hh, mm, items, yt=True):
+    at(day, hh, mm)
+    a = Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=items, state=s9, base_url="https://x.github.io/ms-autopost/",
+              yt=YouTube("cid", "sec", "rt", http=yts) if yt else None)
+    a.tick(); return a
+n = len(tg.sent); ytrun(14, 9, 0, [r1])
+ok(any("Also on YouTube (Short)" in t and "Kal pakka" in t for t in tg.texts(n)), "the Telegram preview shows the YouTube title")
+s9["approvals"]["yt-reel-1"] = {"hash": r1.content_hash(), "at": NOW[0].isoformat()}
+n = len(tg.sent); ytrun(14, 13, 25, [r1])
+ok("yt-reel-1" in s9["posted"] and s9["yt_posted"].get("yt-reel-1", {}).get("video_id") == "yt1", "posted on Instagram, then uploaded to YouTube")
+m = yts.metas[0]
+ok(m["snippet"]["title"] == ytb["title"] and m["status"] == {"privacyStatus": "public", "selfDeclaredMadeForKids": False}
+   and m["snippet"]["categoryId"] == "27", "public Short, not made for kids, Education, with the approved title")
+ok(any("Also live on YouTube" in t and "youtube.com/shorts/yt1" in t for t in tg.texts(n)), "Telegram gets the YouTube link")
+ytrun(14, 13, 45, [r1]); ytrun(14, 14, 5, [r1])
+ok(len(yts.uploads) == 1, "later runs never upload it again")
+# the reply is lost after the upload went through: the next run finds it instead of uploading twice
+r2 = dataclasses.replace(reels[1], id="yt-reel-2", when=datetime(2026, 12, 14, 20, 30, tzinfo=TZ), youtube=dict(ytb, title="Seekho #4: Room available hai"))
+s9["approvals"]["yt-reel-2"] = {"hash": r2.content_hash(), "at": NOW[0].isoformat()}
+yts.lose_reply_once = True; n = len(tg.sent)
+ytrun(14, 20, 25, [r1, r2])
+ok("yt-reel-2" in s9["posted"] and "yt-reel-2" not in s9["yt_posted"] and "yt-reel-2" in s9["yt_uploading"],
+   "a lost upload reply is remembered, not forgotten")
+ok(any("Couldn't put it on YouTube" in t and "Instagram is fine" in t for t in tg.texts(n)), "you're told YouTube failed and Instagram is fine")
+ytrun(14, 20, 45, [r1, r2])
+ok(s9["yt_posted"]["yt-reel-2"]["video_id"] == "yt2" and len(yts.uploads) == 2 and yts.puts == 2,
+   "the next run finds the upload on the channel and records it: no second copy")
+# no keys yet: one friendly note, then it goes up when the keys arrive (within 24 h)
+r3 = dataclasses.replace(reels[2], id="yt-reel-3", when=datetime(2026, 12, 15, 13, 30, tzinfo=TZ), youtube=dict(ytb, title="Ep 5"))
+s9["approvals"]["yt-reel-3"] = {"hash": r3.content_hash(), "at": NOW[0].isoformat()}
+n = len(tg.sent); ytrun(15, 13, 25, [r3], yt=False); ytrun(15, 13, 45, [r3], yt=False)
+ok(sum("YouTube keys aren't in GitHub Secrets" in t for t in tg.texts(n)) == 1, "missing YouTube keys: told once, Instagram still posts")
+ytrun(15, 14, 5, [r3])
+ok("yt-reel-3" in s9["yt_posted"], "goes up on YouTube as soon as the keys are there")
+# expired sign-in: clear instructions, Instagram untouched
+r4 = dataclasses.replace(reels[3], id="yt-reel-4", when=datetime(2026, 12, 15, 20, 30, tzinfo=TZ), youtube=dict(ytb, title="Seekho #5"))
+s9["approvals"]["yt-reel-4"] = {"hash": r4.content_hash(), "at": NOW[0].isoformat()}
+yts.token_ok = False; n = len(tg.sent); ytrun(15, 20, 25, [r4])
+ok("yt-reel-4" in s9["posted"] and any("get_youtube_token.py" in t for t in tg.texts(n)), "expired YouTube sign-in: says exactly what to run")
+yts.token_ok = True
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):

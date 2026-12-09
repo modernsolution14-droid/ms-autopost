@@ -46,6 +46,23 @@ Messages you get: previews, the evening summary, "⚠️ Not approved yet" remin
 5. Actions tab → **autopost** → Run workflow → action `test`. Fix any ✗ line and run it again until it says **ALL GOOD**. You'll get "✅ Connected" on Telegram.
 6. Actions → autopost → Run workflow → action `digest`: previews for the next 48 hours arrive on Telegram.
 
+## YouTube Shorts
+
+A reel with a `youtube:` block also goes to the YouTube channel as a Short, right after it is live on Instagram.
+The same Telegram approval covers both (the preview shows the YouTube title, and changing it asks you again).
+
+```yaml
+    youtube:
+      title: "Dukaan Diaries Ep 2: Kursi khaali"     # up to 100 characters
+      description: |
+        ...
+      tags: ["Modern Solution", "Dukaan Diaries"]
+```
+
+Needs the secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (made once on the Mac with
+`get_youtube_token.py`). Without them Instagram still posts and Telegram says the Short is waiting. A lost upload
+reply is checked against the channel's uploads on the next run, so a Short is never uploaded twice.
+
 ## Limits (Instagram's, not this tool's)
 
 - No stickers on stories: no polls, question boxes, links or music stickers. The stories here are designed as "reply to this story" instead, which needs no sticker.

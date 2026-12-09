@@ -26,8 +26,11 @@ DEFAULT = {
     "removed": {},        # media_id -> {"permalink", "at", "why"}  (duplicates deleted from Instagram)
     "digests": {},        # "YYYY-MM-DD" -> {"message_id", "at"}
     "token": {},          # {"refreshed_at", "expires_at", "alerted_on"}
+    "yt_posted": {},      # id -> {"video_id", "url", "at"}: the Short made from this reel
+    "yt_uploading": {},   # id -> {"at"}: written BEFORE uploading, so a lost reply is checked, never re-uploaded blindly
+    "yt_failed": {},      # id -> {"error", "at", "attempts"}
 }
-FIRST_WINS = ("posted", "missed", "removed")   # the earliest record of these is the true one
+FIRST_WINS = ("posted", "missed", "removed", "yt_posted")   # the earliest record of these is the true one
 
 
 def merge(remote, local):

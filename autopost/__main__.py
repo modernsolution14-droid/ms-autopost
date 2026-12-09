@@ -31,7 +31,11 @@ def make_agent(need_ig=True):
         if not env("IG_ACCESS_TOKEN"):
             sys.exit("IG_ACCESS_TOKEN secret is missing.")
         ig = Instagram(env("IG_ACCESS_TOKEN"), env("IG_USER_ID"))
-    return Agent(tg=tg, ig=ig)
+    yt = None
+    if env("YT_CLIENT_ID") and env("YT_CLIENT_SECRET") and env("YT_REFRESH_TOKEN"):
+        from .youtube import YouTube
+        yt = YouTube(env("YT_CLIENT_ID"), env("YT_CLIENT_SECRET"), env("YT_REFRESH_TOKEN"))
+    return Agent(tg=tg, ig=ig, yt=yt)
 
 
 def action_test():
