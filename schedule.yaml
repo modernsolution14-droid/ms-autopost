@@ -270,28 +270,29 @@ posts:
     title: "Video story: dashboard reel teaser (10 s)"
     media: media/stories/teaser-dashboard.mp4
 
-  - id: fri-seekho-din-bhar-stock-hai
+  - id: fri-seekho-sunday-ki-line
     when: 2026-12-11 20:30
     type: reel
-    title: "Reel · Seekho #1: Din bhar 'stock hai?' (43 s)"
-    media: media/reels/2026-12-11-seekho-din-bhar-stock-hai.mp4
-    cover: media/covers/2026-12-11-seekho-din-bhar-stock-hai-cover.jpg
+    title: "Reel · Seekho #1: Sunday ki line (48 s)"
+    media: media/reels/2026-12-11-seekho-sunday-ki-line.mp4
+    cover: media/covers/2026-12-11-seekho-sunday-ki-line-cover.jpg
     caption: |
-      Dealer ho aur din bhar ek hi sawal: "stock hai?" 📞
+      Aapke yahan sabse lamba intezaar kitne minute ka hota hai? Comment kijiye.
 
-      Roz 20+ aise sawal → WhatsApp stock bot: dealer poochhe, bot turant bataye kya hai, kitna hai.
-      20 se kam? Bot mat lagaiye, WhatsApp quick replies kaafi hain.
+      Problem intezaar nahi, anjaan intezaar hai. Teen ilaaj:
+      1. Bina phone ke: darwaze pe board, naam + aapse pehle kitne
+      2. Phone se: number likho, table ready hote hi WhatsApp Business quick reply
+      3. System: QR queue, table ready hote hi message apne aap
 
-      Aapke yahan din mein kitne stock wale call aate hain? Comment mein bataiye.
-      Aisa system chahiye? DM kijiye 'AUTOMATE'
+      Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Save kar lo.
 
-      #whatsappautomation #msmeindia #businessautomation #smallbusinessindia #stockmanagement
+      #seekho #restaurantbusiness #restaurantowner #cafeowner #smallbusinessindia
 
-  - id: fri-seekho-din-bhar-stock-hai-teaser-story
+  - id: fri-seekho-sunday-ki-line-teaser-story
     when: 2026-12-11 20:32
     type: story
     title: "Video story: Seekho #1 teaser (7 s)"
-    media: media/stories/2026-12-11-seekho-din-bhar-stock-hai-teaser.mp4
+    media: media/stories/2026-12-11-seekho-sunday-ki-line-teaser.mp4
 
   # ───────────── Sat 12 Dec · how we work ─────────────
   - id: sat-am-know-gst
