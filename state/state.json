@@ -24,6 +24,10 @@
    "at": "2026-12-08T22:50:28+05:30",
    "hash": "2b1c1f8860620b29"
   },
+  "wed-live-story": {
+   "at": "2026-12-09T20:16:05+05:30",
+   "hash": "e9e67ecbceae6f4b"
+  },
   "wed-order-group-film": {
    "at": "2026-12-09T19:47:21+05:30",
    "hash": "7c5bfb5711c4924a"
@@ -165,9 +169,16 @@
   "wed-order-group-film": "7c5bfb5711c4924a"
  },
  "removed": {},
+ "revived": {
+  "wed-live-story": {
+   "at": "2026-12-09T20:16:05+05:30",
+   "hash": "e9e67ecbceae6f4b"
+  }
+ },
  "seen_updates": [
-  849049967
+  849049967,
+  849049968
  ],
- "telegram_offset": 849049967,
+ "telegram_offset": 849049968,
  "token": {}
 }
