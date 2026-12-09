@@ -65,6 +65,12 @@
    "late_min": 10,
    "media_id": "18148824370609465",
    "permalink": "https://www.instagram.com/p/DgsWQOzpQr2/"
+  },
+  "wed-am-tip-catalogue": {
+   "at": "2026-12-09T08:30:05+05:30",
+   "late_min": 0,
+   "media_id": "17997830646062999",
+   "permalink": "https://www.instagram.com/stories/modernsolution.in/4048045376535658387"
   }
  },
  "previewed": {
@@ -114,12 +120,7 @@
    "message_id": 68
   }
  },
- "publishing": {
-  "wed-am-tip-catalogue": {
-   "at": "2026-12-09T08:30:00+05:30",
-   "container": "18108871019041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "tue-case-study-carousel": "0cdc2bb7d585acab",
   "tue-intro-carousel": "80fbc6d16a1e6932"
