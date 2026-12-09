@@ -74,6 +74,19 @@ def action_test():
             print(f"✓ Publishing quota used in the last 24 h: {lim.get('quota_usage', '?')} of {lim.get('config', {}).get('quota_total', '?')}")
         except IGError as e:
             print("✗ Instagram rejected the access key:", e); ok = False
+    yt_name = None
+    if env("YT_CLIENT_ID") and env("YT_CLIENT_SECRET") and env("YT_REFRESH_TOKEN"):
+        from .youtube import YouTube
+        try:
+            sn = YouTube(env("YT_CLIENT_ID"), env("YT_CLIENT_SECRET"), env("YT_REFRESH_TOKEN")).channel().get("snippet", {})
+            yt_name = sn.get("title")
+            print(f"✓ YouTube: {yt_name} {sn.get('customUrl', '')}".rstrip())
+        except Exception as e:
+            print("✗ YouTube keys didn't work:", e)
+            print("  On your Mac run: python3 ~/ms-voicelab/youtube/get_youtube_token.py")
+            ok = False
+    else:
+        print("· YouTube keys not set (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN): reels go to Instagram only")
     base = media_base_url()
     items = load()
     if not base:
@@ -95,7 +108,8 @@ def action_test():
     if ok and chat and tg_token:
         Telegram(tg_token, chat).send(f"✅ <b>Connected.</b> I'll post to @{me.get('username')} only what you approve here.\n\n"
                                       f"{len(items)} items are scheduled. Previews arrive 20 hours ahead and every evening at 8:30 PM.\n"
-                                      "/plan shows the next 3 days.")
+                                      + (f"Approved reels also go to YouTube ({yt_name}) as Shorts.\n" if yt_name else "")
+                                      + "/plan shows the next 3 days.")
     print("\nALL GOOD" if ok else "\nFix the ✗ lines above, then run 'test' again.")
     return 0 if ok else 1
 
