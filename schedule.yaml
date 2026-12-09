@@ -377,6 +377,30 @@ posts:
     title: "Video story: how-we-work reel teaser (11.5 s)"
     media: media/stories/teaser-howwework.mp4
 
+  - id: sat-seekho-mangalwar-khaali
+    when: 2026-12-12 20:30
+    type: reel
+    title: "Reel · Seekho #2: Mangalwar khaali (52 s)"
+    media: media/reels/2026-12-12-seekho-mangalwar-khaali.mp4
+    cover: media/covers/2026-12-12-seekho-mangalwar-khaali-cover.jpg
+    caption: |
+      Aapka sabse khaali din kaunsa hai? Comment kijiye.
+
+      Har client ka apna cycle hota hai. Sahi din yaad dilao, woh Tuesday ko bhi aayegi. Teen ilaaj:
+      1. Bina phone ke: register mein aakhri visit, har Monday dekho
+      2. Phone se: WhatsApp Business labels + broadcast (sirf unhe milta hai jinhone aapka number save kiya hai)
+      3. System: har client ka cycle apne aap, sahi din personal message
+
+      Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Save kar lo.
+
+      #seekho #salonowner #salonbusiness #beautyparlour #smallbusinessindia
+
+  - id: sat-seekho-mangalwar-khaali-teaser-story
+    when: 2026-12-12 20:32
+    type: story
+    title: "Video story: Seekho #2 teaser (7 s)"
+    media: media/stories/2026-12-12-seekho-mangalwar-khaali-teaser.mp4
+
   # ───────────── Sun 13 Dec · no feed post ─────────────
   - id: sun-myth-story
     when: 2026-12-13 11:00
