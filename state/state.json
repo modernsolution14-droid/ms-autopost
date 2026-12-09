@@ -97,6 +97,12 @@
    "media_id": "17997830646062999",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4048045376535658387"
   },
+  "wed-live-story": {
+   "at": "2026-12-09T20:16:29+05:30",
+   "late_min": 74,
+   "media_id": "18115571996195315",
+   "permalink": "https://www.instagram.com/stories/modernsolution.in/4048405538433572844"
+  },
   "wed-pm-myth-bot": {
    "at": "2026-12-09T14:30:05+05:30",
    "late_min": 0,
@@ -161,12 +167,7 @@
    "message_id": 68
   }
  },
- "publishing": {
-  "wed-live-story": {
-   "at": "2026-12-09T20:16:24+05:30",
-   "container": "18108964022041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "tue-case-study-carousel": "0cdc2bb7d585acab",
   "tue-intro-carousel": "80fbc6d16a1e6932",
