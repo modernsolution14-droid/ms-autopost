@@ -86,5 +86,8 @@ class Telegram:
         return self._call("getUpdates", {"offset": offset, "timeout": 0,
                                          "allowed_updates": json.dumps(["message", "callback_query"])}) or []
 
+    def webhook_info(self):
+        return self._call("getWebhookInfo", quiet=True)
+
     def me(self):
         return self._call("getMe")

@@ -58,18 +58,30 @@ class Agent:
 
     # ------------------------------------------------------------------ telegram input
     def read_telegram(self):
+        """Reads your taps and commands. Asks Telegram for everything it still holds (no offset), skips the
+        updates we already handled, then confirms them. Unlike asking from a saved offset, this can never
+        silently throw away taps whose numbers are lower than the saved one."""
         if not self.tg:
             return
-        ups = self.tg.updates(self.state["telegram_offset"] + 1 if self.state["telegram_offset"] else None)
-        if not ups:
-            return
-        for u in ups:
+        ups = self.tg.updates(None) or []
+        seen = set(self.state.get("seen_updates") or [])
+        new = [u for u in ups if u["update_id"] not in seen]
+        print(f"telegram: {len(ups)} waiting, {len(new)} new")
+        if not ups and hasattr(self.tg, "webhook_info"):
+            info = self.tg.webhook_info() or {}
+            print("telegram webhook:", {k: info.get(k) for k in ("url", "pending_update_count", "last_error_message")})
+        for u in sorted(new, key=lambda u: u["update_id"]):
+            seen.add(u["update_id"])
             self.state["telegram_offset"] = max(self.state["telegram_offset"], u["update_id"])
             try:
                 self.handle_update(u)
             except Exception as e:
                 print("update failed:", e)
-        self.state.save("telegram")
+        if ups:
+            self.tg.updates(max(u["update_id"] for u in ups) + 1)   # confirm: Telegram drops them now
+        if new:
+            self.state["seen_updates"] = sorted(seen)[-300:]
+            self.state.save("telegram")
 
     def handle_update(self, u):
         if "callback_query" in u:

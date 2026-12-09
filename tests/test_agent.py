@@ -279,6 +279,19 @@ a4.tick()
 ok("sun-howwework-again" not in s4["previewed"] and any("same files as" in t for t in tg.texts(n)),
    "a repeat is blocked before it is even previewed, with an alert")
 
+# Today's bug: taps were never seen. A tap whose update number is lower than the saved position must
+# still be handled, and a tap must never be handled twice.
+s5 = State(_json.loads(_json.dumps(st))); s5["telegram_offset"] = 10**9; s5["seen_updates"] = []
+low = sorted(s5["previewed"])[-1]
+s5["approvals"].pop(low, None); s5["holds"].pop(low, None); s5["posted"].pop(low, None); s5["missed"].pop(low, None)
+tg.queue = []; tg.tap(f"ap|{low}")
+at(12, 18, 0)
+a5 = Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=load(), state=s5, base_url="https://x.github.io/ms-autopost/")
+a5.read_telegram()
+ok(low in s5["approvals"], "a tap with a lower update number than the saved one is still handled")
+s5["approvals"].pop(low); a5.read_telegram()
+ok(low not in s5["approvals"], "the same tap is never handled twice")
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):

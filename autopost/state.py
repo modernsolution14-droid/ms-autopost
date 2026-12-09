@@ -12,6 +12,7 @@ from .config import ROOT, STATE_FILE, in_ci
 
 DEFAULT = {
     "telegram_offset": 0,
+    "seen_updates": [],   # Telegram update ids already handled (newest 300)
     "paused": False,
     "approvals": {},      # id -> {"hash", "at"}
     "holds": {},          # id -> {"at"}
@@ -38,6 +39,8 @@ def merge(remote, local):
             out[k] = {**v, **r} if k in FIRST_WINS else {**r, **v}
         elif k == "telegram_offset":
             out[k] = max(v or 0, r or 0)
+        elif k == "seen_updates":
+            out[k] = sorted(set(v or []) | set(r or []))[-300:]
         else:
             out[k] = v
     return out
