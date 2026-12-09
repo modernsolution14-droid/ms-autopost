@@ -24,6 +24,10 @@
    "at": "2026-12-08T22:50:28+05:30",
    "hash": "2b1c1f8860620b29"
   },
+  "wed-order-group-film": {
+   "at": "2026-12-09T19:47:21+05:30",
+   "hash": "7c5bfb5711c4924a"
+  },
   "wed-pm-myth-bot": {
    "at": "2026-12-08T22:50:27+05:30",
    "hash": "5f437aa5898a6fa1"
@@ -156,6 +160,9 @@
   "wed-order-group-film": "7c5bfb5711c4924a"
  },
  "removed": {},
- "telegram_offset": 849049960,
+ "seen_updates": [
+  849049967
+ ],
+ "telegram_offset": 849049967,
  "token": {}
 }
