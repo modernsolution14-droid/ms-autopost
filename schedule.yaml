@@ -307,6 +307,50 @@ posts:
     title: "Story: Free 15-minute automation check"
     media: media/stories/story-free-check.jpg
 
+  - id: sat-dd-ep2-kursi-khaali
+    when: 2026-12-12 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 2: Kursi khaali (54 s)"
+    media: media/reels/2026-12-12-dd-ep2-kursi-khaali.mp4
+    cover: media/covers/2026-12-12-dd-ep2-kursi-khaali-cover.jpg
+    caption: |
+      Hafte mein kitni baar aapki kursi khaali rehti hai? Comment mein bataiye.
+
+      No-show sabse mehenga hota hai jab koi aur wait kar raha ho.
+      Humara tareeka:
+      → 1 din pehle WhatsApp: 1 = aa raha hoon, 2 = time badlo
+      → jo 2 dabaye, uska slot apne aap waiting list ko
+      → jo pehle HAAN bole, slot uska. Koi call nahi.
+
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo, agla episode kal.
+
+      #dukaandiaries #clinicmanagement #dentist #appointmentbooking #smallbusinessindia
+    youtube:
+      title: "Dukaan Diaries Ep 2: Kursi khaali"
+      description: |
+        Hafte mein kitni baar aapki kursi khaali rehti hai? Comment mein bataiye.
+
+        No-show sabse mehenga hota hai jab koi aur wait kar raha ho.
+        Humara tareeka:
+        → 1 din pehle WhatsApp: 1 = aa raha hoon, 2 = time badlo
+        → jo 2 dabaye, uska slot apne aap waiting list ko
+        → jo pehle HAAN bole, slot uska. Koi call nahi.
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo, agla episode kal.
+
+        #dukaandiaries #clinicmanagement #dentist #appointmentbooking #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "clinic"]
+
+  - id: sat-dd-ep2-kursi-khaali-teaser-story
+    when: 2026-12-12 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 2 teaser (7 s)"
+    media: media/stories/2026-12-12-dd-ep2-kursi-khaali-teaser.mp4
+
   - id: sat-howwework-reel
     when: 2026-12-12 19:00
     type: reel
