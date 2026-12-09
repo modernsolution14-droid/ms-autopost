@@ -51,13 +51,7 @@
    "message_id": 29
   }
  },
- "failed": {
-  "wed-order-group-film": {
-   "at": "2026-12-09T21:02:00+05:30",
-   "attempts": 1,
-   "error": "unexpected error: Telegram getUpdates failed: HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=120)"
-  }
- },
+ "failed": {},
  "holds": {},
  "missed": {
   "wed-live-story": {
@@ -108,6 +102,12 @@
    "late_min": 74,
    "media_id": "18115571996195315",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4048405538433572844"
+  },
+  "wed-order-group-film": {
+   "at": "2026-12-09T21:04:15+05:30",
+   "late_min": 4,
+   "media_id": "17956743150343630",
+   "permalink": "https://www.instagram.com/reel/Dgu6PXIuJNv/"
   },
   "wed-pm-myth-bot": {
    "at": "2026-12-09T14:30:05+05:30",
@@ -183,12 +183,7 @@
    "message_id": 68
   }
  },
- "publishing": {
-  "wed-order-group-film": {
-   "at": "2026-12-09T21:04:02+05:30",
-   "container": "18108974030041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "tue-case-study-carousel": "0cdc2bb7d585acab",
   "tue-intro-carousel": "80fbc6d16a1e6932",
