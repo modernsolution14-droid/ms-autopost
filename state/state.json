@@ -49,7 +49,12 @@
  },
  "failed": {},
  "holds": {},
- "missed": {},
+ "missed": {
+  "wed-live-story": {
+   "at": "2026-12-09T20:10:31+05:30",
+   "reason": "not approved"
+  }
+ },
  "paused": false,
  "posted": {
   "tue-case-study-carousel": {
