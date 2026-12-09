@@ -199,25 +199,49 @@ posts:
     title: "Story: Kaunsa kaam sabse zyada time khaata hai? (reply)"
     media: media/stories/story-question.jpg
 
-  - id: fri-dd-ep1-last-rate
+  - id: fri-dd-ep1-kal-pakka
     when: 2026-12-11 13:30
     type: reel
-    title: "Reel · Dukaan Diaries ep 1: Last rate? (21 s)"
-    media: media/reels/2026-12-11-dd-ep1-last-rate.mp4
-    cover: media/covers/2026-12-11-dd-ep1-last-rate-cover.jpg
+    title: "Reel · Dukaan Diaries ep 1: Kal pakka (56 s)"
+    media: media/reels/2026-12-11-dd-ep1-kal-pakka.mp4
+    cover: media/covers/2026-12-11-dd-ep1-kal-pakka-cover.jpg
     caption: |
-      Har customer. Har baar. 😅
-      Aapke yahan sabse zyada mol-bhaav kaun karta hai? Comment mein bataiye.
+      Aapka sabse bada 'kal pakka' wala kaun hai? 😅 Comment mein bataiye.
 
-      Dukaan Diaries: har dukaan ki roz ki kahani. Follow karo, Ep 2 kal.
+      Udhaar maangna mushkil nahi. Roz 'PAY NOW' bhejna rishta tod deta hai.
+      Humara tareeka:
+      → pehla message izzat se, aapke naam se, UPI button ke saath
+      → customer jo din bole, system wahi din yaad rakhta hai
+      → har subah aapko list: aaj kiska vaada hai
 
-      #dukaandiaries #smallbusinessindia #shopowner #msmeindia #businesscomedy
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo, agla episode kal.
 
-  - id: fri-dd-ep1-last-rate-teaser-story
+      #dukaandiaries #udhaar #paymentreminder #smallbusinessindia #wholesale
+    youtube:
+      title: "Dukaan Diaries Ep 1: Kal pakka"
+      description: |
+        Aapka sabse bada 'kal pakka' wala kaun hai? 😅 Comment mein bataiye.
+
+        Udhaar maangna mushkil nahi. Roz 'PAY NOW' bhejna rishta tod deta hai.
+        Humara tareeka:
+        → pehla message izzat se, aapke naam se, UPI button ke saath
+        → customer jo din bole, system wahi din yaad rakhta hai
+        → har subah aapko list: aaj kiska vaada hai
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo, agla episode kal.
+
+        #dukaandiaries #udhaar #paymentreminder #smallbusinessindia #wholesale
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "wholesale"]
+
+  - id: fri-dd-ep1-kal-pakka-teaser-story
     when: 2026-12-11 13:32
     type: story
     title: "Video story: Dukaan Diaries ep 1 teaser (7 s)"
-    media: media/stories/2026-12-11-dd-ep1-last-rate-teaser.mp4
+    media: media/stories/2026-12-11-dd-ep1-kal-pakka-teaser.mp4
 
   - id: fri-dashboard-reel
     when: 2026-12-11 19:00
