@@ -204,10 +204,12 @@
  "telegram_offset": 849049968,
  "token": {},
  "yt_failed": {},
- "yt_posted": {},
- "yt_uploading": {
+ "yt_posted": {
   "wed-order-group-film": {
-   "at": "2026-12-10T01:15:52+05:30"
+   "at": "2026-12-10T01:15:55+05:30",
+   "url": "https://youtube.com/shorts/k71FMteCGsw",
+   "video_id": "k71FMteCGsw"
   }
- }
+ },
+ "yt_uploading": {}
 }
