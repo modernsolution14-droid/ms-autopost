@@ -70,6 +70,14 @@ class Agent:
         if not ups and hasattr(self.tg, "webhook_info"):
             info = self.tg.webhook_info() or {}
             print("telegram webhook:", {k: info.get(k) for k in ("url", "pending_update_count", "last_error_message")})
+        last = self.state["telegram_offset"]
+        first_new = min((u["update_id"] for u in new), default=None)
+        if last and first_new and 0 < first_new - last - 1 < 10000:
+            # Telegram numbers updates one by one. A gap means another program read (and swallowed) them.
+            gap = first_new - last - 1
+            print(f"telegram: {gap} updates missing before {first_new}")
+            self.alert(f"⚠️ {gap} of your taps or messages never reached me: another program is reading this bot. "
+                       f"Please check your latest approvals with /plan.")
         for u in sorted(new, key=lambda u: u["update_id"]):
             seen.add(u["update_id"])
             self.state["telegram_offset"] = max(self.state["telegram_offset"], u["update_id"])

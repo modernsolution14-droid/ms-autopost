@@ -292,6 +292,16 @@ ok(low in s5["approvals"], "a tap with a lower update number than the saved one 
 s5["approvals"].pop(low); a5.read_telegram()
 ok(low not in s5["approvals"], "the same tap is never handled twice")
 
+# Taps swallowed by another program leave a gap in Telegram's numbering: say so.
+s6 = State(_json.loads(_json.dumps(st))); s6["telegram_offset"] = tg.uid; s6["seen_updates"] = []
+tg.queue = []; tg.uid += 5; tg.say("/plan")
+n = len(tg.sent)
+a6 = Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=load(), state=s6, base_url="https://x.github.io/ms-autopost/")
+a6.read_telegram()
+ok(any("5 of your taps" in t for t in tg.texts(n)), "a gap in Telegram's numbering is reported")
+n = len(tg.sent); tg.say("/plan"); a6.read_telegram()
+ok(not any("never reached me" in t for t in tg.texts(n)), "no false alarm when nothing is missing")
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):
