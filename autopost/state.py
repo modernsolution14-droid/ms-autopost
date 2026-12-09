@@ -21,6 +21,7 @@ DEFAULT = {
     "posted": {},         # id -> {"media_id", "permalink", "at", "late_min"}
     "failed": {},         # id -> {"error", "at", "attempts"}
     "missed": {},         # id -> {"at"}
+    "revived": {},        # id -> {"hash", "at"}: missed, then you said "post now"
     "publishing": {},     # id -> {"container", "at"}: written BEFORE publishing, so a lost reply can be checked
     "removed": {},        # media_id -> {"permalink", "at", "why"}  (duplicates deleted from Instagram)
     "digests": {},        # "YYYY-MM-DD" -> {"message_id", "at"}

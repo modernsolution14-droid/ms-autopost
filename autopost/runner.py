@@ -1,4 +1,5 @@
 """The agent's work on each run: read Telegram, send previews and reminders, post what's due."""
+import re
 import traceback
 from datetime import datetime, time, timedelta
 
@@ -21,6 +22,15 @@ def buttons_approved(iid):
     return kb([[("✅ Approved · tap to hold", f"ho|{iid}")]])
 
 
+def buttons_postnow(iid):
+    return kb([[("📤 Post now", f"pn|{iid}")]])
+
+
+POSTNOW_WORDS = re.compile(r"\b(post|daal|dal|daalo|dalo|bhej|bhejo|upload)\b.*\b(now|abhi|kar ?do|do|it)\b|^/postnow\b|^post now\b",
+                           re.IGNORECASE)
+REVIVE_HOURS = 24      # a missed item can be posted late, on your word, up to this long after its time
+
+
 def buttons_held(iid):
     return kb([[("⏸ On hold · tap to approve", f"ap|{iid}")]])
 
@@ -40,7 +50,14 @@ class Agent:
         return bool(a) and a.get("hash") == it.content_hash() and it.id not in self.state["holds"]
 
     def done(self, it):
-        return it.id in self.state["posted"] or it.id in self.state["missed"]
+        if it.id in self.state["posted"]:
+            return True
+        return it.id in self.state["missed"] and not self.revived(it)
+
+    def revived(self, it):
+        """You said 'post it now' for an item that was missed: it posts on the next run, in the version you saw."""
+        r = (self.state.get("revived") or {}).get(it.id)
+        return bool(r) and r.get("hash") == it.content_hash() and it.id not in self.state["posted"]
 
     def url(self, rel):
         return self.base_url + rel
@@ -114,6 +131,8 @@ class Agent:
         elif cmd == "/resume":
             self.state["paused"] = False
             self.alert("▶️ <b>Resumed.</b> Approved posts will go out on time.")
+        elif cmd == "/postnow" or (msg.get("text") and not cmd.startswith("/")):
+            self.handle_text(msg.get("text") or "", (msg.get("reply_to_message") or {}).get("message_id"))
         elif cmd in ("/start", "/help"):
             self.alert("I post to Instagram only what you approve here.\n\n"
                        "/plan – next 3 days\n/status – what's posted and what's next\n"
@@ -141,6 +160,8 @@ class Agent:
             self.state["approvals"].pop(arg, None)
             self._mark(arg, buttons_held(arg), message_id)
             return f"On hold: {it.label} {clock.fmt(it.when)}. It won't be posted."
+        if action == "pn" and arg in self.by_id:
+            return self.post_now(self.by_id[arg])
         if action in ("apall", "hoall"):
             day = arg
             its = [i for i in self.items if i.when.date().isoformat() == day and not self.done(i)]
@@ -152,6 +173,50 @@ class Agent:
                                                             "hoall|" + day if action == "apall" else "apall|" + day)]]))
             return f"{'Approved' if action == 'apall' else 'Held'} {len(its)} items"
         return "Unknown"
+
+    def post_now(self, it):
+        """Your explicit 'post it now' for a missed item: approve the version you saw and post on this run."""
+        now = clock.now()
+        if it.id in self.state["posted"]:
+            return "Already posted"
+        if it.id not in self.state["missed"] and it.when > now:
+            return f"Not missed: it's due {clock.fmt(it.when)}. Tap Approve on its preview."
+        if now > it.when + timedelta(hours=REVIVE_HOURS):
+            return f"Too old to post now (was due {clock.fmt(it.when)}). Ask Claude for a new time."
+        shown = self.state["previewed"].get(it.id)
+        if shown and shown.get("hash") != it.content_hash():
+            return "This item changed after you saw it. Ask Claude to reschedule it so you get a fresh preview."
+        at = now.isoformat(timespec="seconds")
+        self.state.setdefault("revived", {})[it.id] = {"hash": it.content_hash(), "at": at}
+        self.state["approvals"][it.id] = {"hash": it.content_hash(), "at": at}
+        self.state["holds"].pop(it.id, None)
+        self.state["failed"].pop(it.id, None)
+        self.alert(f"📤 <b>Posting now</b> (you asked):\n{self.header(it)}")
+        return f"Posting now: {it.label}"
+
+    def handle_text(self, text, reply_to=None):
+        """Plain messages. 'post now' (in any common Hinglish form) posts the item you missed: the one whose
+        alert you replied to, or the only one missed in the last 3 hours; otherwise it asks which."""
+        if POSTNOW_WORDS.search(text):
+            now = clock.now()
+            target = (self.state.get("alert_items") or {}).get(str(reply_to)) if reply_to else None
+            if target in self.by_id:
+                self.post_now(self.by_id[target]) if not self.revived(self.by_id[target]) else None
+                return
+            cands = [self.by_id[i] for i, m in self.state["missed"].items()
+                     if i in self.by_id and i not in self.state["posted"] and not self.revived(self.by_id[i])
+                     and now <= self.by_id[i].when + timedelta(hours=REVIVE_HOURS)]
+            recent = [c for c in cands if datetime.fromisoformat(self.state["missed"][c.id]["at"]) >= now - timedelta(hours=3)]
+            if len(cands) == 1 or len(recent) == 1:
+                self.post_now(cands[0] if len(cands) == 1 else recent[0])
+            elif cands:
+                for it in sorted(cands, key=lambda i: i.when):
+                    self.alert(f"Which one? {self.header(it)}", buttons_postnow(it.id))
+            else:
+                self.alert("Nothing was missed in the last 24 hours, so there's nothing to post now. /plan shows what's next.")
+            return
+        self.alert("I understand: <b>post now</b> (for something I skipped), /plan, /status, /pause, /resume.\n"
+                   "For anything else, tell Claude in the project.")
 
     def _mark(self, iid, buttons, message_id=None):
         if not self.tg:
@@ -375,7 +440,7 @@ class Agent:
         if self.done(it) or self.resolve_pending(it):
             return
         now = clock.now()
-        if now > it.when + timedelta(minutes=GRACE_MIN):
+        if now > it.when + timedelta(minutes=GRACE_MIN) and not self.revived(it):
             held = it.id in self.state["holds"]
             reason = "held" if held else ("late" if self.approved(it) else "not approved")
             self.state["missed"][it.id] = {"at": now.isoformat(timespec="seconds"), "reason": reason}
@@ -384,11 +449,18 @@ class Agent:
                 self.alert(f"⏸ Skipped (you put it on hold): {esc(it.title or it.id)}")
                 return
             if reason == "not approved":
-                self.alert(f"⏸ <b>Not posted, because you didn't approve it:</b>\n{self.header(it)}\n"
-                           "Tell Claude a new time if you still want it.")
-                return
-            self.alert(f"❌ <b>Missed and not posted</b> (more than {GRACE_MIN} min late):\n{self.header(it)}\n"
-                       f"Tell Claude a new time and it will reschedule it.")
+                text = (f"⏸ <b>Not posted, because you didn't approve it:</b>\n{self.header(it)}\n"
+                        "Still want it? Tap 📤 Post now (or reply \"post now\" to this message).")
+            else:
+                text = (f"❌ <b>Missed and not posted</b> (more than {GRACE_MIN} min late):\n{self.header(it)}\n"
+                        "Still want it? Tap 📤 Post now (or reply \"post now\" to this message).")
+            mid = self.alert(text, buttons_postnow(it.id))
+            if mid:
+                book = self.state.setdefault("alert_items", {})
+                book[str(mid)] = it.id
+                for old in sorted(book, key=int)[:-50]:
+                    book.pop(old)
+                self.state.save(f"missed alert {it.id}")
             return
         if not self.approved(it):
             return                                   # waits; reminders handle it

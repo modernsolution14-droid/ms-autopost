@@ -302,6 +302,30 @@ ok(any("5 of your taps" in t for t in tg.texts(n)), "a gap in Telegram's numberi
 n = len(tg.sent); tg.say("/plan"); a6.read_telegram()
 ok(not any("never reached me" in t for t in tg.texts(n)), "no false alarm when nothing is missing")
 
+print("Post now: you missed the approval and reply 'post kar do'")
+s7 = State(_json.loads(_json.dumps(st)))
+tg.queue = []; s7["seen_updates"] = []; s7["telegram_offset"] = 0
+before = len(ig_server.published); n = len(tg.sent)
+tg.say("hi")                                           # plain chat gets a short help, not silence
+alert_mid = next(int(m) for m, i in s7.get("alert_items", {}).items() if i == "sat-howwework-reel")
+tg.uid += 1; tg.queue.append({"update_id": tg.uid, "message": {"text": "isko abhi post kar do", "chat": {"id": 42},
+                                                               "reply_to_message": {"message_id": alert_mid}}})
+at(12, 21, 10)
+a7 = Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=load(), state=s7, base_url="https://x.github.io/ms-autopost/")
+a7.tick()
+ok(any("I understand" in t for t in tg.texts(n)), "a plain message gets a short help reply")
+ok("sat-howwework-reel" in s7["posted"] and len(ig_server.published) == before + 1, "'post kar do' posts the missed reel on the same run")
+ok(any("Posting now" in t for t in tg.texts(n)), "confirms on Telegram")
+n = len(tg.sent); before = len(ig_server.published)
+tg.say("post now"); a7.tick()
+ok(len(ig_server.published) == before and not any("Posting now" in t for t in tg.texts(n)),
+   "a second 'post now' never posts it twice (it asks which of the other missed items you mean)")
+# the button on the alert does the same; too old is refused
+s8 = State(_json.loads(_json.dumps(st)))
+a8 = Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=load(), state=s8, base_url="https://x.github.io/ms-autopost/")
+at(14, 21, 0)
+ok("Too old" in a8.apply("pn", "sat-howwework-reel"), "older than 24 h: refused, ask for a new time")
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):
