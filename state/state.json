@@ -25,8 +25,8 @@
    "hash": "81b041e7b0d8d861"
   },
   "fri-seekho-sunday-ki-line": {
-   "at": "2026-12-10T22:30:39+05:30",
-   "hash": "2e843a105ce85dba"
+   "at": "2026-12-11T01:52:32+05:30",
+   "hash": "1bb644438b3f4ec3"
   },
   "fri-seekho-sunday-ki-line-teaser-story": {
    "at": "2026-12-11T01:52:28+05:30",
@@ -354,9 +354,10 @@
   849050020,
   849050021,
   849050022,
-  849050023
+  849050023,
+  849050024
  ],
- "telegram_offset": 849050023,
+ "telegram_offset": 849050024,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
