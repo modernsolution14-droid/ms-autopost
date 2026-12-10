@@ -67,13 +67,7 @@
    "message_id": 29
   }
  },
- "failed": {
-  "thu-orders-teaser-story": {
-   "at": "2026-12-10T18:50:42+05:30",
-   "attempts": 1,
-   "error": "files not reachable on GitHub Pages: media/stories/teaser-orders.mp4 → HTTP 503"
-  }
- },
+ "failed": {},
  "holds": {},
  "missed": {
   "wed-live-story": {
@@ -94,6 +88,12 @@
    "late_min": 10,
    "media_id": "18116246030624877",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4048916248406177855"
+  },
+  "thu-orders-teaser-story": {
+   "at": "2026-12-10T19:02:14+05:30",
+   "late_min": 0,
+   "media_id": "18223018387348207",
+   "permalink": "https://www.instagram.com/stories/modernsolution.in/4049092882882214466"
   },
   "tue-case-study-carousel": {
    "at": "2026-12-08T21:20:06+05:30",
@@ -237,12 +237,7 @@
    "message_id": 68
   }
  },
- "publishing": {
-  "thu-orders-teaser-story": {
-   "at": "2026-12-10T19:02:04+05:30",
-   "container": "18109149488041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "thu-am-tip-order-number": "700d0ff5bed5ac68",
   "thu-orders-poll-story": "e66cae59e4dd41cf",
