@@ -237,7 +237,12 @@
    "message_id": 68
   }
  },
- "publishing": {},
+ "publishing": {
+  "thu-orders-teaser-story": {
+   "at": "2026-12-10T19:02:04+05:30",
+   "container": "18109149488041021"
+  }
+ },
  "reminded": {
   "thu-am-tip-order-number": "700d0ff5bed5ac68",
   "thu-orders-poll-story": "e66cae59e4dd41cf",
