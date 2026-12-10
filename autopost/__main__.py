@@ -173,8 +173,8 @@ def main(argv):
         a = make_agent()
         a.live = True
         a.tick()
-        # On GitHub a run keeps reading your taps live (~8 min) until the next run (every 10 min) takes over.
-        listen = float(env("LISTEN_SECONDS") or (500 if os.environ.get("GITHUB_ACTIONS") else 0))
+        # On GitHub a run keeps reading your taps live (~9.5 min) until the next run (every 10 min) takes over, so there is no gap.
+        listen = float(env("LISTEN_SECONDS") or (570 if os.environ.get("GITHUB_ACTIONS") else 0))
         if listen > 0:
             a.listen(STARTED + listen)
         return 0
