@@ -39,6 +39,10 @@ def buttons_held(iid):
     return kb([[("⏸ On hold · tap to approve", f"ap|{iid}")]])
 
 
+def buttons_replaced(iid):
+    return kb([[("🔁 Old version · approve the new preview below", f"old|{iid}")]])
+
+
 class Agent:
     def __init__(self, tg=None, ig=None, items=None, state=None, base_url=None, yt=None):
         self.tg = tg
@@ -240,6 +244,8 @@ class Agent:
             self.state["approvals"].pop(arg, None)
             self._mark(arg, buttons_held(arg), message_id)
             return f"On hold: {it.label} {clock.fmt(it.when)}. It won't be posted."
+        if action == "old" and arg in self.by_id:
+            return "Old version. Approve the newest preview of this item (further down)."
         if action == "pn" and arg in self.by_id:
             return self.post_now(self.by_id[arg])
         if action in ("apall", "hoall"):
@@ -306,9 +312,9 @@ class Agent:
             self.tg.set_buttons(m, buttons)
 
     # ------------------------------------------------------------------ previews
-    def preview(self, it):
+    def preview(self, it, note=""):
         """Shows exactly what will be posted, with approve/hold buttons on the last message."""
-        h = self.header(it)
+        h = note + self.header(it)
         files = [ROOT / f for f in it.media]
         if it.type == "story":
             mid = (self.tg.send_video if it.is_video else self.tg.send_photo)(files[0], h, buttons_pending(it.id))
@@ -347,10 +353,19 @@ class Agent:
             soon = it.when <= now + timedelta(hours=force_hours or PREVIEW_AHEAD_HOURS)
             tomorrow_after_digest = now >= digest_time and it.when < end_tomorrow
             if soon or tomorrow_after_digest:
+                # A new version of something already previewed (abhay 10 Dec: repeated previews looked like the same
+                # reel being posted 2-3 times): switch the old preview's buttons off and label the new one clearly.
+                old = self.state["previewed"].get(it.id)
+                note = ""
+                if old:
+                    if self.tg and old.get("message_id"):
+                        self.tg.set_buttons(old["message_id"], buttons_replaced(it.id))
+                    note = "🔁 <b>New version</b> · same post, it goes out only once\n"
                 stale = it.id in self.state["approvals"] and not self.approved(it)
                 if stale:
-                    self.alert(f"✏️ <b>Changed after you approved it:</b> {esc(it.title or it.id)}. Please approve it again.")
-                self.preview(it)
+                    self.alert(f"✏️ <b>Changed after you approved it:</b> {esc(it.title or it.id)}. "
+                               "It is the same post (it goes out once): please approve the new version below.")
+                self.preview(it, note)
 
     def send_digest(self, day=None, force=False):
         now = clock.now()

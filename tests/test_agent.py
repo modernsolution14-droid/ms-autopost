@@ -167,6 +167,11 @@ print("Wed: caption changed after approval")
 items = load(); reel = next(i for i in items if i.id == "wed-5kaam-reel"); reel.caption += "\nedited"
 n = len(tg.sent); run(9, 10, 4, items=items)
 ok(any("Changed after you approved it" in t for t in tg.texts(n)), "asks to re-approve when content changes")
+ok(any("New version" in t and "only once" in t for t in tg.texts(n)), "new preview says it is the same post, not a second one")
+old_mid = [m for m, b in tg.buttons.items() if "old|wed-5kaam-reel" in str(b)]
+ok(len(old_mid) == 1, "old preview's buttons switched off")
+n = len(tg.sent); tg.tap("old|wed-5kaam-reel"); run(9, 10, 6, items=items)
+ok(any(k == "toast" and t.startswith("Old version") for k, t in tg.sent[n:]), "tapping the old preview points to the new one")
 run(9, 18, 50, items=items)
 ok("wed-5kaam-reel" not in posted_ids(), "changed reel not posted without new approval")
 ok({"wed-live-story", "wed-5kaam-teaser-story"} <= posted_ids(), "approved stories still went out")
