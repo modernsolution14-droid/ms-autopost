@@ -93,6 +93,12 @@
    "media_id": "18116246030624877",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4048916248406177855"
   },
+  "thu-orders-reel": {
+   "at": "2026-12-10T19:42:56+05:30",
+   "late_min": 42,
+   "media_id": "18104228453453810",
+   "permalink": "https://www.instagram.com/reel/DgxVwgnpQRQ/"
+  },
   "thu-orders-teaser-story": {
    "at": "2026-12-10T19:02:14+05:30",
    "late_min": 0,
@@ -241,12 +247,7 @@
    "message_id": 68
   }
  },
- "publishing": {
-  "thu-orders-reel": {
-   "at": "2026-12-10T19:42:42+05:30",
-   "container": "18109157885041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "thu-am-tip-order-number": "700d0ff5bed5ac68",
   "thu-orders-poll-story": "e66cae59e4dd41cf",
