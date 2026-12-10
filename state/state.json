@@ -12,10 +12,6 @@
    "at": "2026-12-10T20:32:04+05:30",
    "hash": "31f2ff0aca1621bd"
   },
-  "fri-dd-ep1-kal-pakka": {
-   "at": "2026-12-11T01:53:13+05:30",
-   "hash": "a6f901fdf0ae17b1"
-  },
   "fri-question-story": {
    "at": "2026-12-10T20:32:02+05:30",
    "hash": "81b041e7b0d8d861"
@@ -96,6 +92,9 @@
  },
  "failed": {},
  "holds": {
+  "fri-dd-ep1-kal-pakka": {
+   "at": "2026-12-11T01:54:06+05:30"
+  },
   "fri-dd-ep1-kal-pakka-teaser-story": {
    "at": "2026-12-11T01:53:46+05:30"
   },
@@ -358,9 +357,10 @@
   849050026,
   849050027,
   849050028,
-  849050029
+  849050029,
+  849050030
  ],
- "telegram_offset": 849050029,
+ "telegram_offset": 849050030,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
