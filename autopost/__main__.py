@@ -9,13 +9,17 @@
   check    check every file and caption against Instagram's rules (no network)
   plan     print the schedule
 """
+import os
 import sys
+import time
 from datetime import timedelta
 
 from . import clock, preflight
 from .config import env, media_base_url
 from .schedule import load
 from .state import State
+
+STARTED = time.monotonic()
 
 
 def make_agent(need_ig=True):
@@ -166,7 +170,14 @@ def main(argv):
     if action == "test":
         return action_test()
     if action == "tick":
-        make_agent().tick(); return 0
+        a = make_agent()
+        a.live = True
+        a.tick()
+        # On GitHub a run keeps reading your taps live (~8 min) until the next run (every 10 min) takes over.
+        listen = float(env("LISTEN_SECONDS") or (500 if os.environ.get("GITHUB_ACTIONS") else 0))
+        if listen > 0:
+            a.listen(STARTED + listen)
+        return 0
     if action == "digest":
         a = make_agent(need_ig=False)
         a.read_telegram()

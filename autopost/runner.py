@@ -1,5 +1,6 @@
 """The agent's work on each run: read Telegram, send previews and reminders, post what's due."""
 import re
+import time as _time
 import traceback
 from datetime import datetime, time, timedelta
 
@@ -76,17 +77,19 @@ class Agent:
                 print("telegram send failed:", e)
 
     # ------------------------------------------------------------------ telegram input
-    def read_telegram(self):
+    def read_telegram(self, wait=0):
         """Reads your taps and commands. Asks Telegram for everything it still holds (no offset), skips the
         updates we already handled, then confirms them. Unlike asking from a saved offset, this can never
-        silently throw away taps whose numbers are lower than the saved one."""
+        silently throw away taps whose numbers are lower than the saved one. wait > 0: keep the line open
+        that long, so a tap is read the moment you make it. Returns how many new updates were handled."""
         if not self.tg:
-            return
-        ups = self.tg.updates(None) or []
+            return 0
+        ups = (self.tg.updates(None, wait) if wait else self.tg.updates(None)) or []
         seen = set(self.state.get("seen_updates") or [])
         new = [u for u in ups if u["update_id"] not in seen]
-        print(f"telegram: {len(ups)} waiting, {len(new)} new")
-        if not ups and hasattr(self.tg, "webhook_info"):
+        if ups or not wait:
+            print(f"telegram: {len(ups)} waiting, {len(new)} new" + (f" (at {clock.now():%H:%M:%S})" if wait else ""))
+        if not ups and not wait and hasattr(self.tg, "webhook_info"):
             info = self.tg.webhook_info() or {}
             print("telegram webhook:", {k: info.get(k) for k in ("url", "pending_update_count", "last_error_message")})
         last = self.state["telegram_offset"]
@@ -109,6 +112,67 @@ class Agent:
         if new:
             self.state["seen_updates"] = sorted(seen)[-300:]
             self.state.save("telegram")
+        return len(new)
+
+    # ------------------------------------------------------------------ live listening (real runs only)
+    live = False          # set by `python -m autopost tick` on GitHub; tests keep the old one-look behaviour
+
+    def _listen_once(self, seconds):
+        try:
+            return self.read_telegram(wait=max(1, int(seconds)))
+        except Exception as e:
+            msg = str(e)
+            print("telegram listen:", msg)
+            if "onflict" in msg and not getattr(self, "_conflict_warned", False):
+                self._conflict_warned = True
+                self.alert("⚠️ <b>Another program is reading this bot</b>, so some of your taps can get lost.\n"
+                           "Fix: @BotFather → /mybots → this bot → API Token → Revoke, then put the new token in "
+                           "GitHub (ms-autopost secret TELEGRAM_BOT_TOKEN). Ask Claude for the steps.")
+            _time.sleep(3)
+            return 0
+
+    def wait_until(self, when):
+        """Waits for an item's exact minute while keeping the line to Telegram open, so a tap (or a last-second
+        Hold) is handled at once instead of after the wait."""
+        if not (self.live and self.tg):
+            return clock.sleep_until(when)
+        while True:
+            left = (when - clock.now()).total_seconds()
+            if left <= 0:
+                return
+            if left < 3:
+                _time.sleep(left)
+                continue
+            self._listen_once(min(50, left - 1))
+
+    def listen(self, until):
+        """After the run's work, keep listening until `until` (time.monotonic()): every tap is answered on your
+        phone within a second or two and saved. Something you approve that is already due posts right away.
+        The next run starts about a minute after this one ends, so no tap waits longer than that."""
+        if not self.tg:
+            return
+        while True:
+            left = until - _time.monotonic()
+            if left < 3:
+                return
+            if self._listen_once(min(50, left - 2)):
+                self.post_due_now()
+
+    def post_due_now(self):
+        """Items whose time has come and that you have approved (or said 'post now' for): post now, not next run."""
+        self.state.sync()
+        posted = False
+        for it in list(self.items):
+            if it.when > clock.now() or self.done(it) or not (self.approved(it) or self.revived(it)):
+                continue
+            try:
+                self.post(it)
+                posted = posted or it.id in self.state["posted"]
+            except Exception as e:
+                traceback.print_exc()
+                self.fail(it, f"unexpected error: {e}")
+        if posted:
+            self.post_youtube()
 
     def handle_update(self, u):
         if "callback_query" in u:
@@ -486,7 +550,7 @@ class Agent:
         except IGError as e:
             self.fail(it, f"Instagram rejected the media: {e}")
             return
-        clock.sleep_until(it.when)
+        self.wait_until(it.when)
         self.read_telegram()                         # a last-second Hold still wins
         self.state.sync()
         if self.done(it) or self.live_copy(it):

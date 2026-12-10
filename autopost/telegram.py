@@ -82,8 +82,9 @@ class Telegram:
         self._call("answerCallbackQuery", {"callback_query_id": callback_id, "text": text[:200]}, quiet=True)
 
     # ---- receiving ----
-    def updates(self, offset):
-        return self._call("getUpdates", {"offset": offset, "timeout": 0,
+    def updates(self, offset, wait=0):
+        """wait > 0 keeps the request open (long poll): Telegram answers the moment you tap, or after `wait` s."""
+        return self._call("getUpdates", {"offset": offset, "timeout": wait,
                                          "allowed_updates": json.dumps(["message", "callback_query"])}) or []
 
     def webhook_info(self):

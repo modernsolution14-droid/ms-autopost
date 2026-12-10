@@ -409,6 +409,39 @@ yts.token_ok = False; n = len(tg.sent); ytrun(15, 20, 25, [r4])
 ok("yt-reel-4" in s9["posted"] and any("get_youtube_token.py" in t for t in tg.texts(n)), "expired YouTube sign-in: says exactly what to run")
 yts.token_ok = True
 
+print("\nLive listening (real runs): a tap is handled the moment it arrives")
+import time as _t
+class LiveTG(FakeTG):
+    def __init__(self): super().__init__(); self.waits = 0
+    def updates(self, offset, wait=0):
+        if wait: self.waits += 1; _t.sleep(0.01)
+        return FakeTG.updates(self, offset)
+ltg = LiveTG()
+s10 = State({k: (v.copy() if isinstance(v, dict) else v) for k, v in state_mod.DEFAULT.items()})
+lr = dataclasses.replace(reels[0], id="live-reel", when=datetime(2026, 12, 16, 19, 0, tzinfo=TZ), youtube=None)
+at(16, 19, 12)
+la = Agent(tg=ltg, ig=Instagram("TOKEN", "178414"), items=[lr], state=s10, base_url="https://x.github.io/ms-autopost/")
+la.live = True
+la.tick()
+ok("live-reel" not in s10["posted"], "live: not approved yet, so nothing posts")
+ltg.tap("ap|live-reel")
+la.listen(_t.monotonic() + 4)
+ok("live-reel" in s10["posted"] and s10["posted"]["live-reel"]["late_min"] == 12,
+   "live: approved while the run listens, posted straight away (12 min late), not on the next run")
+ok(any(k == "toast" and t.startswith("Approved") for k, t in ltg.sent), "live: the tap gets its reply on the phone at once")
+ok(ltg.waits > 1, "live: keeps the line open for the whole listening window")
+n = len(ltg.sent); la.listen(_t.monotonic() + 3.5)
+ok(sum(1 for k, t in ltg.sent[n:] if "Live" in t) == 0, "live: never posts the same item twice")
+class ConflictTG(LiveTG):
+    def updates(self, offset, wait=0):
+        if wait: raise RuntimeError("Telegram getUpdates: Conflict: terminated by other getUpdates request")
+        return FakeTG.updates(self, offset)
+ctg = ConflictTG()
+ca = Agent(tg=ctg, ig=Instagram("TOKEN", "178414"), items=[], state=s10, base_url="https://x.github.io/ms-autopost/")
+_orig_sleep = runner._time.sleep; runner._time.sleep = lambda s: _orig_sleep(0.05)
+ca.listen(_t.monotonic() + 3.5); runner._time.sleep = _orig_sleep
+ok(sum("Another program is reading this bot" in t for t in ctg.texts()) == 1, "live: another reader of the bot is reported once, with the fix")
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):
