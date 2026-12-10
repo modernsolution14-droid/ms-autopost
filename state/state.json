@@ -1,35 +1,35 @@
 {
  "approvals": {
   "fri-am-q-payment": {
-   "at": "2026-12-10T13:10:47+05:30",
+   "at": "2026-12-10T20:32:01+05:30",
    "hash": "589ca91b2feeed37"
   },
   "fri-dashboard-reel": {
-   "at": "2026-12-10T20:31:28+05:30",
+   "at": "2026-12-10T20:32:03+05:30",
    "hash": "d49e74fee1b7b9fc"
   },
   "fri-dashboard-teaser-story": {
-   "at": "2026-12-10T20:31:33+05:30",
+   "at": "2026-12-10T20:32:04+05:30",
    "hash": "31f2ff0aca1621bd"
   },
   "fri-dd-ep1-kal-pakka": {
-   "at": "2026-12-10T19:52:08+05:30",
+   "at": "2026-12-10T20:32:02+05:30",
    "hash": "cdb374534fb12245"
   },
   "fri-dd-ep1-kal-pakka-teaser-story": {
-   "at": "2026-12-10T19:50:04+05:30",
+   "at": "2026-12-10T20:32:03+05:30",
    "hash": "1f0c1f6e8c0a35d9"
   },
   "fri-question-story": {
-   "at": "2026-12-10T19:52:33+05:30",
+   "at": "2026-12-10T20:32:02+05:30",
    "hash": "81b041e7b0d8d861"
   },
   "fri-seekho-sunday-ki-line": {
-   "at": "2026-12-10T20:31:56+05:30",
+   "at": "2026-12-10T20:32:04+05:30",
    "hash": "a47445ed2f971aae"
   },
   "fri-seekho-sunday-ki-line-teaser-story": {
-   "at": "2026-12-10T20:31:59+05:30",
+   "at": "2026-12-10T20:32:04+05:30",
    "hash": "af4b4921c2119b62"
   },
   "thu-am-tip-order-number": {
@@ -345,9 +345,10 @@
   849050014,
   849050015,
   849050016,
-  849050017
+  849050017,
+  849050018
  ],
- "telegram_offset": 849050017,
+ "telegram_offset": 849050018,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
