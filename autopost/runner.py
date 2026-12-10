@@ -123,6 +123,9 @@ class Agent:
         except Exception as e:
             msg = str(e)
             print("telegram listen:", msg)
+            if "Unauthorized" in msg:              # the bot's token was replaced: the next run uses the new one
+                self._token_gone = True
+                return 0
             if "onflict" in msg and not getattr(self, "_conflict_warned", False):
                 self._conflict_warned = True
                 self.alert("⚠️ <b>Another program is reading this bot</b>, so some of your taps can get lost.\n"
@@ -140,9 +143,8 @@ class Agent:
             left = (when - clock.now()).total_seconds()
             if left <= 0:
                 return
-            if left < 3:
-                _time.sleep(left)
-                continue
+            if left < 3 or getattr(self, "_token_gone", False):
+                return clock.sleep_until(when)
             self._listen_once(min(50, left - 1))
 
     def listen(self, until):
@@ -153,7 +155,7 @@ class Agent:
             return
         while True:
             left = until - _time.monotonic()
-            if left < 3:
+            if left < 3 or getattr(self, "_token_gone", False):
                 return
             if self._listen_once(min(50, left - 2)):
                 self.post_due_now()

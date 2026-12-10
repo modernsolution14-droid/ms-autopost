@@ -442,6 +442,14 @@ _orig_sleep = runner._time.sleep; runner._time.sleep = lambda s: _orig_sleep(0.0
 ca.listen(_t.monotonic() + 3.5); runner._time.sleep = _orig_sleep
 ok(sum("Another program is reading this bot" in t for t in ctg.texts()) == 1, "live: another reader of the bot is reported once, with the fix")
 
+class GoneTG(LiveTG):
+    calls = 0
+    def updates(self, offset, wait=0):
+        GoneTG.calls += 1; raise RuntimeError("Telegram getUpdates: Unauthorized")
+ga = Agent(tg=GoneTG(), ig=Instagram("TOKEN", "178414"), items=[], state=s10, base_url="https://x.github.io/ms-autopost/")
+t0 = _t.monotonic(); ga.listen(_t.monotonic() + 60)
+ok(_t.monotonic() - t0 < 1 and GoneTG.calls == 1, "live: a replaced bot token stops the listening at once (the next run uses the new one)")
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):
