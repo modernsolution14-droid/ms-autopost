@@ -762,7 +762,10 @@ class Agent:
 
     # ------------------------------------------------------------------ the run
     def tick(self):
-        self.read_telegram()
+        try:
+            self.read_telegram()
+        except Exception as e:      # Telegram down for a moment must never stop the posting (10 Dec 21:10 IST)
+            print("telegram read failed, carrying on:", e)
         if self.ig:
             self.refresh_token()
         for iid in [k for k in self.state["publishing"] if k in self.state["posted"]]:

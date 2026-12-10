@@ -1,6 +1,7 @@
 """Telegram bot: previews, approve/hold buttons, alerts. Only talks to your own chat."""
 import html
 import json
+import time
 from pathlib import Path
 
 import requests
@@ -21,14 +22,22 @@ class Telegram:
         self.base = f"https://api.telegram.org/bot{token}"
         self.chat_id = str(chat_id) if chat_id else None
 
+    SAFE_TO_RETRY = {"getUpdates", "getWebhookInfo", "getMe", "editMessageReplyMarkup", "answerCallbackQuery"}
+
     def _call(self, method, data=None, files=None, quiet=False):
-        try:
-            r = session.post(f"{self.base}/{method}", data=data, files=files, timeout=120)
-            body = r.json()
-        except Exception as e:
-            if quiet:
-                return None
-            raise RuntimeError(f"Telegram {method} failed: {e}")
+        tries = 3 if method in self.SAFE_TO_RETRY and not files else 1   # never re-send a message twice
+        for attempt in range(tries):
+            try:
+                r = session.post(f"{self.base}/{method}", data=data, files=files, timeout=120)
+                body = r.json()
+                break
+            except Exception as e:
+                if attempt < tries - 1:          # a network blip (connection reset): wait and ask again
+                    time.sleep(3 * (attempt + 1))
+                    continue
+                if quiet:
+                    return None
+                raise RuntimeError(f"Telegram {method} failed: {e}")
         if not body.get("ok"):
             if quiet:
                 return None

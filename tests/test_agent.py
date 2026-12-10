@@ -450,6 +450,43 @@ ga = Agent(tg=GoneTG(), ig=Instagram("TOKEN", "178414"), items=[], state=s10, ba
 t0 = _t.monotonic(); ga.listen(_t.monotonic() + 60)
 ok(_t.monotonic() - t0 < 1 and GoneTG.calls == 1, "live: a replaced bot token stops the listening at once (the next run uses the new one)")
 
+print("\nTelegram drops the line at the start of a run (10 Dec 21:10 IST): the run still posts")
+class FlakyTG(FakeTG):
+    fails = 1
+    def updates(self, offset, wait=0):
+        if self.fails:
+            self.fails -= 1
+            raise RuntimeError("Telegram getUpdates failed: ('Connection aborted.', ConnectionResetError(104))")
+        return FakeTG.updates(self, offset)
+ftg = FlakyTG(); s12 = State({k: (v.copy() if isinstance(v, dict) else v) for k, v in state_mod.DEFAULT.items()})
+fr = dataclasses.replace(reels[0], id="flaky-reel", when=datetime(2026, 12, 17, 13, 30, tzinfo=TZ), youtube=None)
+s12["approvals"]["flaky-reel"] = {"hash": fr.content_hash(), "at": "2026-12-17T10:00:00+05:30"}
+at(17, 13, 25)
+Agent(tg=ftg, ig=Instagram("TOKEN", "178414"), items=[fr], state=s12, base_url="https://x.github.io/ms-autopost/").tick()
+ok("flaky-reel" in s12["posted"], "Telegram failing at the start of a run doesn't stop the run: the approved reel goes out")
+# but if Telegram stays down right before posting, it waits (a last-second Hold must still win) and retries next run
+import autopost.telegram as tgmod
+calls = []
+class Blip:
+    def post(self, url, data=None, files=None, timeout=None):
+        calls.append(url)
+        if len(calls) == 1: raise requests.ConnectionError("Connection reset by peer")
+        return Resp({"ok": True, "result": []})
+_s, _sl = tgmod.session, tgmod.time.sleep
+tgmod.session, tgmod.time.sleep = Blip(), (lambda s: None)
+ok(tgmod.Telegram("T", "42").updates(None) == [] and len(calls) == 2, "a network blip on reading taps is retried")
+calls.clear()
+class Dead:
+    def post(self, url, data=None, files=None, timeout=None):
+        calls.append(url); raise requests.ConnectionError("Connection reset by peer")
+tgmod.session = Dead()
+try:
+    tgmod.Telegram("T", "42").send("hi")
+except RuntimeError:
+    pass
+ok(len(calls) == 1, "a message is never sent twice: sends are not retried")
+tgmod.session, tgmod.time.sleep = _s, _sl
+
 print("\nComments: new comments come to Telegram with ready replies; your tap posts one")
 import io, contextlib, json as _json
 from autopost import comments as cm
