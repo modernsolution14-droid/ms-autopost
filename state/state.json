@@ -13,8 +13,8 @@
    "hash": "31f2ff0aca1621bd"
   },
   "fri-dd-ep1-kal-pakka": {
-   "at": "2026-12-10T22:30:45+05:30",
-   "hash": "1c48faa318a43881"
+   "at": "2026-12-11T01:53:13+05:30",
+   "hash": "a6f901fdf0ae17b1"
   },
   "fri-dd-ep1-kal-pakka-teaser-story": {
    "at": "2026-12-11T01:52:38+05:30",
@@ -356,9 +356,10 @@
   849050022,
   849050023,
   849050024,
-  849050025
+  849050025,
+  849050026
  ],
- "telegram_offset": 849050025,
+ "telegram_offset": 849050026,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
