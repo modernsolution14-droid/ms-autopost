@@ -28,10 +28,6 @@
    "at": "2026-12-11T01:52:32+05:30",
    "hash": "1bb644438b3f4ec3"
   },
-  "fri-seekho-sunday-ki-line-teaser-story": {
-   "at": "2026-12-11T01:52:28+05:30",
-   "hash": "c00428f5af57f4c2"
-  },
   "thu-am-tip-order-number": {
    "at": "2026-12-10T08:20:36+05:30",
    "hash": "700d0ff5bed5ac68"
@@ -107,7 +103,11 @@
   }
  },
  "failed": {},
- "holds": {},
+ "holds": {
+  "fri-seekho-sunday-ki-line-teaser-story": {
+   "at": "2026-12-11T01:53:23+05:30"
+  }
+ },
  "missed": {
   "wed-live-story": {
    "at": "2026-12-09T20:10:31+05:30",
@@ -357,9 +357,10 @@
   849050023,
   849050024,
   849050025,
-  849050026
+  849050026,
+  849050027
  ],
- "telegram_offset": 849050026,
+ "telegram_offset": 849050027,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
