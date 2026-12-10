@@ -1,5 +1,9 @@
 {
  "approvals": {
+  "thu-am-tip-order-number": {
+   "at": "2026-12-10T08:20:36+05:30",
+   "hash": "700d0ff5bed5ac68"
+  },
   "tue-case-study-carousel": {
    "at": "2026-12-08T21:09:47+05:30",
    "hash": "0cdc2bb7d585acab"
@@ -200,9 +204,11 @@
  },
  "seen_updates": [
   849049967,
-  849049968
+  849049968,
+  849049969,
+  849049970
  ],
- "telegram_offset": 849049968,
+ "telegram_offset": 849049970,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
