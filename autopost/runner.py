@@ -9,6 +9,7 @@ import requests
 from . import clock, preflight
 from .config import (DIGEST_AT, GRACE_MIN, LOOKAHEAD_MIN, PREVIEW_AHEAD_HOURS, REMIND_BEFORE_MIN, ROOT,
                      TOKEN_REFRESH_DAYS, TZ, media_base_url)
+from .comments import ACTIONS as COMMENT_ACTIONS, Desk, card_target
 from .instagram import IGError
 from .schedule import load
 from .state import State
@@ -31,6 +32,7 @@ def buttons_postnow(iid):
 POSTNOW_WORDS = re.compile(r"\b(post|daal|dal|daalo|dalo|bhej|bhejo|upload)\b.*\b(now|abhi|kar ?do|do|it)\b|^/postnow\b|^post now\b",
                            re.IGNORECASE)
 REVIVE_HOURS = 24      # a missed item can be posted late, on your word, up to this long after its time
+COMMENT_EVERY_S = 300  # while a run listens, new Instagram comments are checked this often
 
 
 def buttons_held(iid):
@@ -159,6 +161,8 @@ class Agent:
                 return
             if self._listen_once(min(50, left - 2)):
                 self.post_due_now()
+            if _time.monotonic() - getattr(self, "_comments_at", 0) > COMMENT_EVERY_S:
+                self.check_comments()
 
     def post_due_now(self):
         """Items whose time has come and that you have approved (or said 'post now' for): post now, not next run."""
@@ -188,6 +192,10 @@ class Agent:
         msg = u.get("message") or {}
         if str(msg.get("chat", {}).get("id")) != self.tg.chat_id:
             return
+        about = card_target(msg.get("reply_to_message"))
+        if about and msg.get("text") and not msg["text"].startswith("/"):
+            # your own reply to a comment card: post it under that comment
+            return Desk(self).custom(msg["text"], about[0], about[1], msg["reply_to_message"].get("message_id"))
         cmd = (msg.get("text") or "").strip().split()[0].lower() if msg.get("text") else ""
         if cmd in ("/plan", "/next"):
             self.send_plan(days=3)
@@ -204,9 +212,13 @@ class Agent:
         elif cmd in ("/start", "/help"):
             self.alert("I post to Instagram only what you approve here.\n\n"
                        "/plan – next 3 days\n/status – what's posted and what's next\n"
-                       "/pause – stop all posting\n/resume – start again")
+                       "/pause – stop all posting\n/resume – start again\n\n"
+                       "New Instagram comments come here with two ready replies: tap one, or reply to the card "
+                       "with your own words.")
 
     def apply(self, action, arg, message_id=None):
+        if action in COMMENT_ACTIONS:
+            return Desk(self).apply(action, arg, message_id)
         now = clock.now().isoformat(timespec="seconds")
         if action == "ap" and arg in self.by_id:
             it = self.by_id[arg]
@@ -735,6 +747,19 @@ class Agent:
             more = "I'll try again on the next run." if f["attempts"] < 3 else "Still failing. Send this to Claude."
             self.alert(f"❌ <b>Couldn't put it on YouTube</b> (Instagram is fine)\n{self.header(it)}\n{esc(why)}{hint}\n{more}")
 
+    # ------------------------------------------------------------------ comments
+    def check_comments(self):
+        """New comments come to Telegram with ready replies (see comments.py). Never breaks a run, and never
+        prints a comment: the logs are public."""
+        self._comments_at = _time.monotonic()
+        if not self.ig:
+            return
+        try:
+            Desk(self).check()
+        except Exception as e:
+            where = traceback.extract_tb(e.__traceback__)[-1]
+            print(f"comments: unexpected {type(e).__name__} at {where.filename.split('/')[-1]}:{where.lineno}")
+
     # ------------------------------------------------------------------ the run
     def tick(self):
         self.read_telegram()
@@ -766,3 +791,4 @@ class Agent:
         for iid in [k for k in self.state["yt_uploading"] if k in self.state["yt_posted"]]:
             self.state["yt_uploading"].pop(iid, None)
         self.post_youtube()
+        self.check_comments()

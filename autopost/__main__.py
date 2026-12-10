@@ -76,6 +76,13 @@ def action_test():
                 ok = False
             lim = ig.publishing_limit()
             print(f"✓ Publishing quota used in the last 24 h: {lim.get('quota_usage', '?')} of {lim.get('config', {}).get('quota_total', '?')}")
+            try:   # counts only: comment text never goes in these public logs
+                media = ig.media_with_comments(12)
+                withc = [m for m in media if m.get("comments_count")]
+                n = sum(len(ig.comments(m["id"])) for m in withc[:3])
+                print(f"✓ Comments: readable ({sum(m.get('comments_count') or 0 for m in media)} on the last {len(media)} posts, read {n})")
+            except IGError as e:
+                print("✗ Comments can't be read (needs instagram_manage_comments):", e); ok = False
         except IGError as e:
             print("✗ Instagram rejected the access key:", e); ok = False
     yt_name = None

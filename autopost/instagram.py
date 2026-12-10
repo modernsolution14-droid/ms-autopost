@@ -179,5 +179,31 @@ class Instagram:
         """Deletes one post, reel or story from the account (Meta's IG Media delete endpoint)."""
         return self._call("DELETE", str(media_id), tries=1)
 
+    # ---- comments (needs instagram_manage_comments) ----
+    def username(self):
+        if not getattr(self, "_username", None):
+            self._username = (self.me().get("username") or "").lower()
+        return self._username
+
+    def media_with_comments(self, limit=12):
+        return self._call("GET", f"{self.user_id}/media",
+                          {"fields": "id,caption,permalink,timestamp,comments_count", "limit": limit}).get("data", [])
+
+    def comments(self, media_id):
+        """Top-level comments with their replies (newest 50)."""
+        return self._call("GET", f"{media_id}/comments",
+                          {"fields": "id,text,username,timestamp,hidden,replies{id,text,username,timestamp}",
+                           "limit": 50}).get("data", [])
+
+    def reply_comment(self, comment_id, message):
+        """A public reply under the comment. Sent once only: a lost answer is never re-sent blindly."""
+        return self._call("POST", f"{comment_id}/replies", {"message": message}, tries=1)["id"]
+
+    def hide_comment(self, comment_id, hide=True):
+        return self._call("POST", str(comment_id), {"hide": "true" if hide else "false"}, tries=1)
+
+    def delete_comment(self, comment_id):
+        return self._call("DELETE", str(comment_id), tries=1)
+
     def recent_stories(self):
         return self._call("GET", f"{self.user_id}/stories", {"fields": "id,permalink,timestamp"}).get("data", [])

@@ -450,6 +450,124 @@ ga = Agent(tg=GoneTG(), ig=Instagram("TOKEN", "178414"), items=[], state=s10, ba
 t0 = _t.monotonic(); ga.listen(_t.monotonic() + 60)
 ok(_t.monotonic() - t0 < 1 and GoneTG.calls == 1, "live: a replaced bot token stops the listening at once (the next run uses the new one)")
 
+print("\nComments: new comments come to Telegram with ready replies; your tap posts one")
+import io, contextlib, json as _json
+from autopost import comments as cm
+class CommentIG:
+    """Fake Instagram with two posts and their comments."""
+    def __init__(self):
+        self.calls = []; self.replies = []; self.hidden = {}; self.deleted = []; self.deny = False
+        now = NOW[0]
+        f = lambda d: (now - d).astimezone().strftime("%Y-%m-%dT%H:%M:%S%z")
+        self.f = f
+        self.media = [{"id": "m901", "caption": "Dukaan Diaries Ep 6\nmore", "permalink": "https://www.instagram.com/reel/AAA/",
+                       "timestamp": f(timedelta(hours=5))},
+                      {"id": "m902", "caption": "Seekho", "permalink": "https://www.instagram.com/reel/BBB/",
+                       "timestamp": f(timedelta(days=4))}]
+        self.thread = {"m901": [
+            {"id": "17900000000000001", "text": "Price kitna hai? Mujhe bhi chahiye SECRETTEXT", "username": "ravi_traders",
+             "timestamp": f(timedelta(minutes=30))},
+            {"id": "17900000000000002", "text": "Shukriya sabko", "username": "modernsolutionshq", "timestamp": f(timedelta(minutes=20))},
+            {"id": "17900000000000003", "text": "Hafte mein 3 baar", "username": "mehta_dental", "timestamp": f(timedelta(hours=2)),
+             "replies": {"data": [{"id": "17900000000000004", "text": "Shukriya!", "username": "modernsolutionshq",
+                                   "timestamp": f(timedelta(hours=1))}]}},
+            {"id": "17900000000000005", "text": "🔥🔥", "username": "fan1", "timestamp": f(timedelta(hours=1)),
+             "replies": {"data": [{"id": "17900000000000006", "text": "Yeh kaise kaam karta hai", "username": "fan2",
+                                   "timestamp": f(timedelta(minutes=10))}]}}],
+            "m902": [{"id": "17900000000000007", "text": "Nice", "username": "old_one", "timestamp": f(timedelta(days=4))}]}
+    def request(self, method, url, params=None, data=None, timeout=None):
+        p = {k: v for k, v in (params or data or {}).items() if k != "access_token"}
+        path = re.match(r"https://graph\.\w+\.com/(?:v[\d.]+/)?(.*)", url).group(1)
+        self.calls.append((method, path))
+        if self.deny: return Resp({"error": {"message": "(#10) Application does not have permission", "code": 10}}, 400)
+        if path == "178414" and method == "GET": return Resp({"id": "178414", "username": "modernsolutionshq"})
+        if path == "178414/media": return Resp({"data": [dict(m, comments_count=sum(1 + len((c.get("replies") or {}).get("data", []))
+                                                                                 for c in self.thread[m["id"]])) for m in self.media]})
+        if path.endswith("/comments"): return Resp({"data": self.thread[path.split("/")[0]]})
+        if path.endswith("/replies") and method == "POST":
+            rid = f"1790000000000{len(self.replies) + 100}"; self.replies.append((path.split("/")[0], p["message"], rid))
+            return Resp({"id": rid})
+        if method == "POST": self.hidden[path] = p.get("hide"); return Resp({"success": True})
+        if method == "DELETE": self.deleted.append(path); return Resp({"success": True})
+        return Resp({"error": {"message": f"unhandled {method} {path}", "code": 100}}, 400)
+
+cig = CommentIG(); _old_session = instagram.session; instagram.session = cig
+ctg2 = FakeTG(); s11 = State({k: (v.copy() if isinstance(v, dict) else v) for k, v in state_mod.DEFAULT.items()})
+def cagent(): return Agent(tg=ctg2, ig=Instagram("TOKEN", "178414"), items=[], state=s11, base_url="https://x.github.io/ms-autopost/")
+out = io.StringIO()
+with contextlib.redirect_stdout(out):
+    cagent().check_comments()
+cards = [(i + 1, t) for i, (k, t) in enumerate(ctg2.sent) if "New comment" in t or "New reply" in t]
+ok(len(cards) == 3 and not any(x in t for i, t in cards for x in ("mehta_dental", "old_one", "Shukriya sabko")),
+   "first check: a card for each new comment from others (3), none for our own, already answered or 4-day-old ones")
+lead = next(t for i, t in cards if "ravi_traders" in t)
+ok("wants details" in lead and cm.REPLIES["lead"][0][:30] in lead and "reply to this message" in lead,
+   "the card shows the comment, what kind it is, and two ready replies")
+mid = next(i for i, t in cards if "ravi_traders" in t)
+ok(ctg2.buttons[mid]["inline_keyboard"][0][0]["callback_data"] == "cr|1|17900000000000001|",
+   "Send reply 1 carries the comment in the button (and nothing else)")
+thr = next((i, t) for i, t in cards if "fan2" in t)
+ok("New reply in a comment thread" in thr[1] and "a question" in thr[1] and
+   ctg2.buttons[thr[0]]["inline_keyboard"][0][0]["callback_data"] == "cr|1|17900000000000005|17900000000000006",
+   "a reply inside a thread gets its own card; our answer goes under the thread's first comment")
+logs = out.getvalue()
+ok(not any(x in logs for x in ("SECRETTEXT", "ravi_traders", "17900000000000001", "fan2")),
+   "public logs never show comment text, names or ids")
+dump = _json.dumps(s11)
+ok(not any(x in dump for x in ("SECRETTEXT", "ravi_traders", "17900000000000001", "m901")),
+   "the public records hold only fingerprints, never the comment, the name or the id")
+n = len(ctg2.sent); before = len([c for c in cig.calls if c[1].endswith("/comments")])
+cagent().check_comments()
+ok(len(ctg2.sent) == n and len([c for c in cig.calls if c[1].endswith("/comments")]) == before,
+   "next check: no new comments, no repeat cards, and no comment reads when the counts didn't change")
+
+ctg2.queue.clear(); ctg2.tap("cr|1|17900000000000001|")
+with contextlib.redirect_stdout(io.StringIO()):
+    cagent().read_telegram()
+ok(cig.replies == [("17900000000000001", cm.REPLIES["lead"][0], "1790000000000100")], "tap Send reply 1: that reply is posted under the comment")
+ok(any(k == "toast" and "Reply posted" in t for k, t in ctg2.sent), "the tap is answered on your phone")
+ok(ctg2.buttons[1]["inline_keyboard"][0][0]["callback_data"].startswith("cd|1790000000000100|17900000000000001"),
+   "the card turns into 'Replied · tap to undo'")
+ctg2.tap("cr|2|17900000000000001|")
+cagent().read_telegram()
+ok(len(cig.replies) == 1 and any(k == "toast" and "Already replied" in t for k, t in ctg2.sent), "a second tap never posts a second canned reply")
+ctg2.tap("cd|1790000000000100|17900000000000001|"); cagent().read_telegram()
+ok(cig.deleted == ["1790000000000100"] and ctg2.buttons[1]["inline_keyboard"][0][0]["text"].startswith("1️⃣"),
+   "undo removes our reply from Instagram and brings the reply buttons back")
+
+ctg2.uid += 1
+ctg2.queue.append({"update_id": ctg2.uid, "message": {"text": "Ravi ji, aapko DM kiya hai 🙏", "chat": {"id": 42},
+                   "reply_to_message": {"message_id": mid, "reply_markup": ctg2.buttons[mid]}}})
+with contextlib.redirect_stdout(io.StringIO()) as o2:
+    cagent().read_telegram()
+ok(cig.replies[-1][:2] == ("17900000000000001", "Ravi ji, aapko DM kiya hai 🙏"), "your own words, sent as a reply to the card, are posted under that comment")
+ok(any("Reply posted" in t for t in ctg2.texts()[-3:]) and "aapko DM" not in o2.getvalue(), "you get a ✅, and your words stay out of the logs")
+ctg2.uid += 1
+ctg2.queue.append({"update_id": ctg2.uid, "message": {"text": "post kar do", "chat": {"id": 42},
+                   "reply_to_message": {"message_id": 5, "reply_markup": {}}}})
+nrep = len(cig.replies); cagent().read_telegram()
+ok(len(cig.replies) == nrep, "a reply to any other message is never posted to Instagram")
+
+ctg2.tap(f"ch|17900000000000005|17900000000000006"); cagent().read_telegram()
+ok(cig.hidden.get("17900000000000006") == "true" and "Hidden" in ctg2.buttons[1]["inline_keyboard"][0][0]["text"],
+   "Hide comment hides that comment on Instagram")
+
+ok([cm.intent(t) for t in ("Interested! DM me", "Yeh kaise hota hai?", "3 baar", "🔥🔥", "Badhiya bhai", "ठीक है", "कितना खर्चा?")]
+   == ["lead", "question", "answer", "praise", "praise", "other", "lead"], "comments are sorted into the right kind")
+
+# a key without comment permission: one clear alert a day, and the run goes on
+cig.deny = True; s11["comments_ready"] = True; n = len(ctg2.sent)
+with contextlib.redirect_stdout(io.StringIO()):
+    cagent().check_comments(); cagent().check_comments()
+ok(sum("can't read Instagram comments" in t for t in ctg2.texts(n)) == 1, "missing comment permission: told once, nothing breaks")
+cig.deny = False
+# a flood: at most 8 cards per check, the rest on the next one
+cig.thread["m901"] += [{"id": f"1791000000000{i:04d}", "text": "Mast", "username": f"u{i}", "timestamp": cig.f(timedelta(minutes=5))} for i in range(11)]
+n = len(ctg2.sent); cagent().check_comments(); first_batch = len(ctg2.sent) - n
+cagent().check_comments()
+ok(first_batch == 8 and len(ctg2.sent) - n == 11, "a burst of comments: 8 cards now, the other 3 on the next check, none twice")
+instagram.session = _old_session
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):

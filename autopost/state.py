@@ -29,6 +29,8 @@ DEFAULT = {
     "yt_posted": {},      # id -> {"video_id", "url", "at"}: the Short made from this reel
     "yt_uploading": {},   # id -> {"at"}: written BEFORE uploading, so a lost reply is checked, never re-uploaded blindly
     "yt_failed": {},      # id -> {"error", "at", "attempts"}
+    "comments": {},       # fingerprint of a comment id -> {"at", "s": new/replied/skipped/hidden/own/answered/old, "i"}
+    "comment_counts": {}, # fingerprint of a post id -> comments_count when last read
 }
 FIRST_WINS = ("posted", "missed", "removed", "yt_posted")   # the earliest record of these is the true one
 
