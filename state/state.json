@@ -313,7 +313,12 @@
    "message_id": 68
   }
  },
- "publishing": {},
+ "publishing": {
+  "fri-question-story": {
+   "at": "2026-12-11T13:00:00+05:30",
+   "container": "18109303805041021"
+  }
+ },
  "reminded": {
   "thu-am-tip-order-number": "700d0ff5bed5ac68",
   "thu-orders-poll-story": "e66cae59e4dd41cf",
