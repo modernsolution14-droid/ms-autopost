@@ -97,8 +97,15 @@
    "hash": "5f437aa5898a6fa1"
   }
  },
- "comment_counts": {},
- "comments": {},
+ "comment_counts": {
+  "a98f0c124621d390": 1
+ },
+ "comments": {
+  "b6579d13c59fa9f2": {
+   "at": "2026-12-12T00:27:12+05:30",
+   "s": "own"
+  }
+ },
  "comments_ready": true,
  "digests": {
   "2026-12-08": {
