@@ -408,6 +408,39 @@ posts:
     title: "Story: Automation sirf badi companies ke liye? Nahi. (reply)"
     media: media/stories/story-myth.jpg
 
+  - id: sun-trial-guess-the-business-a
+    when: 2026-12-13 17:00
+    type: reel
+    title: "Reel · Trial reel: Guess the business A host opener (45 s)"
+    media: media/reels/2026-12-13-trial-guess-the-business-a.mp4
+    trial: auto
+    cover: media/covers/2026-12-13-trial-guess-the-business-a-cover.jpg
+    caption: |
+      3 message suno. Business batao.
+      Kitne sahi hue? Comment mein likho: 0/3, 1/3, 2/3 ya 3/3.
+
+      Har business ka WhatsApp alag hota hai. Kirana pe udhaar aur delivery, clinic pe slot aur report, factory pe lot aur sample.
+      Par mess sabka same: sab kuch ek chat mein, aur kuch na kuch chhoot jaata hai.
+
+      Apne business wale dost ko bhejo. Dekhte hain woh kitne sahi karta hai.
+
+      #whatsappbusiness #smallbusinessindia #businessquiz #msmeindia #dukaan
+    youtube:
+      title: "3 message suno, business batao! #shorts"
+      description: |
+        3 message suno. Business batao.
+        Kitne sahi hue? Comment mein likho: 0/3, 1/3, 2/3 ya 3/3.
+
+        Har business ka WhatsApp alag hota hai. Kirana pe udhaar aur delivery, clinic pe slot aur report, factory pe lot aur sample.
+        Par mess sabka same: sab kuch ek chat mein, aur kuch na kuch chhoot jaata hai.
+
+        Apne business wale dost ko bhejo. Dekhte hain woh kitne sahi karta hai.
+
+        #whatsappbusiness #smallbusinessindia #businessquiz #msmeindia #dukaan
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Trial reel", "business automation", "small business India", "WhatsApp automation"]
+
   - id: sun-three-ideas-story
     when: 2026-12-13 18:30
     type: story
