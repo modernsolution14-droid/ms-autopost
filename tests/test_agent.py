@@ -201,6 +201,25 @@ run(11, 12, 50)
 ok("fri-question-story" in posted_ids(), "image story unaffected")
 ig_server.reject_share = False
 
+print("Trial reels (non-followers first)")
+import json as _j
+cid = Instagram("TOKEN", "178414").create_video("https://x/t.mp4", "REELS", caption="c", trial="SS_PERFORMANCE")
+ok(_j.loads(ig_server.containers[cid]["p"]["trial_params"]) == {"graduation_strategy": "SS_PERFORMANCE"}, "trial reel sends trial_params")
+import tempfile, yaml as _y
+from autopost import schedule as _sch
+_tmp = Path(tempfile.mkdtemp()); (_tmp / "schedule.yaml").write_text(_y.safe_dump({"posts": [
+    {"id": "t1", "when": "2026-12-20 19:00", "type": "reel", "media": "media/reels/order-group-story.mp4", "caption": "c", "trial": "auto"},
+    {"id": "t2", "when": "2026-12-20 19:05", "type": "reel", "media": "media/reels/order-group-story.mp4", "caption": "c"}]}))
+_its = {i.id: i for i in _sch.load(_tmp / "schedule.yaml")}
+ok(_its["t1"].trial == "SS_PERFORMANCE" and _its["t2"].trial is None, "schedule reads trial: auto")
+_its["t2"].when = _its["t1"].when; _its["t2"].id = "t1"
+ok(_its["t1"].content_hash() != _its["t2"].content_hash(), "turning trial on or off needs a fresh approval")
+(_tmp / "schedule.yaml").write_text(_y.safe_dump({"posts": [{"id": "t3", "when": "2026-12-20 19:00", "type": "story", "media": "media/stories/story-live.jpg", "trial": "auto"}]}))
+try:
+    _sch.load(_tmp / "schedule.yaml"); ok(False, "story trial refused")
+except _sch.ScheduleError:
+    ok(True, "only reels can be trial reels")
+
 print("Other chats are ignored")
 tg.tap("ap|fri-dashboard-reel", chat="999"); run(10, 20, 4)
 ok("fri-dashboard-reel" not in st["approvals"], "approval from a stranger ignored")

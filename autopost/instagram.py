@@ -1,4 +1,6 @@
 """Instagram API with Instagram Login: create container -> wait until ready -> publish."""
+import json
+
 import requests
 
 from . import clock
@@ -116,13 +118,15 @@ class Instagram:
         return self._create(p)
 
     def create_video(self, url, media_type, caption=None, cover_url=None, share_to_feed=True,
-                     collaborators=None, carousel_item=False):
+                     collaborators=None, carousel_item=False, trial=None):
         p = {"video_url": url, "media_type": media_type}
         if carousel_item: p["is_carousel_item"] = "true"
         if caption: p["caption"] = caption
         if cover_url: p["cover_url"] = cover_url
         if media_type == "REELS": p["share_to_feed"] = "true" if share_to_feed else "false"
         if collaborators: p["collaborators"] = ",".join(collaborators)
+        if trial:   # never optional: if Instagram refuses it, fail rather than post to followers as a normal reel
+            p["trial_params"] = json.dumps({"graduation_strategy": trial})
         return self._create(p, ("share_to_feed", "collaborators", "cover_url"))
 
     def create_carousel(self, children, caption=None, collaborators=None):

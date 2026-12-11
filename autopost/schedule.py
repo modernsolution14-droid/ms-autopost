@@ -31,6 +31,8 @@ class Item:
     collaborators: list = field(default_factory=list)
     share_to_feed: bool = True
     youtube: dict = None          # reels only: {title, description, tags, privacy}; posts a Short after Instagram
+    trial: str = None             # reels only: Instagram Trial Reel, shown to non-followers first.
+                                  # "auto" = SS_PERFORMANCE (goes to followers if it performs), "manual" = MANUAL
 
     @property
     def is_video(self):
@@ -56,7 +58,7 @@ class Item:
         """Changes whenever anything that would be posted changes; an approval is tied to it."""
         h = hashlib.sha256()
         for part in (self.type, self.when.isoformat(), self.caption or "", self.cover or "",
-                     ",".join(self.collaborators), str(self.share_to_feed)):
+                     ",".join(self.collaborators), str(self.share_to_feed), self.trial or ""):
             h.update(part.encode()); h.update(b"\0")
         for f in self.files():
             h.update(f.encode()); h.update(b"\0")
@@ -114,11 +116,20 @@ def load(path=SCHEDULE_FILE):
                   "privacy": str(yt.get("privacy") or "public").strip().lower()}
         else:
             yt = None
+        trial = raw.get("trial")
+        if trial in (None, False, ""):
+            trial = None
+        else:
+            trial = {"auto": "SS_PERFORMANCE", "manual": "MANUAL", True: "SS_PERFORMANCE"}.get(trial if trial is True else str(trial).strip().lower())
+            if not trial:
+                raise ScheduleError(f"{iid}: trial must be auto or manual")
+            if typ != "reel":
+                raise ScheduleError(f"{iid}: only a reel can be a trial reel")
         items.append(Item(
             id=iid, when=_parse_when(raw.get("when"), iid), type=typ, media=[str(m) for m in media],
             title=str(raw.get("title", "")).strip(), caption=(raw.get("caption") or "").strip(),
             cover=raw.get("cover"), collaborators=[str(c).lstrip("@") for c in raw.get("collaborators") or []],
-            share_to_feed=bool(raw.get("share_to_feed", True)), youtube=yt,
+            share_to_feed=bool(raw.get("share_to_feed", True)), youtube=yt, trial=trial,
         ))
     items.sort(key=lambda i: i.when)
     return items

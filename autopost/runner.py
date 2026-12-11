@@ -72,7 +72,10 @@ class Agent:
         return self.base_url + rel
 
     def header(self, it):
-        return f"<b>{esc(clock.fmt(it.when))}</b> · {it.label}\n{esc(it.title or it.id)}"
+        trial = ("\n🧪 <b>Trial reel</b>: shown to non-followers only"
+                 + (", moves to your followers by itself if it does well" if it.trial == "SS_PERFORMANCE" else
+                    ", you decide in the app if followers see it")) if it.trial else ""
+        return f"<b>{esc(clock.fmt(it.when))}</b> · {it.label}\n{esc(it.title or it.id)}{trial}"
 
     def alert(self, text, buttons=None):
         print("TELEGRAM:", text.replace("\n", " | "))
@@ -436,7 +439,7 @@ class Agent:
         elif it.type == "reel":
             cid = ig.create_video(self.url(it.media[0]), "REELS", caption=cap,
                                   cover_url=self.url(it.cover) if it.cover else None,
-                                  share_to_feed=it.share_to_feed, collaborators=it.collaborators)
+                                  share_to_feed=it.share_to_feed, collaborators=it.collaborators, trial=it.trial)
         else:
             children = []
             for m in it.media:
