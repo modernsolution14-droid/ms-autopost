@@ -413,3 +413,142 @@ posts:
     type: story
     title: "Story: Apna business batayiye, hum 3 ideas denge (reply)"
     media: media/stories/story-three-ideas.jpg
+
+  # ───────────── Mon 14 Dec · stories ─────────────
+  - id: mon14-am-tip-order-stage
+    when: 2026-12-14 08:30
+    type: story
+    title: "Morning story: Aaj ka tip, Har order ka stage likhiye: cutting, polish, ready. (reply)"
+    media: media/stories/mon14-am-tip-order-stage.jpg
+
+  - id: mon14-pm-kab-aayega
+    when: 2026-12-14 13:00
+    type: story
+    title: "Afternoon story: Is hafte ki problem, 'Maal kab aayega?' din mein kitni baar? (reply)"
+    media: media/stories/mon14-pm-kab-aayega.jpg
+
+  - id: mon14-night-ek-kaam
+    when: 2026-12-14 21:30
+    type: story
+    title: "Night story: Kal ka ek kaam, Kaunsa kaam roz repeat hota hai? (reply)"
+    media: media/stories/mon14-night-ek-kaam.jpg
+
+
+  # ───────────── Tue 15 Dec · stories ─────────────
+  - id: tue15-am-q-scheme
+    when: 2026-12-15 08:30
+    type: story
+    title: "Morning story: Subah ka sawaal, Electrician ko scheme ka paisa kaise dete ho? (reply)"
+    media: media/stories/tue15-am-q-scheme.jpg
+
+  - id: tue15-pm-myth-crm
+    when: 2026-12-15 13:00
+    type: story
+    title: "Afternoon story: Myth vs Fact, CRM matlab mehnga software? Nahi. (reply)"
+    media: media/stories/tue15-pm-myth-crm.jpg
+
+  - id: tue15-night-app
+    when: 2026-12-15 21:30
+    type: story
+    title: "Night story: Raat ka sawaal, Kaunsa app aapka staff kabhi nahi kholta? (reply)"
+    media: media/stories/tue15-night-app.jpg
+
+
+  # ───────────── Wed 16 Dec · stories ─────────────
+  - id: wed16-am-tip-machine
+    when: 2026-12-16 08:30
+    type: story
+    title: "Morning story: Aaj ka tip, Machine band ho to likhiye: kab, kyun, kitni der. (reply)"
+    media: media/stories/wed16-am-tip-machine.jpg
+
+  - id: wed16-pm-demo-qr-alert
+    when: 2026-12-16 13:00
+    type: story
+    title: "Afternoon story: Demo, QR scan kiya, WhatsApp pe alert aaya. (reply)"
+    media: media/stories/wed16-pm-demo-qr-alert.jpg
+
+  - id: wed16-night-jobwork
+    when: 2026-12-16 21:30
+    type: story
+    title: "Night story: Raat ka sawaal, Job work pe kitna maal bahar pada hai? (reply)"
+    media: media/stories/wed16-night-jobwork.jpg
+
+
+  # ───────────── Thu 17 Dec · stories ─────────────
+  - id: thu17-am-q-rate
+    when: 2026-12-17 08:30
+    type: story
+    title: "Morning story: Subah ka sawaal, 'Aaj ka rate?' din mein kitni baar? (reply)"
+    media: media/stories/thu17-am-q-rate.jpg
+
+  - id: thu17-pm-know-design
+    when: 2026-12-17 13:00
+    type: story
+    title: "Afternoon story: Kya aap jaante the?, Catalogue mein design number daal sakte hain. (reply)"
+    media: media/stories/thu17-pm-know-design.jpg
+
+  - id: thu17-night-galat-order
+    when: 2026-12-17 21:30
+    type: story
+    title: "Night story: Raat ka sawaal, Galat order sabse zyada kis wajah se? (reply)"
+    media: media/stories/thu17-night-galat-order.jpg
+
+
+  # ───────────── Fri 18 Dec · stories ─────────────
+  - id: fri18-am-tip-vaada
+    when: 2026-12-18 08:30
+    type: story
+    title: "Morning story: Aaj ka tip, Udhaar ka reminder vaade ki date pe bhejiye. (reply)"
+    media: media/stories/fri18-am-tip-vaada.jpg
+
+  - id: fri18-pm-faq-staff
+    when: 2026-12-18 13:00
+    type: story
+    title: "Afternoon story: Aapka sawaal, Staff sirf WhatsApp chalata hai? Wahi kaafi hai. (reply)"
+    media: media/stories/fri18-pm-faq-staff.jpg
+
+  - id: fri18-night-time
+    when: 2026-12-18 21:30
+    type: story
+    title: "Night story: Raat ka sawaal, Is hafte sabse zyada time kis kaam ne khaya? (reply)"
+    media: media/stories/fri18-night-time.jpg
+
+
+  # ───────────── Sat 19 Dec · stories ─────────────
+  - id: sat19-am-q-lr
+    when: 2026-12-19 08:30
+    type: story
+    title: "Morning story: Subah ka sawaal, Dispatch ki LR photo kaun bhejta hai? (reply)"
+    media: media/stories/sat19-am-q-lr.jpg
+
+  - id: sat19-pm-manufacturer
+    when: 2026-12-19 13:00
+    type: story
+    title: "Afternoon story: Manufacturer ho?, Dealer ka order group mein kho jaata hai? (reply)"
+    media: media/stories/sat19-pm-manufacturer.jpg
+
+  - id: sat19-night-sunday
+    when: 2026-12-19 21:30
+    type: story
+    title: "Night story: Raat ka sawaal, Sunday ko phone pe kya dekhna chahenge? (reply)"
+    media: media/stories/sat19-night-sunday.jpg
+
+
+  # ───────────── Sun 20 Dec · stories ─────────────
+  - id: sun20-am-tip-hisaab
+    when: 2026-12-20 08:30
+    type: story
+    title: "Morning story: Aaj ka tip, Hafte ka hisaab Sunday ko nahi, roz shaam 5 minute. (reply)"
+    media: media/stories/sun20-am-tip-hisaab.jpg
+
+  - id: sun20-pm-free-check
+    when: 2026-12-20 13:00
+    type: story
+    title: "Afternoon story: Free check, Ek kaam batayiye. Hum free mein check karenge. (reply)"
+    media: media/stories/sun20-pm-free-check.jpg
+
+  - id: sun20-night-next-reel
+    when: 2026-12-20 21:30
+    type: story
+    title: "Night story: Raat ka sawaal, Agle hafte kis problem ki reel dekhna chahenge? (reply)"
+    media: media/stories/sun20-night-next-reel.jpg
