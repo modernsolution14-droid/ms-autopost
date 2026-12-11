@@ -460,6 +460,24 @@ posts:
     title: "Afternoon story: Is hafte ki problem, 'Maal kab aayega?' din mein kitni baar? (reply)"
     media: media/stories/mon14-pm-kab-aayega.jpg
 
+  - id: mon-trial-guess-the-business-b
+    when: 2026-12-14 17:00
+    type: reel
+    title: "Reel · Trial reel: Guess the business B flood opener (45 s)"
+    media: media/reels/2026-12-14-trial-guess-the-business-b.mp4
+    trial: auto
+    cover: media/covers/2026-12-14-trial-guess-the-business-b-cover.jpg
+    caption: |
+      3 message suno. Business batao.
+      Kitne sahi hue? Comment mein likho: 0/3, 1/3, 2/3 ya 3/3.
+
+      Har business ka WhatsApp alag hota hai. Kirana pe udhaar aur delivery, clinic pe slot aur report, factory pe lot aur sample.
+      Par mess sabka same: sab kuch ek chat mein, aur kuch na kuch chhoot jaata hai.
+
+      Apne business wale dost ko bhejo. Dekhte hain woh kitne sahi karta hai.
+
+      #whatsappbusiness #smallbusinessindia #businessquiz #msmeindia #dukaan
+
   - id: mon14-night-ek-kaam
     when: 2026-12-14 21:30
     type: story
