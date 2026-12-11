@@ -1,4 +1,7 @@
 {
+ "alert_items": {
+  "186": "fri-seekho-sunday-ki-line"
+ },
  "approvals": {
   "fri-am-q-payment": {
    "at": "2026-12-10T20:32:01+05:30",
