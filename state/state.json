@@ -892,6 +892,11 @@
    "url": "https://youtube.com/shorts/cork5UBaNgo",
    "video_id": "cork5UBaNgo"
   },
+  "sat-mithu-ka-card-reel": {
+   "at": "2026-12-12T21:00:18+05:30",
+   "url": "https://youtube.com/shorts/pcz-4Oc1wJY",
+   "video_id": "pcz-4Oc1wJY"
+  },
   "sat-seekho-mangalwar-khaali": {
    "at": "2026-12-12T20:32:17+05:30",
    "url": "https://youtube.com/shorts/TjreTW6Zndw",
@@ -923,9 +928,5 @@
    "video_id": "k71FMteCGsw"
   }
  },
- "yt_uploading": {
-  "sat-mithu-ka-card-reel": {
-   "at": "2026-12-12T21:00:15+05:30"
-  }
- }
+ "yt_uploading": {}
 }
