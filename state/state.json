@@ -175,11 +175,6 @@
   }
  },
  "failed": {
-  "sat-trial-factory-x-ray-5": {
-   "at": "2026-12-12T12:19:28+05:30",
-   "attempts": 13,
-   "error": "Instagram rejected the media: The Instagram account does not meet the trial reel follower requirement to create trial reels. (code 10/2207081)"
-  },
   "sun-trial-143-calls-truck-kahan": {
    "at": "2026-12-12T12:19:32+05:30",
    "attempts": 12,
@@ -266,6 +261,12 @@
    "late_min": 0,
    "media_id": "18058038383813258",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4050355226859147382"
+  },
+  "sat-trial-factory-x-ray-5": {
+   "at": "2026-12-12T13:11:08+05:30",
+   "late_min": 26,
+   "media_id": "18121946519048204",
+   "permalink": "https://www.instagram.com/reel/Dg1yef_hcLy/"
   },
   "sat-trial-main-ek-bill-hoon": {
    "at": "2026-12-12T13:10:00+05:30",
@@ -540,12 +541,7 @@
    "message_id": 68
   }
  },
- "publishing": {
-  "sat-trial-factory-x-ray-5": {
-   "at": "2026-12-12T13:10:56+05:30",
-   "container": "18109513397041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "fri-seekho-sunday-ki-line": "22d773d3313138d1",
   "fri-seekho-sunday-ki-line-teaser-story": "04e8c8f2361324de",
