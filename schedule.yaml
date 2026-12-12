@@ -482,7 +482,7 @@ posts:
   - id: sat-flex-rate-kya-hai
     when: 2026-12-12 21:30
     type: reel
-    title: "Reel · Flex: 'rate kya hai?' 20 baar, ab bot bhejta hai (14 s, face covered)"
+    title: "Reel · Flex: 'rate kya hai?' 20 baar, ab bot bhejta hai (14 s, face covered) + YouTube"
     media: media/reels/2026-12-12-flex-rate-kya-hai.mp4
     cover: media/covers/2026-12-12-flex-rate-kya-hai-cover.jpg
     caption: |
@@ -491,6 +491,18 @@ posts:
       Aur main... bas flex karta hoon 💪😎
       Din mein kitni baar aata hai? Number likho 👇
       #manufacturer #wholesale #msmeindia #automation #businessgrowth
+    youtube:
+      title: "Din bhar 'rate kya hai?' Ab bot catalogue bhejta hai 🤖"
+      description: |
+        Pehle din bhar "rate kya hai?" 😮‍💨📱
+        Ab bot catalogue bhej deta hai 🤖⚡
+        Aur main... bas flex karta hoon 💪😎
+        Din mein kitni baar aata hai? Number likho 👇
+
+        #manufacturer #wholesale #msmeindia #automation #businessgrowth
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "WhatsApp automation", "manufacturer", "wholesale", "business automation", "MSME"]
 
   - id: sat-seekho-mangalwar-khaali-teaser-story
     when: 2026-12-12 20:32
