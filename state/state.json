@@ -174,13 +174,7 @@
    "message_id": 185
   }
  },
- "failed": {
-  "sun-trial-143-calls-truck-kahan": {
-   "at": "2026-12-12T12:19:32+05:30",
-   "attempts": 12,
-   "error": "Instagram rejected the media: The Instagram account does not meet the trial reel follower requirement to create trial reels. (code 10/2207081)"
-  }
- },
+ "failed": {},
  "holds": {},
  "missed": {
   "fri-seekho-sunday-ki-line": {
@@ -279,6 +273,12 @@
    "late_min": 0,
    "video_id": "ji-ActSUzsc",
    "youtube": "https://youtube.com/shorts/ji-ActSUzsc"
+  },
+  "sun-trial-143-calls-truck-kahan": {
+   "at": "2026-12-12T13:12:13+05:30",
+   "late_min": 22,
+   "media_id": "18260260987308747",
+   "permalink": "https://www.instagram.com/reel/Dg1ymrNhogK/"
   },
   "thu-am-tip-order-number": {
    "at": "2026-12-10T08:30:04+05:30",
@@ -541,12 +541,7 @@
    "message_id": 68
   }
  },
- "publishing": {
-  "sun-trial-143-calls-truck-kahan": {
-   "at": "2026-12-12T13:11:43+05:30",
-   "container": "18109513703041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "fri-seekho-sunday-ki-line": "22d773d3313138d1",
   "fri-seekho-sunday-ki-line-teaser-story": "04e8c8f2361324de",
