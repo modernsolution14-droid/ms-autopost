@@ -65,6 +65,10 @@
    "at": "2026-12-12T18:27:16+05:30",
    "hash": "5cbeb91a2069286b"
   },
+  "sat-mithu-ka-card-reel": {
+   "at": "2026-12-12T20:35:46+05:30",
+   "hash": "dfcb989fe377abd3"
+  },
   "sat-seekho-mangalwar-khaali": {
    "at": "2026-12-12T11:54:10+05:30",
    "hash": "14db3083dbde42b3"
@@ -860,9 +864,10 @@
   849050078,
   849050079,
   849050080,
-  849050081
+  849050081,
+  849050082
  ],
- "telegram_offset": 849050081,
+ "telegram_offset": 849050082,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
