@@ -370,30 +370,6 @@ posts:
 
       #paymentreminder #udhaar #msmeindia #traders #smallbusinessindia
 
-  - id: sat-mithu-ka-card
-    when: 2026-12-12 18:00
-    type: short
-    title: "YouTube Short: Mithu ka card (43 s). Instagram: abhay posts it by hand as a trial reel"
-    media: media/reels/2026-12-12-mithu-ka-card.mp4
-    youtube:
-      title: "Mithu ne aapke business ka card nikaala? 🦜"
-      description: |
-        Mithu ne aapke business ka card nikaala?
-
-        Aapka business nahi aaya? Comment mein apna business likho. Agli Short mein Mithu aapka card nikaalega. Subscribe kar lo.
-
-        Aaj ke card:
-        Wholesale: "kal pakka" 6 mahine → party ki tareekh likho, usi din yaad dilao
-        Factory: kaagaz pe poora maal, godown mein kam → gate pe register, har shaam milao
-        Dukaan: jo sabse zyada bikta hai, wahi khatam → top 20 cheezon ki list, roz shaam 2 minute
-
-        Grah nahi, hisaab.
-
-        #businesstips #smallbusinessindia #msmeindia #wholesale #factory
-
-        Instagram: @modernsolution.in
-      tags: ["Modern Solution", "business tips", "small business India", "MSME", "wholesale", "factory"]
-
   - id: sat-howwework-reel
     when: 2026-12-12 19:00
     type: reel
@@ -438,6 +414,37 @@ posts:
     title: "Video story: how-we-work reel teaser (11.5 s)"
     media: media/stories/teaser-howwework.mp4
 
+  - id: sat-mithu-ka-card
+    when: 2026-12-12 20:00
+    type: reel
+    title: "Reel · Mithu ka card (43 s) + YouTube. Normal reel: trial needs 200 followers"
+    media: media/reels/2026-12-12-mithu-ka-card.mp4
+    cover: media/covers/2026-12-12-mithu-ka-card-cover.jpg
+    caption: |
+      Mithu ne aapke business ka card nikaala? 🦜🃏
+      Grah nahi, hisaab hai asli dosh 😅📒
+      Aapka business nahi aaya? Comment mein likho 👇
+      Follow karo, agla card aapka ✨
+      #businesstips #msmeindia #wholesale #factory #smallbusinessindia
+    youtube:
+      title: "Mithu ne aapke business ka card nikaala? 🦜"
+      description: |
+        Mithu ne aapke business ka card nikaala?
+
+        Aapka business nahi aaya? Comment mein apna business likho. Agli Short mein Mithu aapka card nikaalega. Subscribe kar lo.
+
+        Aaj ke card:
+        Wholesale: "kal pakka" 6 mahine → party ki tareekh likho, usi din yaad dilao
+        Factory: kaagaz pe poora maal, godown mein kam → gate pe register, har shaam milao
+        Dukaan: jo sabse zyada bikta hai, wahi khatam → top 20 cheezon ki list, roz shaam 2 minute
+
+        Grah nahi, hisaab.
+
+        #businesstips #smallbusinessindia #msmeindia #wholesale #factory
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business tips", "small business India", "MSME", "wholesale", "factory"]
+
   - id: sat-seekho-mangalwar-khaali
     when: 2026-12-12 20:30
     type: reel
@@ -471,6 +478,19 @@ posts:
       Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Save kar lo.
 
       #seekho #salonowner #salonbusiness #beautyparlour #smallbusinessindia
+
+  - id: sat-flex-rate-kya-hai
+    when: 2026-12-12 21:30
+    type: reel
+    title: "Reel · Flex: 'rate kya hai?' 20 baar, ab bot bhejta hai (14 s, face covered)"
+    media: media/reels/2026-12-12-flex-rate-kya-hai.mp4
+    cover: media/covers/2026-12-12-flex-rate-kya-hai-cover.jpg
+    caption: |
+      Pehle din bhar "rate kya hai?" 😮‍💨📱
+      Ab bot catalogue bhej deta hai 🤖⚡
+      Aur main... bas flex karta hoon 💪😎
+      Din mein kitni baar aata hai? Number likho 👇
+      #manufacturer #wholesale #msmeindia #automation #businessgrowth
 
   - id: sat-seekho-mangalwar-khaali-teaser-story
     when: 2026-12-12 20:32
