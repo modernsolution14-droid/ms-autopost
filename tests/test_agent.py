@@ -326,6 +326,25 @@ ok(any("5 of your taps" in t for t in tg.texts(n)), "a gap in Telegram's numberi
 n = len(tg.sent); tg.say("/plan"); a6.read_telegram()
 ok(not any("never reached me" in t for t in tg.texts(n)), "no false alarm when nothing is missing")
 
+print("Held, missed, then moved to a later time (12 Dec, Mithu): a fresh preview, not a silent skip")
+items_h = load()
+held = copy.copy(next(i for i in items_h if i.id == "thu-orders-poll-story"))
+sh = State(_json.loads(_json.dumps(st)))
+ok("thu-orders-poll-story" in sh["holds"] and "thu-orders-poll-story" in sh["missed"], "start: held and skipped")
+at(12, 18, 0)
+ah = Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=[held], state=sh, base_url="https://x.github.io/ms-autopost/")
+ok(ah.done(held), "the version you held stays skipped")
+held.when = datetime(2026, 12, 12, 20, 0, tzinfo=TZ)
+ok(not ah.done(held), "moved later: it is a new version, not done")
+n = len(tg.sent); ah.send_previews()
+ok(sh["previewed"]["thu-orders-poll-story"]["hash"] == held.content_hash() and "thu-orders-poll-story" not in sh["holds"]
+   and "thu-orders-poll-story" not in sh["missed"] and any("Your Hold was on the old version" in t for t in tg.texts(n)),
+   "new preview sent, the old Hold and skip dropped, and you're told why")
+ok("thu-orders-poll-story" not in sh["approvals"], "nothing is approved for you: the new version still needs your tap")
+sh["missed"]["x-old"] = {"at": "2026-12-10T10:00:00+05:30", "reason": "not approved", "hash": "zz"}
+old_it = copy.copy(held); old_it.id = "x-old"; old_it.when = datetime(2026, 12, 10, 9, 0, tzinfo=TZ)
+ok(ah.done(old_it), "an old skipped item edited later (still in the past) stays skipped: no repeat alerts")
+
 print("Post now: you missed the approval and reply 'post kar do'")
 s7 = State(_json.loads(_json.dumps(st)))
 tg.queue = []; s7["seen_updates"] = []; s7["telegram_offset"] = 0

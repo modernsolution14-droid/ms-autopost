@@ -61,7 +61,17 @@ class Agent:
     def done(self, it):
         if it.id in self.state["posted"]:
             return True
-        return it.id in self.state["missed"] and not self.revived(it)
+        return it.id in self.state["missed"] and not self.revived(it) and not self.superseded(it)
+
+    def superseded(self, it):
+        """A missed (or held) item that was changed or moved later afterwards is a NEW version, not the missed one
+        (12 Dec: Mithu was held at 6 PM, then rescheduled for 8 PM under the same id and silently skipped)."""
+        m = self.state["missed"].get(it.id)
+        if not m or it.id in self.state["posted"] or it.when < clock.now() - timedelta(minutes=GRACE_MIN):
+            return False                                       # still in the past: it stays missed (no repeat alerts)
+        if m.get("hash"):
+            return m["hash"] != it.content_hash()
+        return it.when > datetime.fromisoformat(m["at"])      # older records without a hash: moved past the miss
 
     def revived(self, it):
         """You said 'post it now' for an item that was missed: it posts on the next run, in the version you saw."""
@@ -366,6 +376,10 @@ class Agent:
                     if self.tg and old.get("message_id"):
                         self.tg.set_buttons(old["message_id"], buttons_replaced(it.id))
                     note = "🔁 <b>New version</b> · same post, it goes out only once\n"
+                    if self.state["missed"].pop(it.id, None) is not None:
+                        note += "The old version was skipped; this one is new.\n"
+                    if self.state["holds"].pop(it.id, None) is not None:   # a Hold covers the version you saw
+                        note += "⏸ Your Hold was on the old version. Approve or Hold this one.\n"
                 stale = it.id in self.state["approvals"] and not self.approved(it)
                 if stale:
                     self.alert(f"✏️ <b>Changed after you approved it:</b> {esc(it.title or it.id)}. "
@@ -548,7 +562,7 @@ class Agent:
         if now > it.when + timedelta(minutes=GRACE_MIN) and not self.revived(it):
             held = it.id in self.state["holds"]
             reason = "held" if held else ("late" if self.approved(it) else "not approved")
-            self.state["missed"][it.id] = {"at": now.isoformat(timespec="seconds"), "reason": reason}
+            self.state["missed"][it.id] = {"at": now.isoformat(timespec="seconds"), "reason": reason, "hash": it.content_hash()}
             self.state.save(f"missed {it.id}")
             if held:
                 self.alert(f"⏸ Skipped (you put it on hold): {esc(it.title or it.id)}")
