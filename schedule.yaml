@@ -414,10 +414,10 @@ posts:
     title: "Video story: how-we-work reel teaser (11.5 s)"
     media: media/stories/teaser-howwework.mp4
 
-  - id: sat-mithu-ka-card
-    when: 2026-12-12 20:00
+  - id: sat-mithu-ka-card-reel
+    when: 2026-12-12 21:00
     type: reel
-    title: "Reel · Mithu ka card (43 s) + YouTube. Normal reel: trial needs 200 followers"
+    title: "Reel · Mithu ka card (43 s) + YouTube. Normal reel (the 6 PM version was on Hold)"
     media: media/reels/2026-12-12-mithu-ka-card.mp4
     cover: media/covers/2026-12-12-mithu-ka-card-cover.jpg
     caption: |
