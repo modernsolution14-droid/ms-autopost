@@ -351,6 +351,26 @@ posts:
     title: "Video story: Dukaan Diaries ep 2 teaser (7 s)"
     media: media/stories/2026-12-12-dd-ep2-kursi-khaali-teaser.mp4
 
+  - id: sat-trial-main-ek-bill-hoon
+    when: 2026-12-12 16:00
+    type: reel
+    title: "Reel · Trial reel: Main ek bill hoon (43 s)"
+    media: media/reels/2026-12-12-trial-main-ek-bill-hoon.mp4
+    trial: auto
+    cover: media/covers/2026-12-12-trial-main-ek-bill-hoon-cover.jpg
+    caption: |
+      Aapki file mein kitne bill so rahe hain? Comment mein ginti likho.
+
+      Ek ₹52,000 ka bill. Din 1 print hua, din 7 file mein, din 45 dhool mein.
+      Humara tareeka:
+      → grahak ne jo tareekh boli, system wahi yaad rakhta hai
+      → ussi din, pyaar se, uska apna vaada yaad dilata hai
+      → bill ghar pahunchta hai, aap kisi ko call nahi karte
+
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #paymentreminder #udhaar #msmeindia #traders #smallbusinessindia
+
   - id: sat-howwework-reel
     when: 2026-12-12 19:00
     type: reel
