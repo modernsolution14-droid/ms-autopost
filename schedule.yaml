@@ -491,6 +491,30 @@ posts:
     title: "Story: Apna business batayiye, hum 3 ideas denge (reply)"
     media: media/stories/story-three-ideas.jpg
 
+  - id: sun-seekho-overtime-ki-ladaai
+    when: 2026-12-13 21:30
+    type: reel
+    title: "Reel · Seekho #3: Overtime ki ladaai (56 s)"
+    media: media/reels/2026-12-13-seekho-overtime-ki-ladaai.mp4
+    cover: media/covers/2026-12-13-seekho-overtime-ki-ladaai-cover.jpg
+    caption: |
+      Aapke yahan overtime pe mahine mein kitni bahas hoti hai? Comment kijiye.
+
+      Haazri aur overtime: teen ilaaj.
+      1. Bina phone ke: gate pe ek register, time likhne wala ek aadmi
+      2. Machine: biometric (par ghise ya chemical wale haathon pe fingerprint aksar nahi padhta)
+      3. System: har karigar ka QR card, gate pe tablet: scan + photo + time, overtime khud judta hai
+
+      Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Save kar lo.
+
+      #seekho #factoryowner #manufacturing #attendance #msmeindia
+
+  - id: sun-seekho-overtime-ki-ladaai-teaser-story
+    when: 2026-12-13 21:32
+    type: story
+    title: "Video story: Seekho #3 teaser (7 s)"
+    media: media/stories/2026-12-13-seekho-overtime-ki-ladaai-teaser.mp4
+
   # ───────────── Mon 14 Dec · stories ─────────────
   - id: mon14-am-tip-order-stage
     when: 2026-12-14 08:30
