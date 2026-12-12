@@ -421,6 +421,26 @@ posts:
     title: "Video story: Seekho #2 teaser (7 s)"
     media: media/stories/2026-12-12-seekho-mangalwar-khaali-teaser.mp4
 
+  - id: sat-trial-factory-x-ray-5
+    when: 2026-12-12 23:00
+    type: reel
+    title: "Reel · Trial reel: Factory X-ray 5 leaks (33 s)"
+    media: media/reels/2026-12-12-trial-factory-x-ray-5.mp4
+    trial: auto
+    cover: media/covers/2026-12-12-trial-factory-x-ray-5-cover.jpg
+    caption: |
+      Is factory mein 5 leak chhupe hain. Reel rok ke dhoondo, phir comment karo: __/5
+
+      1. Machine ON, operator chai par
+      2. Scrap jo kisi register mein nahi
+      3. Raat bhar jalti lights
+      4. Godown mein pada maal, phir se order
+      5. Maalik ka phone, har 10 minute
+
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #factory #manufacturing #msmeindia #factorymanagement #smallbusinessindia
+
   # ───────────── Sun 13 Dec · no feed post ─────────────
   - id: sun-myth-story
     when: 2026-12-13 11:00
