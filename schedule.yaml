@@ -544,9 +544,8 @@ posts:
   - id: sun-trial-guess-the-business-a
     when: 2026-12-13 17:00
     type: reel
-    title: "Reel · Trial reel: Guess the business A host opener (45 s)"
+    title: "Reel · Quiz: Guess the business (45 s, normal reel: trial reels need 200 followers)"
     media: media/reels/2026-12-13-trial-guess-the-business-a.mp4
-    trial: auto
     cover: media/covers/2026-12-13-trial-guess-the-business-a-cover.jpg
     caption: |
       3 message suno. Business batao.
@@ -633,24 +632,6 @@ posts:
     title: "Afternoon story: Is hafte ki problem, 'Maal kab aayega?' din mein kitni baar? (reply)"
     media: media/stories/mon14-pm-kab-aayega.jpg
 
-  - id: mon-trial-guess-the-business-b
-    when: 2026-12-14 17:00
-    type: reel
-    title: "Reel · Trial reel: Guess the business B flood opener (45 s)"
-    media: media/reels/2026-12-14-trial-guess-the-business-b.mp4
-    trial: auto
-    cover: media/covers/2026-12-14-trial-guess-the-business-b-cover.jpg
-    caption: |
-      3 message suno. Business batao.
-      Kitne sahi hue? Comment mein likho: 0/3, 1/3, 2/3 ya 3/3.
-
-      Har business ka WhatsApp alag hota hai. Kirana pe udhaar aur delivery, clinic pe slot aur report, factory pe lot aur sample.
-      Par mess sabka same: sab kuch ek chat mein, aur kuch na kuch chhoot jaata hai.
-
-      Apne business wale dost ko bhejo. Dekhte hain woh kitne sahi karta hai.
-
-      #whatsappbusiness #smallbusinessindia #businessquiz #msmeindia #dukaan
-
   - id: mon14-night-ek-kaam
     when: 2026-12-14 21:30
     type: story
@@ -670,24 +651,6 @@ posts:
     type: story
     title: "Afternoon story: Myth vs Fact, CRM matlab mehnga software? Nahi. (reply)"
     media: media/stories/tue15-pm-myth-crm.jpg
-
-  - id: tue-trial-guess-the-business-c
-    when: 2026-12-15 17:00
-    type: reel
-    title: "Reel · Trial reel: Guess the business C cold open (40 s)"
-    media: media/reels/2026-12-15-trial-guess-the-business-c.mp4
-    trial: auto
-    cover: media/covers/2026-12-15-trial-guess-the-business-c-cover.jpg
-    caption: |
-      3 message suno. Business batao.
-      Kitne sahi hue? Comment mein likho: 0/3, 1/3, 2/3 ya 3/3.
-
-      Har business ka WhatsApp alag hota hai. Kirana pe udhaar aur delivery, clinic pe slot aur report, factory pe lot aur sample.
-      Par mess sabka same: sab kuch ek chat mein, aur kuch na kuch chhoot jaata hai.
-
-      Apne business wale dost ko bhejo. Dekhte hain woh kitne sahi karta hai.
-
-      #whatsappbusiness #smallbusinessindia #businessquiz #msmeindia #dukaan
 
   - id: tue15-night-app
     when: 2026-12-15 21:30
@@ -955,3 +918,27 @@ posts:
 
         Instagram: @modernsolution.in
       tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "transport", "logistics"]
+
+  - id: sun-yt-mithu-ka-card
+    when: 2026-12-13 19:30
+    type: short
+    title: "YouTube Short: Mithu ka card (43 s; abhay posts the Instagram reel by hand)"
+    media: media/reels/2026-12-12-trial-mithu-ka-card.mp4
+    youtube:
+      title: "Mithu ne aapke business ka card nikaala? 🦜"
+      description: |
+        Mithu ne aapke business ka card nikaala?
+
+        Aapka business nahi aaya? Comment mein apna business likho. Agli Short mein Mithu aapka card nikaalega. Subscribe kar lo.
+
+        Aaj ke card:
+        Wholesale: "kal pakka" 6 mahine → party ki tareekh likho, usi din yaad dilao
+        Factory: kaagaz pe poora maal, godown mein kam → gate pe register, har shaam milao
+        Dukaan: jo sabse zyada bikta hai, wahi khatam → top 20 cheezon ki list, roz shaam 2 minute
+
+        Grah nahi, hisaab.
+
+        #businesstips #smallbusinessindia #msmeindia #wholesale #factory
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business tips", "small business India", "MSME", "wholesale", "factory"]
