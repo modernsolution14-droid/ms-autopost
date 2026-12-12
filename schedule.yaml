@@ -352,7 +352,7 @@ posts:
     media: media/stories/2026-12-12-dd-ep2-kursi-khaali-teaser.mp4
 
   - id: sat-trial-main-ek-bill-hoon
-    when: 2026-12-12 16:00
+    when: 2026-12-12 11:35
     type: reel
     title: "Reel · Trial reel: Main ek bill hoon (43 s)"
     media: media/reels/2026-12-12-trial-main-ek-bill-hoon.mp4
@@ -422,7 +422,7 @@ posts:
     media: media/stories/2026-12-12-seekho-mangalwar-khaali-teaser.mp4
 
   - id: sat-trial-factory-x-ray-5
-    when: 2026-12-12 23:00
+    when: 2026-12-12 11:40
     type: reel
     title: "Reel · Trial reel: Factory X-ray 5 leaks (33 s)"
     media: media/reels/2026-12-12-trial-factory-x-ray-5.mp4
@@ -449,7 +449,7 @@ posts:
     media: media/stories/story-myth.jpg
 
   - id: sun-trial-143-calls-truck-kahan
-    when: 2026-12-13 11:00
+    when: 2026-12-12 11:45
     type: reel
     title: "Reel · Trial reel: 143 calls truck kahan hai (32 s)"
     media: media/reels/2026-12-13-trial-143-calls-truck-kahan.mp4
