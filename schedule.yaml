@@ -408,6 +408,50 @@ posts:
     title: "Story: Automation sirf badi companies ke liye? Nahi. (reply)"
     media: media/stories/story-myth.jpg
 
+  - id: sun-dd-ep3-ghost-members
+    when: 2026-12-13 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 3: Ghost members (55 s)"
+    media: media/reels/2026-12-13-dd-ep3-ghost-members.mp4
+    cover: media/covers/2026-12-13-dd-ep3-ghost-members-cover.jpg
+    caption: |
+      Aapke business mein kitne 'ghost customer' hain? Comment mein bataiye. 👻
+
+      Member renewal ke din nahi jaata. Woh us din jaata hai jis din aana band karta hai.
+      Humara tareeka:
+      → darwaze pe QR, scan karte hi attendance
+      → 7 din koi nahi aaya? system turant pakadta hai
+      → trainer ke naam se personal message, renewal se bahut pehle
+
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo, agla episode kal.
+
+      #dukaandiaries #gymowner #gymbusiness #attendance #smallbusinessindia
+    youtube:
+      title: "Dukaan Diaries Ep 3: Ghost members"
+      description: |
+        Aapke business mein kitne 'ghost customer' hain? Comment mein bataiye. 👻
+
+        Member renewal ke din nahi jaata. Woh us din jaata hai jis din aana band karta hai.
+        Humara tareeka:
+        → darwaze pe QR, scan karte hi attendance
+        → 7 din koi nahi aaya? system turant pakadta hai
+        → trainer ke naam se personal message, renewal se bahut pehle
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo, agla episode kal.
+
+        #dukaandiaries #gymowner #gymbusiness #attendance #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "gym"]
+
+  - id: sun-dd-ep3-ghost-members-teaser-story
+    when: 2026-12-13 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 3 teaser (7 s)"
+    media: media/stories/2026-12-13-dd-ep3-ghost-members-teaser.mp4
+
   - id: sun-trial-guess-the-business-a
     when: 2026-12-13 17:00
     type: reel
