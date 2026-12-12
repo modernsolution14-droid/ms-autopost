@@ -168,8 +168,8 @@
  },
  "failed": {
   "sat-trial-factory-x-ray-5": {
-   "at": "2026-12-12T11:54:07+05:30",
-   "attempts": 7,
+   "at": "2026-12-12T11:54:17+05:30",
+   "attempts": 8,
    "error": "Instagram rejected the media: The Instagram account does not meet the trial reel follower requirement to create trial reels. (code 10/2207081)"
   },
   "sat-trial-main-ek-bill-hoon": {
