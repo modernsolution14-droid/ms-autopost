@@ -370,6 +370,44 @@ posts:
 
       #paymentreminder #udhaar #msmeindia #traders #smallbusinessindia
 
+  - id: sat-mithu-ka-card
+    when: 2026-12-12 18:00
+    type: reel
+    title: "Reel · Mithu ka card (43 s, parrot picks your business problem; abhay's 6 PM pick)"
+    media: media/reels/2026-12-12-mithu-ka-card.mp4
+    cover: media/covers/2026-12-12-mithu-ka-card-cover.jpg
+    caption: |
+      Mithu ne aapke business ka card nikaala? 🦜
+
+      Aapka business nahi aaya? Follow karo aur comment mein apna business likho. Agli reel mein Mithu aapka card nikaalega.
+
+      Aaj ke card:
+      Wholesale: "kal pakka" 6 mahine → party ki tareekh likho, usi din yaad dilao
+      Factory: kaagaz pe poora maal, godown mein kam → gate pe register, har shaam milao
+      Dukaan: jo sabse zyada bikta hai, wahi khatam → top 20 cheezon ki list, roz shaam 2 minute
+
+      Grah nahi, hisaab.
+
+      #businesstips #smallbusinessindia #msmeindia #wholesale #factory
+    youtube:
+      title: "Mithu ne aapke business ka card nikaala? 🦜"
+      description: |
+        Mithu ne aapke business ka card nikaala?
+
+        Aapka business nahi aaya? Comment mein apna business likho. Agli Short mein Mithu aapka card nikaalega. Subscribe kar lo.
+
+        Aaj ke card:
+        Wholesale: "kal pakka" 6 mahine → party ki tareekh likho, usi din yaad dilao
+        Factory: kaagaz pe poora maal, godown mein kam → gate pe register, har shaam milao
+        Dukaan: jo sabse zyada bikta hai, wahi khatam → top 20 cheezon ki list, roz shaam 2 minute
+
+        Grah nahi, hisaab.
+
+        #businesstips #smallbusinessindia #msmeindia #wholesale #factory
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business tips", "small business India", "MSME", "wholesale", "factory"]
+
   - id: sat-howwework-reel
     when: 2026-12-12 19:00
     type: reel
@@ -918,27 +956,3 @@ posts:
 
         Instagram: @modernsolution.in
       tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "transport", "logistics"]
-
-  - id: sun-yt-mithu-ka-card
-    when: 2026-12-13 19:30
-    type: short
-    title: "YouTube Short: Mithu ka card (43 s; abhay posts the Instagram reel by hand)"
-    media: media/reels/2026-12-12-trial-mithu-ka-card.mp4
-    youtube:
-      title: "Mithu ne aapke business ka card nikaala? 🦜"
-      description: |
-        Mithu ne aapke business ka card nikaala?
-
-        Aapka business nahi aaya? Comment mein apna business likho. Agli Short mein Mithu aapka card nikaalega. Subscribe kar lo.
-
-        Aaj ke card:
-        Wholesale: "kal pakka" 6 mahine → party ki tareekh likho, usi din yaad dilao
-        Factory: kaagaz pe poora maal, godown mein kam → gate pe register, har shaam milao
-        Dukaan: jo sabse zyada bikta hai, wahi khatam → top 20 cheezon ki list, roz shaam 2 minute
-
-        Grah nahi, hisaab.
-
-        #businesstips #smallbusinessindia #msmeindia #wholesale #factory
-
-        Instagram: @modernsolution.in
-      tags: ["Modern Solution", "business tips", "small business India", "MSME", "wholesale", "factory"]
