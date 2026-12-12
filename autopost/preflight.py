@@ -89,12 +89,14 @@ def check(items, now=None, posted=()):
         r = report[it.id]
         if it.type == "story" and len(it.media) != 1:
             r["errors"].append("a story takes exactly one file")
-        if it.type in ("image", "reel") and len(it.media) != 1:
+        if it.type in ("image", "reel", "short") and len(it.media) != 1:
             r["errors"].append(f"a {it.type} takes exactly one file")
         if it.type == "carousel" and not 2 <= len(it.media) <= 10:
             r["errors"].append(f"a carousel takes 2 to 10 files, this has {len(it.media)}")
-        if it.type == "reel" and not it.media[0].lower().endswith(VIDEO_EXT):
-            r["errors"].append("a reel needs an .mp4 or .mov file")
+        if it.type in ("reel", "short") and not it.media[0].lower().endswith(VIDEO_EXT):
+            r["errors"].append(f"a {it.type} needs an .mp4 or .mov file")
+        if it.type == "short" and (it.cover or it.collaborators or it.trial):
+            r["warnings"].append("a YouTube Short ignores cover, collaborators and trial")
         if it.type == "image" and not it.media[0].lower().endswith(IMAGE_EXT):
             r["errors"].append("an image post needs a .jpg file")
         if it.type == "story" and it.caption:
@@ -122,7 +124,7 @@ def check(items, now=None, posted=()):
                 r["errors"].append(f"missing file: {f}"); continue
             kind = "carousel" if it.type == "carousel" else it.type
             if f.lower().endswith(VIDEO_EXT):
-                e, w = _video_problems(p, "story" if kind == "story" else ("reel" if kind == "reel" else "carousel"))
+                e, w = _video_problems(p, "story" if kind == "story" else ("reel" if kind in ("reel", "short") else "carousel"))
             elif f.lower().endswith(IMAGE_EXT):
                 e, w = _image_problems(p, kind)
             else:
@@ -136,7 +138,7 @@ def check(items, now=None, posted=()):
                 e, w = _image_problems(p, "cover"); r["errors"] += e; r["warnings"] += w
         if it.youtube is not None:
             y = it.youtube
-            if it.type != "reel":
+            if it.type not in ("reel", "short"):
                 r["errors"].append("only reels can also go to YouTube")
             if not y["title"]:
                 r["errors"].append("youtube: title missing")

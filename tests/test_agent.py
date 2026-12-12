@@ -432,6 +432,24 @@ s9["approvals"]["yt-reel-4"] = {"hash": r4.content_hash(), "at": NOW[0].isoforma
 yts.token_ok = False; n = len(tg.sent); ytrun(15, 20, 25, [r4])
 ok("yt-reel-4" in s9["posted"] and any("get_youtube_token.py" in t for t in tg.texts(n)), "expired YouTube sign-in: says exactly what to run")
 yts.token_ok = True
+# a YouTube-only Short (abhay 12 Dec: put the reels already on Instagram on YouTube too): previewed and approved
+# like everything else, uploaded once at its time, never sent to Instagram
+sh = dataclasses.replace(r1, id="yt-short-1", type="short", when=datetime(2026, 12, 16, 11, 0, tzinfo=TZ), cover=None,
+                         trial=None, youtube=dict(ytb, title="Sunday ki line"))
+ok(not _pf.check([sh]).get("yt-short-1", {}).get("errors"), "a Short passes the offline check")
+ok("yt-short-1" not in Agent(tg=tg, ig=Instagram("TOKEN", "178414"), items=[r1, sh], state=s9).repeats(),
+   "a Short may use the same file as the reel it copies")
+n = len(tg.sent); up0 = len(yts.uploads)
+ytrun(16, 9, 0, [sh])
+ok(any("YouTube Short" in t and "Sunday ki line" in t for t in tg.texts(n)), "the Short gets its own preview")
+ytrun(16, 10, 55, [sh])
+ok("yt-short-1" not in s9["posted"] and len(yts.uploads) == up0, "not approved: nothing goes to YouTube")
+s9["approvals"]["yt-short-1"] = {"hash": sh.content_hash(), "at": NOW[0].isoformat()}
+n = len(tg.sent); ytrun(16, 10, 58, [sh])
+ok(s9["posted"].get("yt-short-1", {}).get("youtube", "").startswith("https://youtube.com/shorts/") and len(yts.uploads) == up0 + 1,
+   "approved: uploaded once at its time and recorded as posted")
+ok(not any("instagram.com" in t for t in tg.texts(n)), "a Short never touches Instagram")
+ytrun(16, 11, 20, [sh]); ok(len(yts.uploads) == up0 + 1, "never uploaded twice")
 
 print("\nLive listening (real runs): a tap is handled the moment it arrives")
 import time as _t

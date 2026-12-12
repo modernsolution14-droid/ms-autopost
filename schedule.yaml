@@ -376,6 +376,24 @@ posts:
     type: reel
     title: "Reel: hum kaise kaam karte hain (24 s)"
     media: media/reels/howwework-reel.mp4
+    youtube:
+      title: "Software banwana matlab lakhs aur mahine? Nahi | Hum kaise kaam karte hain"
+      description: |
+        Software banwana matlab lakhs ka kharcha aur mahino ka wait? Nahi.
+
+        Hum aise kaam karte hain:
+        1. Aap problem batao: ek voice note ya 15 minute ki call kaafi hai
+        2. Hum build karte hain: mahino mein nahi, dinon mein, har step aapko dikhate hue
+        3. Team use karti hai: WhatsApp pe hi, kuch naya seekhna nahi
+
+        Kharcha? Chhota setup aur simple monthly plan, chhote business ke hisaab se.
+
+        Aapke business ki uljhan kya hai? DM "AUTOMATE" kijiye.
+
+        #businessautomation #smallbusinessindia #msmeindia #whatsappautomation #digitalindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "MSME India"]
     cover: media/covers/howwework-reel-cover.jpg
     caption: |
       Software banwana matlab lakhs ka kharcha aur mahino ka wait? Nahi.
@@ -402,6 +420,22 @@ posts:
     type: reel
     title: "Reel · Seekho #2: Mangalwar khaali (52 s)"
     media: media/reels/2026-12-12-seekho-mangalwar-khaali.mp4
+    youtube:
+      title: "Seekho #2: Mangalwar khaali | Salon ke khaali din ka ilaaj"
+      description: |
+        Aapka sabse khaali din kaunsa hai? Comment kijiye.
+
+        Har client ka apna cycle hota hai. Sahi din yaad dilao, woh Tuesday ko bhi aayegi. Teen ilaaj:
+        1. Bina phone ke: register mein aakhri visit, har Monday dekho
+        2. Phone se: WhatsApp Business labels + broadcast (sirf unhe milta hai jinhone aapka number save kiya hai)
+        3. System: har client ka cycle apne aap, sahi din personal message
+
+        Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Save kar lo.
+
+        #seekho #salonowner #salonbusiness #beautyparlour #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "Seekho", "salon business"]
     cover: media/covers/2026-12-12-seekho-mangalwar-khaali-cover.jpg
     caption: |
       Aapka sabse khaali din kaunsa hai? Comment kijiye.
@@ -554,6 +588,22 @@ posts:
     type: reel
     title: "Reel · Seekho #3: Overtime ki ladaai (56 s)"
     media: media/reels/2026-12-13-seekho-overtime-ki-ladaai.mp4
+    youtube:
+      title: "Seekho #3: Overtime ki ladaai | Factory attendance ka ilaaj"
+      description: |
+        Aapke yahan overtime pe mahine mein kitni bahas hoti hai? Comment kijiye.
+
+        Haazri aur overtime: teen ilaaj.
+        1. Bina phone ke: gate pe ek register, time likhne wala ek aadmi
+        2. Machine: biometric (par ghise ya chemical wale haathon pe fingerprint aksar nahi padhta)
+        3. System: har karigar ka QR card, gate pe tablet: scan + photo + time, overtime khud judta hai
+
+        Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Save kar lo.
+
+        #seekho #factoryowner #manufacturing #attendance #msmeindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "Seekho", "factory attendance"]
     cover: media/covers/2026-12-13-seekho-overtime-ki-ladaai-cover.jpg
     caption: |
       Aapke yahan overtime pe mahine mein kitni bahas hoti hai? Comment kijiye.
@@ -747,3 +797,164 @@ posts:
     type: story
     title: "Night story: Raat ka sawaal, Agle hafte kis problem ki reel dekhna chahenge? (reply)"
     media: media/stories/sun20-night-next-reel.jpg
+
+  # ───────────── YouTube-only Shorts (abhay 12 Dec: reels already on Instagram go to YouTube too) ─────────────
+  - id: sat-yt-seekho-sunday-ki-line
+    when: 2026-12-12 12:30
+    type: short
+    title: "YouTube Short: Sunday ki line (48 s)"
+    media: media/reels/2026-12-11-seekho-sunday-ki-line.mp4
+    youtube:
+      title: "Seekho #1: Sunday ki line | Restaurant ki waiting ka ilaaj"
+      description: |
+        Aapke yahan sabse lamba intezaar kitne minute ka hota hai? Comment kijiye.
+
+        Problem intezaar nahi, anjaan intezaar hai. Teen ilaaj:
+        1. Bina phone ke: darwaze pe board, naam + aapse pehle kitne
+        2. Phone se: number likho, table ready hote hi WhatsApp Business quick reply
+        3. System: QR queue, table ready hote hi message apne aap
+
+        Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Save kar lo.
+
+        #seekho #restaurantbusiness #restaurantowner #cafeowner #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "Seekho", "restaurant business"]
+
+  - id: sat-yt-dashboard
+    when: 2026-12-12 14:30
+    type: short
+    title: "YouTube Short: owner dashboard (23 s)"
+    media: media/reels/dashboard-reel.mp4
+    youtube:
+      title: "Bina call kiye pata chale aaj kitna bika | Owner dashboard"
+      description: |
+        Raat ko 4 salesmen ko call karke poochte ho, "aaj kitna bika?"
+
+        Ek dashboard jo bina call kiye batata hai:
+        → Aaj ki sale aur is mahine ka total
+        → Kaunsa salesman aage hai
+        → Kaunsa product chal raha hai
+        → Kaunsi delivery pending hai
+
+        Orders WhatsApp se seedhe yahan aate hain. Excel ya Tally ke liye export bhi.
+
+        Aapke business ke liye chahiye? DM "AUTOMATE".
+
+        #businessowner #salesteam #businessautomation #msmeindia #delhincr
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "sales dashboard"]
+
+  - id: sat-yt-whatsapp-orders
+    when: 2026-12-12 16:30
+    type: short
+    title: "YouTube Short: WhatsApp pe orders (27 s)"
+    media: media/reels/orders-reel.mp4
+    youtube:
+      title: "WhatsApp pe orders, seedhe ek list mein | Order bot"
+      description: |
+        Orders abhi bhi call, slip aur 10 WhatsApp groups mein aate hain?
+
+        Ghaziabad ki ek spray-paint company mein humne ordering seedha WhatsApp ke andar daal di. Salesman bas chat mein jawab deta hai: customer, product, size, colour (naam ya photo), rate, quantity, delivery date. Confirm karte hi order number milta hai, aur order owner ke dashboard pe pahunch jata hai.
+
+        Na naya app, na lambi training. Wahi WhatsApp jo team roz chalati hai.
+
+        Aapki team orders kaise leti hai? Comment mein "AUTOMATE" likhiye, hum DM karenge.
+
+        #whatsappbusiness #ordermanagement #msmeindia #manufacturingindia #ghaziabadbusiness
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "WhatsApp order bot"]
+
+  - id: sat-yt-5kaam
+    when: 2026-12-12 18:00
+    type: short
+    title: "YouTube Short: 5 kaam jo automatic ho sakte hain (24 s)"
+    media: media/reels/5kaam-reel.mp4
+    youtube:
+      title: "5 kaam jo aapka staff roz haath se karta hai | Automation"
+      description: |
+        5 kaam jo aapka staff roz haath se karta hai, aur jo automatic ho sakte hain:
+
+        1. WhatsApp pe orders, seedhe ek list mein
+        2. Udhaar ki yaad: payment reminders apne aap
+        3. Stock khatam hone se pehle alert
+        4. Raat 9 baje roz ki sales report
+        5. GST bill ek tap mein, PDF WhatsApp pe
+
+        Hum hain Modern Solution: jo kaam aapki team roz haath se karti hai, hum use automatic bana dete hain. Number 1 ek manufacturer ke yahan already live hai.
+
+        Aapke business ke liye kaunsa sabse zaroori hai? Comment mein number likhiye: 1, 2, 3, 4 ya 5.
+
+        #businessautomation #smallbusinessindia #msmeindia #whatsappautomation #businessowner
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "MSME India"]
+
+  - id: sun-yt-main-ek-bill-hoon
+    when: 2026-12-13 10:00
+    type: short
+    title: "YouTube Short: Main ek bill hoon (43 s)"
+    media: media/reels/2026-12-12-trial-main-ek-bill-hoon.mp4
+    youtube:
+      title: "Main ek bill hoon: ₹52,000 ka udhaar | Payment reminder"
+      description: |
+        Aapki file mein kitne bill so rahe hain? Comment mein ginti likho.
+
+        Ek ₹52,000 ka bill. Din 1 print hua, din 7 file mein, din 45 dhool mein.
+        Humara tareeka:
+        → grahak ne jo tareekh boli, system wahi yaad rakhta hai
+        → ussi din, pyaar se, uska apna vaada yaad dilata hai
+        → bill ghar pahunchta hai, aap kisi ko call nahi karte
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #paymentreminder #udhaar #msmeindia #traders #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "payment reminder", "udhaar"]
+
+  - id: sun-yt-factory-x-ray
+    when: 2026-12-13 12:00
+    type: short
+    title: "YouTube Short: Factory X-ray 5 leaks (33 s)"
+    media: media/reels/2026-12-12-trial-factory-x-ray-5.mp4
+    youtube:
+      title: "Factory X-ray: 5 chhupe leak dhoondo"
+      description: |
+        Is factory mein 5 leak chhupe hain. Reel rok ke dhoondo, phir comment karo: __/5
+
+        1. Machine ON, operator chai par
+        2. Scrap jo kisi register mein nahi
+        3. Raat bhar jalti lights
+        4. Godown mein pada maal, phir se order
+        5. Maalik ka phone, har 10 minute
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #factory #manufacturing #msmeindia #factorymanagement #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "factory management", "manufacturing"]
+
+  - id: sun-yt-143-calls
+    when: 2026-12-13 15:30
+    type: short
+    title: "YouTube Short: 143 calls truck kahan hai (32 s)"
+    media: media/reels/2026-12-13-trial-143-calls-truck-kahan.mp4
+    youtube:
+      title: "143 phone, ek hi sawaal: gaadi kahan hai?"
+      description: |
+        Din mein ek hi sawaal kitni baar aata hai? Comment karo.
+
+        Ek transporter, 143 phone, sab ek hi sawaal: gaadi kahan hai?
+        143 × 2 minute = lagbhag 4 ghante 46 minute.
+        Humara tareeka: gaadi nikalte hi har grahak ko apne aap ek live link. Sawaal hi khatam.
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #transport #logistics #truck #msmeindia #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "transport", "logistics"]

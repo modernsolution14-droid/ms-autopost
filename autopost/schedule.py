@@ -9,10 +9,10 @@ import yaml
 
 from .config import ROOT, SCHEDULE_FILE, TZ
 
-TYPES = ("story", "image", "carousel", "reel")
+TYPES = ("story", "image", "carousel", "reel", "short")   # short = YouTube only (an approved copy of a reel)
 VIDEO_EXT = (".mp4", ".mov")
 IMAGE_EXT = (".jpg", ".jpeg")
-LABEL = {"story": "Story", "image": "Post", "carousel": "Carousel", "reel": "Reel"}
+LABEL = {"story": "Story", "image": "Post", "carousel": "Carousel", "reel": "Reel", "short": "YouTube Short"}
 
 
 class ScheduleError(Exception):
@@ -36,7 +36,7 @@ class Item:
 
     @property
     def is_video(self):
-        return self.type in ("reel",) or (self.type == "story" and self.media[0].lower().endswith(VIDEO_EXT))
+        return self.type in ("reel", "short") or (self.type == "story" and self.media[0].lower().endswith(VIDEO_EXT))
 
     @property
     def feed(self):
@@ -116,6 +116,9 @@ def load(path=SCHEDULE_FILE):
                   "privacy": str(yt.get("privacy") or "public").strip().lower()}
         else:
             yt = None
+        if typ == "short" and yt is None:                # YouTube only: the youtube block is the whole post
+            yt = {"title": str(raw.get("title") or "").strip(), "description": (raw.get("caption") or "").strip(),
+                  "tags": [], "privacy": "public"}
         trial = raw.get("trial")
         if trial in (None, False, ""):
             trial = None

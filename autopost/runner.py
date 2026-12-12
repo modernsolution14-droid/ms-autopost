@@ -324,6 +324,8 @@ class Agent:
         else:
             if it.type == "carousel":
                 self.tg.send_album(files, h + f"\n{len(files)} slides")
+            elif it.type == "short":
+                self.tg.send_video(files[0], h + "\nYouTube only (already on Instagram or not for Instagram)")
             elif it.type == "reel":
                 self.tg.send_video(files[0], h)
                 if it.cover:
@@ -332,7 +334,7 @@ class Agent:
                 self.tg.send_photo(files[0], h)
             extra = ""
             if it.youtube:
-                extra += (f"\n\n<b>Also on YouTube (Short)</b>\n{esc(it.youtube['title'])}"
+                extra += (f"\n\n<b>{'YouTube Short' if it.type == 'short' else 'Also on YouTube (Short)'}</b>\n{esc(it.youtube['title'])}"
                           + ("" if it.youtube["privacy"] == "public" else f" · {it.youtube['privacy']}"))
             if it.collaborators:
                 extra += "\nCollab invite: " + ", ".join("@" + esc(c) for c in it.collaborators)
@@ -418,7 +420,9 @@ class Agent:
             for o in self.items:
                 if o.id == it.id:
                     continue
-                if list(o.media) == list(it.media):
+                if (it.type == "short") != (o.type == "short"):
+                    pass                             # a Short is the YouTube copy of a reel: same file on purpose
+                elif list(o.media) == list(it.media):
                     out[it.id] = f"same files as '{o.title or o.id}' ({clock.fmt(o.when)}), so it would post the same thing twice"
                 elif it.feed and o.feed and (it.caption or "").strip() and (it.caption or "").strip() == (o.caption or "").strip():
                     out[it.id] = f"same caption as '{o.title or o.id}' ({clock.fmt(o.when)}), so it would look like a repeat"
@@ -567,6 +571,9 @@ class Agent:
             return                                   # waits; reminders handle it
         if self.state["paused"]:
             return
+        if it.type == "short":
+            self.post_short(it)
+            return
         if self.base_url is None:
             self.alert("❌ Media URL unknown (MEDIA_BASE_URL / GitHub Pages). Nothing posted.")
             return
@@ -620,6 +627,34 @@ class Agent:
             self.ig.dropped.clear()
         lateness = f" ({late} min late)" if late >= 2 else ""
         self.alert(f"✅ <b>Live</b> at {clock.fmt_time(clock.now())}{lateness}\n{self.header(it)}{link}")
+
+    def post_short(self, it):
+        """A YouTube-only item: uploaded at its time once approved, exactly like the YouTube copy of a reel."""
+        if (self.state["yt_failed"].get(it.id) or {}).get("attempts", 0) >= 3:
+            return
+        if not self.yt:
+            self.fail(it, "the YouTube keys aren't in GitHub Secrets")
+            return
+        self.wait_until(it.when)
+        self.read_telegram()                         # a last-second Hold still wins
+        self.state.sync()
+        if self.done(it):
+            return
+        if not self.approved(it) or self.state["paused"]:
+            self.alert(f"⏸ Not posted (held or paused at the last moment): {esc(it.title or it.id)}")
+            return
+        try:
+            self.upload_youtube(it)
+        except Exception as e:
+            traceback.print_exc()
+            self.yt_fail(it, f"unexpected error: {e}")
+        done = self.state["yt_posted"].get(it.id)
+        if done:
+            late = max(0, int((clock.now() - it.when).total_seconds() // 60))
+            self.state["posted"][it.id] = {"youtube": done["url"], "video_id": done["video_id"],
+                                           "at": clock.now().isoformat(timespec="seconds"), "late_min": late}
+            self.state["failed"].pop(it.id, None)
+            self.state.save(f"posted short {it.id}")
 
     def fail(self, it, why):
         f = self.state["failed"].setdefault(it.id, {"attempts": 0})
@@ -763,7 +798,8 @@ class Agent:
         self.state.save(f"youtube failed {it.id}")
         if f["attempts"] in (1, 3):
             more = "I'll try again on the next run." if f["attempts"] < 3 else "Still failing. Send this to Claude."
-            self.alert(f"❌ <b>Couldn't put it on YouTube</b> (Instagram is fine)\n{self.header(it)}\n{esc(why)}{hint}\n{more}")
+            ig = "" if it.type == "short" else " (Instagram is fine)"
+            self.alert(f"❌ <b>Couldn't put it on YouTube</b>{ig}\n{self.header(it)}\n{esc(why)}{hint}\n{more}")
 
     # ------------------------------------------------------------------ comments
     def check_comments(self):
