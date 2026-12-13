@@ -740,6 +740,48 @@ posts:
     title: "Night story: Kal ka ek kaam, Kaunsa kaam roz repeat hota hai? (reply)"
     media: media/stories/mon14-night-ek-kaam.jpg
 
+  - id: mon-seekho-room-available-hai
+    when: 2026-12-14 21:30
+    type: reel
+    title: "Reel · Seekho #4: Room available hai (49 s)"
+    media: media/reels/2026-12-14-seekho-room-available-hai.mp4
+    cover: media/covers/2026-12-14-seekho-room-available-hai-cover.jpg
+    caption: |
+      Aapse sabse zyada kaunsa sawaal poocha jaata hai? Comment kijiye.
+
+      Raat 11 baje ka sawaal, subah tak kisi aur hotel mein book. Teen ilaaj:
+      1. Ek photo card: rate, check-in time, parking, location
+      2. WhatsApp Business catalogue + away message
+      3. System: asli availability check + UPI advance, booking pakki
+
+      Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Apne front desk wale ko bhejo.
+      Kal Seekho 5: mehnga software, staff phir bhi diary mein. Follow karo.
+
+      #seekho #hotelbusiness #guesthouse #homestay #smallbusinessindia
+    youtube:
+      title: "Seekho #4: Room available hai"
+      description: |
+        Aapse sabse zyada kaunsa sawaal poocha jaata hai? Comment kijiye.
+
+        Raat 11 baje ka sawaal, subah tak kisi aur hotel mein book. Teen ilaaj:
+        1. Ek photo card: rate, check-in time, parking, location
+        2. WhatsApp Business catalogue + away message
+        3. System: asli availability check + UPI advance, booking pakki
+
+        Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Apne front desk wale ko bhejo.
+        Kal Seekho 5: mehnga software, staff phir bhi diary mein. Follow karo.
+
+        #seekho #hotelbusiness #guesthouse #homestay #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "hotel"]
+
+  - id: mon-seekho-room-available-hai-teaser-story
+    when: 2026-12-14 21:32
+    type: story
+    title: "Video story: Seekho #4 teaser (7 s)"
+    media: media/stories/2026-12-14-seekho-room-available-hai-teaser.mp4
+
 
   # ───────────── Tue 15 Dec · stories ─────────────
   - id: tue15-am-q-scheme
