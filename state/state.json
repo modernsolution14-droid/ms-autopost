@@ -978,6 +978,11 @@
    "url": "https://youtube.com/shorts/XjEN9D5H3Tw",
    "video_id": "XjEN9D5H3Tw"
   },
+  "sun-yt-143-calls": {
+   "at": "2026-12-13T15:30:03+05:30",
+   "url": "https://youtube.com/shorts/07PJV46zYLI",
+   "video_id": "07PJV46zYLI"
+  },
   "sun-yt-factory-x-ray": {
    "at": "2026-12-13T12:00:03+05:30",
    "url": "https://youtube.com/shorts/dWenUrL1gfQ",
@@ -994,9 +999,5 @@
    "video_id": "k71FMteCGsw"
   }
  },
- "yt_uploading": {
-  "sun-yt-143-calls": {
-   "at": "2026-12-13T15:30:00+05:30"
-  }
- }
+ "yt_uploading": {}
 }
