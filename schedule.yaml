@@ -688,6 +688,52 @@ posts:
     title: "Afternoon story: Is hafte ki problem, 'Maal kab aayega?' din mein kitni baar? (reply)"
     media: media/stories/mon14-pm-kab-aayega.jpg
 
+  - id: mon-dd-ep4-sofa-kab-aayega
+    when: 2026-12-14 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 4: Sofa kab aayega (56 s)"
+    media: media/reels/2026-12-14-dd-ep4-sofa-kab-aayega.mp4
+    cover: media/covers/2026-12-14-dd-ep4-sofa-kab-aayega-cover.jpg
+    caption: |
+      Aapko din mein 'kab aayega?' wali kitni calls aati hain? Comment mein bataiye.
+
+      Customer ko jawab nahi, update chahiye. Update pehle bhejo, call aayegi hi nahi.
+      Humara tareeka:
+      → har order pe QR job card
+      → karigar har stage pe scan + 1 photo
+      → customer ko WhatsApp apne aap, aur aapko dikhe kaunsa order kahan atka hai
+
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal Ep 5: wire ka coupon electrician tak kyun nahi pahunchta. Follow karo.
+      Ye reel apne showroom manager ko bhejo.
+
+      #dukaandiaries #furniturebusiness #furnituremanufacturer #ordertracking #smallbusinessindia
+    youtube:
+      title: "Dukaan Diaries Ep 4: Sofa kab aayega"
+      description: |
+        Aapko din mein 'kab aayega?' wali kitni calls aati hain? Comment mein bataiye.
+
+        Customer ko jawab nahi, update chahiye. Update pehle bhejo, call aayegi hi nahi.
+        Humara tareeka:
+        → har order pe QR job card
+        → karigar har stage pe scan + 1 photo
+        → customer ko WhatsApp apne aap, aur aapko dikhe kaunsa order kahan atka hai
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal Ep 5: wire ka coupon electrician tak kyun nahi pahunchta. Follow karo.
+        Ye reel apne showroom manager ko bhejo.
+
+        #dukaandiaries #furniturebusiness #furnituremanufacturer #ordertracking #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "furniture manufacturer"]
+
+  - id: mon-dd-ep4-sofa-kab-aayega-teaser-story
+    when: 2026-12-14 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 4 teaser (7 s)"
+    media: media/stories/2026-12-14-dd-ep4-sofa-kab-aayega-teaser.mp4
+
   - id: mon14-night-ek-kaam
     when: 2026-12-14 21:30
     type: story
