@@ -850,6 +850,48 @@ posts:
     title: "Night story: Raat ka sawaal, Kaunsa app aapka staff kabhi nahi kholta? (reply)"
     media: media/stories/tue15-night-app.jpg
 
+  - id: tue-seekho-crm-khola-tak-nahi
+    when: 2026-12-15 21:30
+    type: reel
+    title: "Reel · Seekho #5: CRM khola tak nahi (51 s)"
+    media: media/reels/2026-12-15-seekho-crm-khola-tak-nahi.mp4
+    cover: media/covers/2026-12-15-seekho-crm-khola-tak-nahi-cover.jpg
+    caption: |
+      Aapke staff ne kaunsa software sabse jaldi chhoda? Comment kijiye. 😅
+
+      Staff wahi chalata hai jo unka kaam aasaan kare. Teen ilaaj, chhote se bade:
+      1. Google Sheet: customer, aakhri order, baaki paisa
+      2. WhatsApp Business labels: naya, order diya, payment baaki
+      3. System jo WhatsApp mein hi chale: order, udhaar, reminder, sab ek jagah
+
+      Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Apne partner ko bhejo.
+      Kal Seekho 6: job work pe gaye 30 piece kahan gaye? Follow karo.
+
+      #seekho #crm #distributor #wholesalebusiness #smallbusinessindia
+    youtube:
+      title: "Seekho #5: CRM khola tak nahi"
+      description: |
+        Aapke staff ne kaunsa software sabse jaldi chhoda? Comment kijiye. 😅
+
+        Staff wahi chalata hai jo unka kaam aasaan kare. Teen ilaaj, chhote se bade:
+        1. Google Sheet: customer, aakhri order, baaki paisa
+        2. WhatsApp Business labels: naya, order diya, payment baaki
+        3. System jo WhatsApp mein hi chale: order, udhaar, reminder, sab ek jagah
+
+        Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Apne partner ko bhejo.
+        Kal Seekho 6: job work pe gaye 30 piece kahan gaye? Follow karo.
+
+        #seekho #crm #distributor #wholesalebusiness #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "trader"]
+
+  - id: tue-seekho-crm-khola-tak-nahi-teaser-story
+    when: 2026-12-15 21:32
+    type: story
+    title: "Video story: Seekho #5 teaser (7 s)"
+    media: media/stories/2026-12-15-seekho-crm-khola-tak-nahi-teaser.mp4
+
 
   # ───────────── Wed 16 Dec · stories ─────────────
   - id: wed16-am-tip-machine
