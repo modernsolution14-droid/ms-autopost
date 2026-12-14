@@ -952,7 +952,12 @@
    "message_id": 68
   }
  },
- "publishing": {},
+ "publishing": {
+  "mon-seekho-room-available-hai": {
+   "at": "2026-12-14T21:31:01+05:30",
+   "container": "18110056160041021"
+  }
+ },
  "reminded": {
   "fri-seekho-sunday-ki-line": "22d773d3313138d1",
   "fri-seekho-sunday-ki-line-teaser-story": "04e8c8f2361324de",
