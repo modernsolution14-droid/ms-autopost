@@ -796,6 +796,54 @@ posts:
     title: "Afternoon story: Myth vs Fact, CRM matlab mehnga software? Nahi. (reply)"
     media: media/stories/tue15-pm-myth-crm.jpg
 
+  - id: tue-dd-ep5-coupon-ka-paisa
+    when: 2026-12-15 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 5: Coupon ka paisa (54 s)"
+    media: media/reels/2026-12-15-dd-ep5-coupon-ka-paisa.mp4
+    cover: media/covers/2026-12-15-dd-ep5-coupon-ka-paisa-cover.jpg
+    caption: |
+      Aapki scheme ka paisa electrician tak kitne din mein pahunchta hai? Comment mein bataiye.
+
+      Loyalty coupon se nahi, raftaar se aati hai.
+      Humara tareeka:
+      → har coil mein QR sticker
+      → scan karte hi cashback seedha UPI mein
+      → ek code ek baar, aur har scan naqshe pe
+      Ye system ban chuka hai, launch ki taiyari mein hai.
+
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal Ep 6: machine kab se band hai, owner ko pata hi nahi. Follow karo.
+      Ye reel apne sales manager ko bhejo.
+
+      #dukaandiaries #wiremanufacturer #loyaltyprogram #qrcode #msmeindia
+    youtube:
+      title: "Dukaan Diaries Ep 5: Coupon ka paisa"
+      description: |
+        Aapki scheme ka paisa electrician tak kitne din mein pahunchta hai? Comment mein bataiye.
+
+        Loyalty coupon se nahi, raftaar se aati hai.
+        Humara tareeka:
+        → har coil mein QR sticker
+        → scan karte hi cashback seedha UPI mein
+        → ek code ek baar, aur har scan naqshe pe
+        Ye system ban chuka hai, launch ki taiyari mein hai.
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal Ep 6: machine kab se band hai, owner ko pata hi nahi. Follow karo.
+        Ye reel apne sales manager ko bhejo.
+
+        #dukaandiaries #wiremanufacturer #loyaltyprogram #qrcode #msmeindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "wire & cable manufacturer"]
+
+  - id: tue-dd-ep5-coupon-ka-paisa-teaser-story
+    when: 2026-12-15 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 5 teaser (7 s)"
+    media: media/stories/2026-12-15-dd-ep5-coupon-ka-paisa-teaser.mp4
+
   - id: tue15-night-app
     when: 2026-12-15 21:30
     type: story
