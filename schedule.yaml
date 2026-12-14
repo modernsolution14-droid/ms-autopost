@@ -853,7 +853,7 @@ posts:
   - id: tue-seekho-crm-khola-tak-nahi
     when: 2026-12-15 21:30
     type: reel
-    title: "Reel · Seekho #5: CRM khola tak nahi (51 s)"
+    title: "Reel · Seekho #5: CRM khola tak nahi (55 s)"
     media: media/reels/2026-12-15-seekho-crm-khola-tak-nahi.mp4
     cover: media/covers/2026-12-15-seekho-crm-khola-tak-nahi-cover.jpg
     caption: |
@@ -891,7 +891,6 @@ posts:
     type: story
     title: "Video story: Seekho #5 teaser (7 s)"
     media: media/stories/2026-12-15-seekho-crm-khola-tak-nahi-teaser.mp4
-
 
   # ───────────── Wed 16 Dec · stories ─────────────
   - id: wed16-am-tip-machine
