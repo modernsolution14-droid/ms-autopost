@@ -652,6 +652,12 @@
    "media_id": "18481839976141302",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4052394080306980458"
   },
+  "tue15-night-app": {
+   "at": "2026-12-15T21:30:04+05:30",
+   "late_min": 0,
+   "media_id": "18037597985677610",
+   "permalink": "https://www.instagram.com/stories/modernsolution.in/4052785979270325140"
+  },
   "tue15-pm-myth-crm": {
    "at": "2026-12-15T13:00:05+05:30",
    "late_min": 0,
@@ -1067,12 +1073,7 @@
    "message_id": 380
   }
  },
- "publishing": {
-  "tue15-night-app": {
-   "at": "2026-12-15T21:30:00+05:30",
-   "container": "18110293583041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "fri-seekho-sunday-ki-line": "22d773d3313138d1",
   "fri-seekho-sunday-ki-line-teaser-story": "04e8c8f2361324de",
