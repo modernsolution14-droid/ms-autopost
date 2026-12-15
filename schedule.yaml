@@ -796,54 +796,6 @@ posts:
     title: "Afternoon story: Myth vs Fact, CRM matlab mehnga software? Nahi. (reply)"
     media: media/stories/tue15-pm-myth-crm.jpg
 
-  - id: tue-dd-ep5-scheme-ka-paisa
-    when: 2026-12-15 13:30
-    type: reel
-    title: "Reel · Dukaan Diaries ep 5: Scheme ka paisa (59 s)"
-    media: media/reels/2026-12-15-dd-ep5-scheme-ka-paisa.mp4
-    cover: media/covers/2026-12-15-dd-ep5-scheme-ka-paisa-cover.jpg
-    caption: |
-      Electrician tak scheme ka paisa kitne din mein pahunchta hai? Comment mein bataiye.
-
-      Scheme double karne se electrician nahi lautta. Paisa jaldi pahunche, tab lautta hai.
-      Humara tareeka:
-      → har coil mein QR
-      → scan karte hi cashback seedha UPI mein, ek code ek hi baar
-      → har scan se pata: kaunsa electrician, kis ilaake mein aapka maal laga raha hai
-      Ye system ban chuka hai, launch ki taiyari mein hai.
-
-      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal Ep 6: machine kab se band hai, owner ko pata hi nahi. Follow karo.
-      Ye reel apne sales head ko bhejo.
-
-      #dukaandiaries #wiremanufacturer #electrician #loyaltyprogram #msme
-    youtube:
-      title: "Dukaan Diaries Ep 5: Scheme ka paisa"
-      description: |
-        Electrician tak scheme ka paisa kitne din mein pahunchta hai? Comment mein bataiye.
-
-        Scheme double karne se electrician nahi lautta. Paisa jaldi pahunche, tab lautta hai.
-        Humara tareeka:
-        → har coil mein QR
-        → scan karte hi cashback seedha UPI mein, ek code ek hi baar
-        → har scan se pata: kaunsa electrician, kis ilaake mein aapka maal laga raha hai
-        Ye system ban chuka hai, launch ki taiyari mein hai.
-
-        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal Ep 6: machine kab se band hai, owner ko pata hi nahi. Follow karo.
-        Ye reel apne sales head ko bhejo.
-
-        #dukaandiaries #wiremanufacturer #electrician #loyaltyprogram #msme
-
-        Instagram: @modernsolution.in
-      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "wire manufacturer"]
-
-  - id: tue-dd-ep5-scheme-ka-paisa-teaser-story
-    when: 2026-12-15 13:32
-    type: story
-    title: "Video story: Dukaan Diaries ep 5 teaser (7 s)"
-    media: media/stories/2026-12-15-dd-ep5-scheme-ka-paisa-teaser.mp4
-
   - id: tue15-night-app
     when: 2026-12-15 21:30
     type: story
