@@ -844,25 +844,12 @@ posts:
     title: "Video story: Seekho #5 teaser (7 s)"
     media: media/stories/2026-12-15-seekho-crm-khola-tak-nahi-teaser.mp4
 
-  # ───────────── Wed 16 Dec · stories ─────────────
-  - id: wed16-am-tip-machine
-    when: 2026-12-16 08:30
-    type: story
-    title: "Morning story: Aaj ka tip, Machine band ho to likhiye: kab, kyun, kitni der. (reply)"
-    media: media/stories/wed16-am-tip-machine.jpg
-
-  - id: wed16-pm-demo-qr-alert
-    when: 2026-12-16 13:00
-    type: story
-    title: "Afternoon story: Demo, QR scan kiya, WhatsApp pe alert aaya. (reply)"
-    media: media/stories/wed16-pm-demo-qr-alert.jpg
-
-  - id: wed-dd-ep8-40-nal-kahan-gaye
-    when: 2026-12-16 13:30
+  - id: tue-dd-ep5-40-nal-kahan-gaye
+    when: 2026-12-15 22:30
     type: reel
-    title: "Reel · Dukaan Diaries ep 8: 40 nal kahan gaye? (56 s)"
-    media: media/reels/2026-12-16-dd-ep8-40-nal-kahan-gaye.mp4
-    cover: media/covers/2026-12-16-dd-ep8-40-nal-kahan-gaye-cover.jpg
+    title: "Reel · Dukaan Diaries ep 5: 40 nal kahan gaye? (56 s)"
+    media: media/reels/2026-12-15-dd-ep5-40-nal-kahan-gaye.mp4
+    cover: media/covers/2026-12-15-dd-ep5-40-nal-kahan-gaye-cover.jpg
     caption: |
       Aapke computer aur godown mein aaj kitne piece ka farq hai? Comment mein bataiye.
 
@@ -878,7 +865,7 @@ posts:
 
       #dukaandiaries #hardwareshop #stockmanagement #godown #msmeindia
     youtube:
-      title: "Dukaan Diaries Ep 8: 40 nal kahan gaye?"
+      title: "Dukaan Diaries Ep 5: 40 nal kahan gaye?"
       description: |
         Aapke computer aur godown mein aaj kitne piece ka farq hai? Comment mein bataiye.
 
@@ -897,11 +884,24 @@ posts:
         Instagram: @modernsolution.in
       tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "hardware"]
 
-  - id: wed-dd-ep8-40-nal-kahan-gaye-teaser-story
-    when: 2026-12-16 13:32
+  - id: tue-dd-ep5-40-nal-kahan-gaye-teaser-story
+    when: 2026-12-15 22:32
     type: story
-    title: "Video story: Dukaan Diaries ep 8 teaser (7 s)"
-    media: media/stories/2026-12-16-dd-ep8-40-nal-kahan-gaye-teaser.mp4
+    title: "Video story: Dukaan Diaries ep 5 teaser (7 s)"
+    media: media/stories/2026-12-15-dd-ep5-40-nal-kahan-gaye-teaser.mp4
+
+  # ───────────── Wed 16 Dec · stories ─────────────
+  - id: wed16-am-tip-machine
+    when: 2026-12-16 08:30
+    type: story
+    title: "Morning story: Aaj ka tip, Machine band ho to likhiye: kab, kyun, kitni der. (reply)"
+    media: media/stories/wed16-am-tip-machine.jpg
+
+  - id: wed16-pm-demo-qr-alert
+    when: 2026-12-16 13:00
+    type: story
+    title: "Afternoon story: Demo, QR scan kiya, WhatsApp pe alert aaya. (reply)"
+    media: media/stories/wed16-pm-demo-qr-alert.jpg
 
   - id: wed16-night-jobwork
     when: 2026-12-16 21:30
