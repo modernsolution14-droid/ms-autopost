@@ -5,153 +5,243 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#232220">
+<meta name="theme-color" content="#1f1e1c">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MS Agents">
-<title>Agents · live</title>
+<meta name="apple-mobile-web-app-title" content="Control room">
+<title>Control room</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--sand:#efe9df;--card:#faf7f1;--ink:#232220;--ink2:#2f2d2a;--mute:#6f685d;--line:#ddd4c4;--clay:#b4532a;--clay2:#f3dccf;--ok:#3d7a52;--okbg:#dcebdf;--warn:#9a6a12;--warnbg:#f4e6c4;--bad:#a8322a;--badbg:#f5d7d2;--run:#2f5f8a;--runbg:#d8e5f0}
+:root{--sand:#efe9df;--sand2:#e6ddcf;--card:#fbf8f3;--ink:#1f1e1c;--ink2:#2c2a27;--ink3:#3a3733;--mute:#71695e;--line:#ddd3c3;--clay:#b4532a;--clay2:#f4dccd;--ok:#3f7d55;--okbg:#dcebdf;--warn:#a26d0c;--warnbg:#f6e7c2;--bad:#ad3329;--badbg:#f6d6d0;--run:#2d6aa0;--runbg:#d7e6f3;--idle:#b9ae9c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto}
-header{background:var(--ink);color:#f3efe6;padding:18px 16px 16px}
-h1{font-size:28px;line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
-#sum{font-size:16px;color:#d9d2c4;margin:0}
-#sum b{color:#fff}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.kpi{background:var(--ink2);border-radius:12px;padding:9px 12px}
-.kpi b{display:block;font-size:21px;font-weight:650;line-height:1.2}
-.kpi span{font-size:13px;color:#bdb5a6}
-@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-nav{position:sticky;top:0;z-index:5;background:var(--sand);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;padding:8px 12px;overflow-x:auto}
-nav a{flex:none;text-decoration:none;padding:9px 15px;border-radius:99px;color:var(--mute);font-weight:500;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+button{font:inherit;color:inherit}
+/* hero */
+header{background:radial-gradient(120% 140% at 85% 0%,#3a2c24 0%,var(--ink) 55%);color:#f4efe6;padding:20px 0 18px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.orb{width:92px;height:92px;position:relative;perspective:420px;transform-style:preserve-3d}
+.orb i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(233,215,196,.55);animation:spin 9s linear infinite;transform-style:preserve-3d}
+.orb i:nth-child(1){--rx:72deg;--ry:0deg}.orb i:nth-child(2){--rx:72deg;--ry:60deg;animation-duration:11s;border-color:rgba(180,83,42,.8)}.orb i:nth-child(3){--rx:72deg;--ry:120deg;animation-duration:13s}
+.orb b{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3e6,#d9855c 45%,#8b3a1a);box-shadow:0 0 22px 4px rgba(217,133,92,.55);animation:breathe 3s ease-in-out infinite}
+.orb.busy i{animation-duration:3.2s!important;border-color:rgba(132,186,238,.85)}
+.orb.busy b{background:radial-gradient(circle at 35% 35%,#eef6ff,#6aa6dc 45%,#1f4f7a);box-shadow:0 0 26px 6px rgba(106,166,220,.6);animation-duration:1.4s}
+.orb.attn b{background:radial-gradient(circle at 35% 35%,#fff4dc,#e0a23a 45%,#8a5a08);box-shadow:0 0 22px 4px rgba(224,162,58,.55)}
+@keyframes spin{from{transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(0)}to{transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(360deg)}}
+@keyframes breathe{50%{transform:scale(1.12)}}
+h1{font-size:clamp(24px,5.4vw,40px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em}
+#heroSub{margin:6px 0 0;color:#d8cfc0;font-size:15px}
+#heroSub b{color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.kpi b{display:block;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:#bfb6a7}
+.kpi.hot{background:rgba(180,83,42,.28);border-color:rgba(180,83,42,.5)}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.orb{width:72px;height:72px}.orb b{inset:26px}}
+nav{position:sticky;top:0;z-index:20;background:rgba(239,233,223,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding:8px 14px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:9px 16px;border-radius:99px;color:var(--mute);font-weight:600;font-size:15px}
 nav a.on{background:var(--ink);color:#fff}
-main{padding:6px 12px 60px}
-h2{font-size:19px;margin:22px 4px 4px;font-weight:650}
-.hint{color:var(--mute);font-size:14px;margin:0 4px 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
-.chip{flex:none;display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#e9e2d5;color:var(--mute);white-space:nowrap}
+main{padding:4px 0 70px}
+h2{font-size:20px;margin:24px 0 2px;font-weight:700;letter-spacing:-.01em}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#ebe4d7;color:var(--mute);white-space:nowrap}
 .c-ok{background:var(--okbg);color:var(--ok)}.c-run{background:var(--runbg);color:var(--run)}.c-warn{background:var(--warnbg);color:var(--warn)}.c-bad{background:var(--badbg);color:var(--bad)}.c-clay{background:var(--clay);color:#fff}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c9bfae;flex:none}
-.d-ok{background:var(--ok)}.d-warn{background:#d39b2a}.d-bad{background:var(--bad)}.d-run{background:var(--run);box-shadow:0 0 0 0 rgba(47,95,138,.6);animation:ring 1.6s infinite}
-@keyframes ring{70%{box-shadow:0 0 0 9px rgba(47,95,138,0)}100%{box-shadow:0 0 0 0 rgba(47,95,138,0)}}
-.now{display:grid;gap:10px}
-.live{background:#fff;border:1px solid #c8d8e6;border-radius:16px;padding:13px 15px;position:relative;overflow:hidden}
-.live.done{border-color:#cfe0d3}.live.failed{border-color:#e9c1bb}
-.live .who{display:flex;align-items:center;gap:9px;font-weight:650;font-size:16px;flex-wrap:wrap}
-.live .what{margin:4px 0 2px;font-size:15px}
+.muted{color:var(--mute)}.sub{color:var(--mute);font-size:13px}
+/* needs */
+.need{background:var(--clay2);border-color:#e8c3ad}
+.need ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.need li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #e9cdbb}
+.need li:last-child{border-bottom:0}
+.need li::before{content:counter(n);width:26px;height:26px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.need .do{display:block;font-size:14px;color:#7b3a1d;margin-top:2px}
+.allgood{display:flex;align-items:center;gap:12px}
+.tick{width:34px;height:34px;border-radius:50%;background:var(--okbg);display:grid;place-items:center;flex:none}
+/* live cards */
+.now{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.live{background:#fff;border:1px solid #c7d9ea;border-radius:18px;padding:14px 16px}
+.first .node,.first .live{animation:rise .5s ease both}
+.live.done{border-color:#cfe1d4}.live.failed{border-color:#ebc3bc}
+.live .who{display:flex;align-items:center;gap:9px;font-weight:700;flex-wrap:wrap}
+.live .what{margin:6px 0 2px;font-size:16px}
 .live .meta{color:var(--mute);font-size:13px}
-.bar{height:6px;background:#e7e1d6;border-radius:99px;margin:10px 0 6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--run);border-radius:99px;transition:width .6s}
-.bar.ind i{width:35%!important;animation:slide 1.4s infinite ease-in-out}
-@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
-.done .bar i{background:var(--ok)}.failed .bar i{background:var(--bad)}
+.bar{height:7px;background:#e8e2d7;border-radius:99px;margin:10px 0 7px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2d6aa0,#5c9ad1);border-radius:99px;transition:width .8s}
+.bar.ind i{width:35%!important;animation:slide 1.5s infinite ease-in-out}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
 .log{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}
-.log li{padding:1px 0}
 .log b{color:var(--ink);font-weight:500}
-.quiet{display:flex;align-items:center;gap:10px;color:var(--mute)}
-.need{background:var(--clay2);border-color:#e6c2ae}
-.need ul{margin:2px 0 0;padding-left:20px}.need li{margin:5px 0}
-.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--clay);margin-right:6px}
-.tl{overflow-x:auto;padding-bottom:4px}
-.tlin{position:relative;width:1200px;height:150px}
-.hr{position:absolute;top:0;bottom:22px;border-left:1px dashed #d8cfbf}
-.hr span{position:absolute;bottom:-22px;left:-14px;font-size:12px;color:var(--mute);width:28px;text-align:center}
-.lane{position:absolute;left:4px;font-size:12px;color:var(--mute);font-weight:600}
-.mk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;cursor:pointer;font:inherit}
-.mk i{width:12px;height:12px;border-radius:50%;background:#c9bfae;border:2px solid var(--card)}
-.mk.a i{border-radius:3px;width:12px;height:12px}
-.mk span{font-size:11px;color:var(--ink);white-space:nowrap;margin-top:2px;max-width:90px;overflow:hidden;text-overflow:ellipsis}
-.nowl{position:absolute;top:0;bottom:22px;width:2px;background:var(--clay)}
-.nowl::before{content:"now";position:absolute;top:-2px;left:4px;font-size:11px;font-weight:700;color:var(--clay)}
-#tlinfo{font-size:14px;min-height:22px;margin-top:6px}
-.bot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
-.beat{width:46px;height:46px;border-radius:50%;background:#e7e1d6;display:grid;place-items:center;position:relative}
-.beat::after{content:"";width:16px;height:16px;border-radius:50%;background:#b9ae9b}
-.beat.on::after{background:var(--run)}
-.beat.on::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--run);animation:pulse 1.6s infinite}
-.beat.ok::after{background:var(--ok)}.beat.warn::after{background:#d39b2a}.beat.bad::after{background:var(--bad)}
-@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.25);opacity:0}}
-.bname{font-weight:650;font-size:17px}
-.bjob{color:var(--mute);font-size:14px}
-.stat{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
-.stat div{font-size:13px;color:var(--mute)}.stat b{display:block;font-size:18px;color:var(--ink);font-weight:650}
-.cd{font-variant-numeric:tabular-nums}
-.ag{border-bottom:1px solid var(--line)}
-.ag:last-child{border-bottom:0}
-.ag>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 2px;cursor:pointer}
-.ag>button:focus-visible{outline:3px solid var(--clay);outline-offset:2px;border-radius:8px}
-.an{font-weight:600}
-.as{display:block;color:var(--mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.chev{color:var(--mute);font-size:22px;transition:transform .2s}
-.ag.open .chev{transform:rotate(90deg)}
-.more{display:none;padding:0 2px 14px 22px}
-.ag.open .more{display:block}
-.kv{font-size:14px;margin:3px 0}.kv i{font-style:normal;color:var(--mute);display:inline-block;min-width:92px}
-.note{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;margin:8px 0}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-button.b,.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-button.act{background:var(--clay);border-color:var(--clay);color:#fff}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.pdot{width:10px;height:10px;border-radius:50%;background:var(--idle);flex:none;display:inline-block}
+.p-ok{background:var(--ok)}.p-warn{background:#d9a030}.p-bad{background:var(--bad)}.p-run{background:var(--run);animation:ring 1.6s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(45,106,160,.55)}70%{box-shadow:0 0 0 10px rgba(45,106,160,0)}100%{box-shadow:0 0 0 0 rgba(45,106,160,0)}}
+/* map */
+.mapcard{padding:14px 10px 18px;background:linear-gradient(180deg,#fbf8f3,#f3ede3)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:0 4px 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.map{position:relative;perspective:900px;padding:22px 26px 0 0}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mrow{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 30px}
+.mrow:last-child{margin-bottom:0}
+.mlabel{position:absolute;left:4px;top:-20px;font-size:11px;font-weight:700;color:#a3998a;letter-spacing:.02em}
+.node{position:relative;z-index:1;flex:0 1 150px;min-height:64px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:9px 10px 8px;text-align:left;cursor:pointer;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 14px -8px rgba(60,40,20,.25);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;gap:3px}
+.node:hover{transform:translateY(-2px) rotateX(6deg);box-shadow:0 14px 24px -12px rgba(60,40,20,.35)}
+.node:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.node .nh{display:flex;align-items:center;gap:7px}
+.node .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--sand2);flex:none}
+.node .ic svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.node .nn{font-weight:700;font-size:13.5px;line-height:1.15}
+.node .ns{font-size:12px;color:var(--mute);line-height:1.25}
+.node.bot{border-style:dashed}
+.node.s-ok{border-color:#a9cdb4}.node.s-ok .ic{background:var(--okbg)}
+.node.s-warn{border-color:#e3bf72}.node.s-warn .ic{background:var(--warnbg)}
+.node.s-bad{border-color:#e0958b}.node.s-bad .ic{background:var(--badbg)}
+.node.s-run{border-color:#7fb0dc;box-shadow:0 0 0 4px rgba(45,106,160,.12),0 10px 22px -10px rgba(45,106,160,.5);animation:glow 2s ease-in-out infinite}
+.node.s-run .ic{background:var(--runbg)}
+.node.you{background:var(--ink);color:#fff;border-color:var(--ink)}.node.you .ns{color:#cfc6b8}.node.you .ic{background:#3a3733}.node.you .ic svg{stroke:#fff}
+.node.you.s-warn{background:var(--clay);border-color:var(--clay)}.node.you.s-warn .ic{background:rgba(255,255,255,.2)}.node.you.s-warn .ns{color:#fde9dd}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(45,106,160,.08),0 12px 26px -10px rgba(45,106,160,.6)}}
+.edge{fill:none;stroke:#cbbfac;stroke-width:1.6;stroke-dasharray:3 6;animation:flow 1.6s linear infinite}
+.edge.hot{stroke:var(--run);stroke-width:2.2;animation-duration:.6s}
+.edge.loop{stroke:#d8b49f}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.particle{fill:var(--clay)}.particle.hot{fill:var(--run)}
+@media(min-width:900px){.node{flex-basis:190px}.mrow{gap:16px}}
+@media(max-width:420px){.node{flex-basis:112px;padding:8px 8px 7px}.node .nn{font-size:12.5px}.node .ic{width:22px;height:22px}.mrow{gap:7px}}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(20,18,16,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:86vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:10px 18px 30px;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility .32s;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet.on{transform:none;visibility:visible}
+@media(min-width:760px){.sheet{left:auto;right:20px;bottom:20px;top:20px;width:430px;max-height:none;border-radius:22px;transform:translateX(110%)}}
+.grab{width:44px;height:5px;border-radius:9px;background:#d4cab9;margin:0 auto 12px}
+.sheet h3{font-size:22px;margin:0;line-height:1.15}
+.shead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.close{border:0;background:#ebe4d7;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:20px;flex:none}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;font-size:14.5px;padding:7px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}.kv>i{font-style:normal;color:var(--mute)}
+.note{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.sec{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 4px}
+.runs{display:flex;align-items:flex-end;gap:3px;height:54px;margin-top:6px}
+.runs i{flex:1;min-width:3px;border-radius:3px 3px 1px 1px;background:var(--ok);opacity:.85}
+.runs i.f{background:var(--bad)}.runs i.r{background:var(--run);animation:breathe 1.2s infinite}
+.rel{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rel i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--ok)}
+.rel i.m{background:#d9a030}.rel i.u{background:#e3dbcd;color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 14px;min-height:42px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.act{background:var(--clay);border-color:var(--clay);color:#fff}
 .md{font-size:14px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px;overflow-x:auto}
-.md h1{font-size:17px}.md h2{font-size:16px;margin:14px 0 6px}.md h3{font-size:15px}
+.md h2{font-size:16px;margin:14px 0 6px}.md h3{font-size:15px}
 .md table{border-collapse:collapse;font-size:13px}.md td,.md th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
 .md code{background:#ece5d8;padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
-.md pre{overflow-x:auto;background:#fff;padding:8px;border-radius:8px}
-.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 4px;border-bottom:1px solid var(--line)}
+/* today list */
+.day{font-weight:800;font-size:15px;margin:18px 0 8px}
+.ti{display:grid;grid-template-columns:70px 18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
+.ti:last-child{border-bottom:0}
+.ti .tt{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.ti .kind{width:14px;height:14px;border-radius:50%;background:var(--idle)}
+.ti .kind.ag{border-radius:4px}
+.ti .tn{font-weight:600;font-size:15px;line-height:1.3}
+.ti .td{font-size:13px;color:var(--mute)}
+.ti.past{opacity:.62}
+.nowline{display:flex;align-items:center;gap:10px;margin:6px 0;color:var(--clay);font-weight:800;font-size:14px}
+.nowline::before,.nowline::after{content:"";height:2px;background:var(--clay);flex:1;border-radius:2px}
+.nowline span{display:inline-flex;align-items:center;gap:8px}
+.nowline span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--clay);animation:ringc 1.6s infinite}
+@keyframes ringc{0%{box-shadow:0 0 0 0 rgba(180,83,42,.5)}70%{box-shadow:0 0 0 9px rgba(180,83,42,0)}100%{box-shadow:0 0 0 0 rgba(180,83,42,0)}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;font-size:14px;min-height:38px}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* numbers */
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.goal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ringsvg{width:120px;height:120px}
+.ringsvg .bg{stroke:#e6ddcf}.ringsvg .fg{stroke:var(--clay);stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.big{font-size:30px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:150px;display:block}
+.chart .ln{fill:none;stroke:var(--clay);stroke-width:2.2;stroke-linejoin:round}
+.chart .ar{fill:url(#ga);opacity:.9}
+.chart text{font-size:11px;fill:var(--mute);font-family:inherit}
+.chart .gl{stroke:#e3dacb;stroke-width:1}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 10px;align-items:center;font-size:13.5px;margin:7px 0}
+.hb .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .trk{grid-column:1/-1;height:9px;background:#ece5d9;border-radius:99px;overflow:hidden}
+.hb .trk i{display:block;height:100%;border-radius:99px;background:#c9a58f;transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+.hb .trk i.top{background:var(--clay)}
+.hb .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@keyframes grow{from{transform:scaleX(0)}}
+.relrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.relrow:last-child{border-bottom:0}
+/* feed */
+.row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
 .row:last-child{border-bottom:0}
-.t{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
-.sub{color:var(--mute);font-size:13px}
-.feed .row{grid-template-columns:76px minmax(0,1fr)}
-.day{font-weight:650;margin:16px 4px 4px;color:var(--mute);font-size:14px}
-input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
-#err{display:none;margin:12px 0}
-.muted{color:var(--mute)}
+.t{font-variant-numeric:tabular-nums;font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--clay);margin-right:6px}
+input{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+#err{display:none;margin:14px 0}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Modern Solution · control room</h1>
-  <p id="sum">Connecting…</p>
+  <div class="hero">
+    <div class="orb" id="orb" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <div><h1 id="heroTitle">Connecting…</h1><p id="heroSub">Reading your agents from GitHub.</p></div>
+  </div>
   <div class="kpis">
     <div class="kpi"><b id="k-f">–</b><span>followers</span></div>
-    <div class="kpi"><b id="k-need">–</b><span>needed per day</span></div>
+    <div class="kpi"><b id="k-goal">–</b><span id="k-goal-l">of goal</span></div>
     <div class="kpi"><b id="k-posted">–</b><span>posted today</span></div>
-    <div class="kpi"><b id="k-tap">–</b><span>waiting for your tap</span></div>
+    <div class="kpi" id="k-tap-box"><b id="k-tap">–</b><span>waiting for your tap</span></div>
   </div>
 </div></header>
 <nav><div class="wrap" id="tabs">
-  <a href="#home">Live</a><a href="#queue">Posting queue</a><a href="#activity">Activity</a><a href="#setup">Setup</a>
+  <a href="#now">Now</a><a href="#today">Today</a><a href="#numbers">Numbers</a><a href="#history">History</a><a href="#setup">Setup</a>
 </div></nav>
 <main class="wrap">
   <div id="err" class="card need"></div>
-  <section id="v-home">
-    <h2>Right now</h2><p class="hint">Whatever a bot, an agent or Claude in your chats is doing this moment. It moves by itself.</p>
-    <div class="now" id="now"></div>
+
+  <section id="v-now">
     <div id="needs"></div>
-    <h2>Today</h2><p class="hint">Squares are AI agent runs, dots are posts. Tap one to see what it is.</p>
-    <div class="card"><div class="tl" id="tl"></div><div id="tlinfo" class="muted"></div></div>
-    <h2>Bots</h2><p class="hint">Plain code on a timer. They don't think, they just run.</p>
-    <div class="grid2" id="bots"></div>
-    <h2>AI agents</h2><p class="hint">Claude agents that think and write. Tap one to see what it did.</p>
-    <div class="card" id="agents"></div>
-    <h2>Claude in your chats</h2><p class="hint">Work you ask for in the project chat, as it happens.</p>
-    <div class="card" id="chats"></div>
-    <p class="sub" id="upd" style="margin:12px 4px"></p>
+    <div id="liveWrap"></div>
+    <h2>How your team works</h2>
+    <p class="hint">Numbers flow down, posts go out, results flow back up. Blue = working now. Tap any box.</p>
+    <div class="card mapcard">
+      <div class="legend"><span><span class="pdot p-ok"></span>did its job</span><span><span class="pdot p-run"></span>working now</span><span><span class="pdot p-warn"></span>late or waiting</span><span><span class="pdot p-bad"></span>failed</span><span><span class="pdot"></span>not yet</span></div>
+      <div class="map" id="map"></div>
+    </div>
+    <p class="sub" id="upd" style="margin:12px 2px"></p>
   </section>
-  <section id="v-queue" hidden><h2>Posting queue</h2><p class="hint">Today and tomorrow. Nothing posts without your tap on Telegram.</p><div class="card" id="queue"></div></section>
-  <section id="v-activity" hidden><h2>What happened</h2><p class="hint">Everything the bots, agents and chats did, newest first.</p><div class="card feed" id="feed"></div></section>
+
+  <section id="v-today" hidden>
+    <h2>Today</h2><p class="hint">Every agent run and every post, in order. The red line is now.</p>
+    <div class="filters" id="filters"><button data-f="all" class="on">Everything</button><button data-f="post">Posts</button><button data-f="agent">Agents</button></div>
+    <div class="card" id="todayList"></div>
+  </section>
+
+  <section id="v-numbers" hidden>
+    <h2>Numbers</h2><p class="hint">Measured from Instagram every hour. Nothing estimated unless it says so.</p>
+    <div class="ngrid">
+      <div class="card"><div class="sec" style="margin-top:0">Follower goal</div><div class="goal" id="goal"></div></div>
+      <div class="card"><div class="sec" style="margin-top:0">Followers, hour by hour</div><div id="fchart"></div></div>
+      <div class="card"><div class="sec" style="margin-top:0">Views per post (last 10)</div><div id="views"></div></div>
+      <div class="card"><div class="sec" style="margin-top:0">Are the agents showing up?</div><p class="sub" style="margin:0 0 4px">Each square is one scheduled run: ✓ did it, ! missed it.</p><div id="rel"></div></div>
+      <div class="card"><div class="sec" style="margin-top:0">Bots, last 30 runs</div><p class="sub" style="margin:0 0 4px">Bar height = how long the run took. Red = failed.</p><div id="botruns"></div></div>
+    </div>
+  </section>
+
+  <section id="v-history" hidden><h2>What happened</h2><p class="hint">Everything the bots, agents and chats did, newest first.</p><div class="card" id="feed"></div></section>
+
   <section id="v-setup" hidden>
     <h2>Connect (one time per phone or laptop)</h2>
     <div class="card">
-      <p>This page holds no data. It reads your agents' work straight from GitHub with a key that stays only in this browser.</p>
+      <p style="margin-top:0">This page holds no data. It reads your agents' work straight from GitHub with a key that stays only in this browser.</p>
       <ol>
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
         <li>Name <b>agent viewer</b>, expiry 90 days, repository access <b>Only select repositories → ms-brain</b>.</li>
@@ -159,11 +249,13 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:10px}
         <li>Generate, copy, paste here, Save.</li>
       </ol>
       <form id="tokf"><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub token">
-      <div class="btns"><button class="b act" type="submit">Save and load</button><button class="b" type="button" id="forget">Forget key on this device</button></div></form>
-      <p class="sub">Read-only: this page can't post, approve or change anything. Free, uses only GitHub's API.<br>Phone: add this page to your Home Screen to open it like an app.</p>
+      <div class="btns"><button class="btn act" type="submit">Save and load</button><button class="btn" type="button" id="forget">Forget key on this device</button></div></form>
+      <p class="sub">Read-only: this page can't post, approve or change anything. Free, uses only GitHub's API. On your phone, add this page to the Home Screen to open it like an app.</p>
     </div>
   </section>
 </main>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="grab"></div><div id="shBody"></div></aside>
 <footer>Checks GitHub every 20 seconds while open.</footer>
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script>
@@ -173,8 +265,10 @@ const KEY = "ms_viewer_token";
 let TOKEN = ""; try { TOKEN = localStorage.getItem(KEY) || ""; } catch (e) {}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const IST = 330 * 60000, MIN = 60000, HOUR = 3600000;
+const IST = 330 * 60000, MIN = 60000, HOUR = 3600000, DAY = 864e5;
+const fmtN = n => n == null ? "–" : n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k" : String(n);
 
+// ---------- GitHub ----------
 async function gh(path, raw) {
   const h = {Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
   if (TOKEN) h.Authorization = "Bearer " + TOKEN;
@@ -187,6 +281,7 @@ const text = (repo, p, ref) => gh(`repos/${repo}/contents/${p}?ref=${encodeURICo
 const list = async (repo, p, ref) => (await gh(`repos/${repo}/contents/${p}?ref=${encodeURIComponent(ref || "main")}`)) || [];
 const soft = p => p.catch(e => { if (e.status === 401) throw e; console.warn(e); return null; });
 
+// ---------- time (India time) ----------
 const istParts = d => { const x = new Date(d.getTime() + IST); return {y:x.getUTCFullYear(), mo:x.getUTCMonth(), d:x.getUTCDate(), h:x.getUTCHours(), mi:x.getUTCMinutes(), wd:x.getUTCDay()}; };
 const dayKey = d => { const p = istParts(d); return `${p.y}-${p.mo}-${p.d}`; };
 const istMidnight = d => { const p = istParts(d); return new Date(Date.UTC(p.y, p.mo, p.d) - IST); };
@@ -196,8 +291,8 @@ function when(d) {
   if (!d) return "never";
   const now = new Date(), dk = dayKey(d);
   if (dk === dayKey(now)) return "today " + hm(d);
-  if (dk === dayKey(new Date(+now - 864e5))) return "yesterday " + hm(d);
-  if (dk === dayKey(new Date(+now + 864e5))) return "tomorrow " + hm(d);
+  if (dk === dayKey(new Date(+now - DAY))) return "yesterday " + hm(d);
+  if (dk === dayKey(new Date(+now + DAY))) return "tomorrow " + hm(d);
   const p = istParts(d); return `${WD[p.wd]} ${p.d} ${MO[p.mo]}, ${hm(d)}`;
 }
 function ago(d) {
@@ -209,6 +304,7 @@ function clock(ms) { ms = Math.max(0, ms); const s = Math.floor(ms / 1000), h = 
   return h >= 48 ? Math.round(h / 24) + " days" : h ? `${h}h ${String(m).padStart(2,"0")}m` : `${m}:${String(x).padStart(2,"0")}`; }
 const istDate = s => { const m = String(s).match(/(\d{4})-(\d\d)-(\d\d)[ T](\d\d?):(\d\d)/); return m ? new Date(Date.UTC(+m[1], m[2]-1, +m[3], +m[4], +m[5]) - IST) : null; };
 
+// ---------- cron in IST ----------
 function field(f, lo, hi) {
   const ok = new Set();
   for (const part of f.split(",")) {
@@ -236,6 +332,7 @@ function cronDay(expr, day) {
   for (let i = 0; i < 30; i++) { t = cronStep(expr, t, 1); if (!t || dayKey(t) !== dayKey(day)) break; out.push(t); }
   return out;
 }
+function cronPrev(expr, now, n) { const out = []; let t = now; for (let i = 0; i < n; i++) { t = cronStep(expr, t, -1); if (!t) break; out.push(t); } return out; }
 
 function md(src) {
   const inline = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
@@ -261,7 +358,7 @@ const fresh = () => ({branchSha: {}, liveCache: {}, branchInfo: {}, jobs: {}});
 let S = fresh();
 async function loadFast() {
   const [brainRuns, postRuns, brainCommits, postCommits, state, liveMain, branches] = await Promise.all([
-    soft(gh(`repos/${BRAIN}/actions/runs?per_page=15`)), soft(gh(`repos/${POST}/actions/runs?per_page=15`)),
+    soft(gh(`repos/${BRAIN}/actions/runs?per_page=40`)), soft(gh(`repos/${POST}/actions/runs?per_page=40`)),
     soft(gh(`repos/${BRAIN}/commits?sha=main&per_page=100`)), soft(gh(`repos/${POST}/commits?sha=main&per_page=40`)),
     soft(text(POST, "state/state.json")), soft(list(BRAIN, "live")), soft(gh(`repos/${BRAIN}/branches?per_page=100`))]);
   if (brainRuns) S.brainRuns = brainRuns.workflow_runs; if (postRuns) S.postRuns = postRuns.workflow_runs;
@@ -277,7 +374,7 @@ async function loadFast() {
     const chat = branches.filter(b => b.name.startsWith("claude/"));
     await Promise.all(chat.map(async b => {
       if (S.branchSha[b.name] === b.commit.sha) return;
-      const c = await soft(gh(`repos/${BRAIN}/commits?sha=${encodeURIComponent(b.name)}&per_page=10&since=${new Date(Date.now() - 864e5).toISOString()}`));
+      const c = await soft(gh(`repos/${BRAIN}/commits?sha=${encodeURIComponent(b.name)}&per_page=10&since=${new Date(Date.now() - DAY).toISOString()}`));
       const lv = c && c.length ? await soft(list(BRAIN, "live", b.name)) : null;
       S.branchSha[b.name] = b.commit.sha;
       S.branchInfo[b.name] = {commits: c || [], live: (lv || []).filter(f => f.name.endsWith(".json")).map(f => ({ref: b.name, path: f.path, sha: f.sha}))};
@@ -294,25 +391,28 @@ async function loadFast() {
   S.live = Object.values(seen);
 }
 async function loadSlow() {
-  const [roster, schedule, followers, config, sent, outbox] = await Promise.all([
+  const [roster, schedule, followers, config, sent, outbox, dna] = await Promise.all([
     soft(text(BRAIN, "plans/agents.json")), soft(text(POST, "schedule.yaml")), soft(text(BRAIN, "data/followers.json")),
-    soft(text(BRAIN, "config.yaml")), soft(list(BRAIN, "inbox/sent")), soft(list(BRAIN, "inbox/outbox"))]);
+    soft(text(BRAIN, "config.yaml")), soft(list(BRAIN, "inbox/sent")), soft(list(BRAIN, "inbox/outbox")), soft(text(BRAIN, "data/postdna.json"))]);
   if (!roster) throw new Error("plans/agents.json is not on ms-brain main yet.");
   S.roster = JSON.parse(roster).agents;
   for (const a of S.roster) if (!a.group) a.group = a.id === "daaku" || a.id === "brain" ? "bot" : a.id === "threads" ? "chat" : "agent";
   if (schedule) S.items = ((jsyaml.load(schedule, {schema: jsyaml.CORE_SCHEMA}) || {}).posts || []).map(p => ({...p, at: istDate(p.when)})).filter(p => p.at).sort((a, b) => a.at - b.at);
   if (followers) S.followers = JSON.parse(followers);
+  if (dna) try { S.dna = JSON.parse(dna); } catch (e) {}
   if (config) S.goals = [...config.matchAll(/followers:\s*(\d+),\s*by:\s*"([\d-]+)"/g)].map(m => ({n: +m[1], by: m[2]}));
   const dirs = (sent || []).filter(x => x.type === "dir").map(x => x.name).sort().slice(-3);
   const files = (await Promise.all(dirs.map(d => soft(list(BRAIN, "inbox/sent/" + d))))).flat().filter(Boolean)
     .concat((outbox || []).filter(x => x.type === "file" && !x.name.startsWith(".")).map(x => ({...x, waiting: true})));
+  const since = new Date(Date.now() - 16 * DAY).toISOString();
   await Promise.all(S.roster.map(async a => {
     a.notes = files.filter(f => a.note && f.name.toLowerCase().includes(a.note)).sort((x, y) => x.name < y.name ? 1 : -1);
     a.noteText = a.notes[0] ? await soft(text(BRAIN, a.notes[0].path)) : null;
     if (a.reports) {
       const fs = (await soft(list(BRAIN, a.reports)) || []).filter(f => f.type === "file" && !f.name.startsWith(".")).map(f => f.path).sort();
       a.reportPath = fs[fs.length - 1] || null;
-      const c = a.reportPath ? await soft(gh(`repos/${BRAIN}/commits?sha=main&per_page=1&path=${encodeURIComponent(a.reportPath)}`)) : null;
+      const c = a.reportPath ? await soft(gh(`repos/${BRAIN}/commits?sha=main&per_page=40&since=${since}&path=${encodeURIComponent(a.reports)}`)) : null;
+      a.outputs = (c || []).map(x => new Date(x.commit.committer.date));
       a.reportCommit = c && c[0] ? {at: new Date(c[0].commit.committer.date), msg: c[0].commit.message.split("\n")[0], url: c[0].html_url} : null;
     }
   }));
@@ -327,6 +427,12 @@ function claim(msg) {
 }
 const liveOf = id => (S.live || []).find(x => x.who === id);
 const isFreshLive = x => x && x.state === "working" && Date.now() - new Date(x.updated) < 90 * MIN;
+function evidence(a) { // every time this agent left output (commits, reports, live)
+  const commits = [...commitsOf("ms-brain", S.brainCommits), ...commitsOf("ms-autopost", S.postCommits)];
+  const t = (a.commits ? commits.filter(c => !/^live:/i.test(c.msg) && new RegExp(a.commits, "i").test(c.msg)).map(c => c.at) : []).concat(a.outputs || []);
+  const lv = liveOf(a.id); if (lv) for (const l of lv.log || []) if (l.kind !== "step") t.push(new Date(l.at));
+  return t.sort((x, y) => y - x);
+}
 function statusOf(a, now) {
   const runs = a.workflow ? ((a.repo === "ms-autopost" ? S.postRuns : S.brainRuns) || []).filter(r => r.path.endsWith(a.workflow)) : [];
   const commits = [...commitsOf("ms-brain", S.brainCommits), ...commitsOf("ms-autopost", S.postCommits)];
@@ -336,41 +442,47 @@ function statusOf(a, now) {
   const lv = liveOf(a.id);
   if (lv && lv.state !== "working" && (!last || new Date(lv.updated) > last.at)) last = {at: new Date(lv.updated), msg: lv.result || lv.task};
   const prev = a.cron ? cronStep(a.cron, now, -1) : null, next = a.cron ? cronStep(a.cron, now, 1) : null;
-  const out = {last, next, prev, runs, recent: mine.slice(0, 3), lv};
+  const out = {last, next, prev, runs, recent: mine.slice(0, 4), lv};
   if (a.workflow) {
     const live = runs.find(r => r.status !== "completed"), done = runs.find(r => r.status === "completed");
     out.lastRun = done ? new Date(done.run_started_at || done.created_at) : null; out.liveRun = live; out.runUrl = (live || done)?.html_url;
-    if (live) return {...out, chip: "Running", dot: "run", busy: true};
-    if (done && done.conclusion === "failure") return {...out, chip: "Last run failed", dot: "bad", bad: true};
+    if (live) return {...out, word: "Working now", st: "run", busy: true};
+    if (done && done.conclusion === "failure") return {...out, word: "Last run failed", st: "bad", bad: true};
     const gap = out.lastRun ? (now - out.lastRun) / MIN : 1e9;
-    if (a.id === "daaku" && !(prev && now - prev < 40 * MIN)) return {...out, chip: "Sleeping till 6:30 AM", dot: "", night: true};
-    if (gap > (a.id === "daaku" ? 35 : 150)) return {...out, chip: "No run for " + ago(out.lastRun).replace(" ago", ""), dot: "warn", late: true};
-    return {...out, chip: "OK", dot: "ok"};
+    if (a.id === "daaku" && !(prev && now - prev < 40 * MIN)) return {...out, word: "Asleep till 6:30 AM", st: "", night: true};
+    if (gap > (a.id === "daaku" ? 35 : 150)) return {...out, word: "No run for " + ago(out.lastRun).replace(" ago", ""), st: "warn", late: true};
+    return {...out, word: "Ran " + ago(out.lastRun), st: "ok"};
   }
-  if (isFreshLive(lv)) return {...out, chip: "Working now", dot: "run", busy: true};
-  if (lv && lv.state === "failed" && Date.now() - new Date(lv.updated) < 24 * HOUR) return {...out, chip: "Failed", dot: "bad", bad: true};
+  if (isFreshLive(lv)) return {...out, word: "Working now", st: "run", busy: true};
+  if (lv && lv.state === "failed" && Date.now() - new Date(lv.updated) < DAY) return {...out, word: "Failed", st: "bad", bad: true};
   const born = a.since ? new Date(a.since + "T00:00:00+05:30") : null;
-  if (!last && (!prev || (born && prev < born))) return {...out, chip: "First run " + ago(next), dot: ""};
+  if (!last && (!prev || (born && prev < born))) return {...out, word: "First run " + ago(next), st: ""};
   const didThisRun = last && prev && last.at >= new Date(+prev - 30 * MIN);
-  if (prev && !didThisRun && (now - prev) < 75 * MIN) return {...out, chip: "Probably working", dot: "run", busy: true, guess: true};
-  if (prev && !didThisRun) return {...out, chip: "Missed its " + when(prev) + " run", dot: "warn", late: true};
-  return {...out, chip: "Done " + ago(last ? last.at : prev), dot: "ok"};
+  if (prev && !didThisRun && (now - prev) < 75 * MIN) return {...out, word: "Probably working", st: "run", busy: true, guess: true};
+  if (prev && !didThisRun) return {...out, word: "Missed " + when(prev).replace(/^today /, ""), st: "warn", late: true};
+  return {...out, word: "Done " + ago(last ? last.at : prev), st: "ok"};
 }
-
+function reliability(a, now) { // last 7 scheduled runs: did it leave output between run time and the next run?
+  if (!a.cron || a.group !== "agent") return [];
+  const born = a.since ? new Date(a.since + "T00:00:00+05:30") : new Date(0), ev = evidence(a);
+  const ts = cronPrev(a.cron, now, 7).filter(t => t >= born).reverse();
+  return ts.map((t, i) => { const end = ts[i + 1] || now; const ok = ev.some(e => e >= new Date(+t - 30 * MIN) && e < end);
+    return {t, ok, pending: !ok && now - t < 75 * MIN}; });
+}
 function itemStatus(p, st) {
   const id = p.id;
   if (st.posted?.[id] || (st.yt_posted?.[id] && p.type === "short")) { const x = st.posted?.[id] || st.yt_posted[id]; return {t: "Posted", c: "c-ok", d: "ok", url: x.permalink || x.url, done: true, posted: true}; }
   if (st.publishing?.[id] || st.yt_uploading?.[id]) return {t: "Posting now", c: "c-run", d: "run"};
-  if (st.failed?.[id] || st.yt_failed?.[id]) return {t: "Failed", c: "c-bad", d: "bad", need: "failed to post"};
+  if (st.failed?.[id] || st.yt_failed?.[id]) return {t: "Failed", c: "c-bad", d: "bad", need: "It failed to post", how: "Tell Claude in the project chat."};
   if (st.removed?.[id]) return {t: "Removed", c: "", d: "", done: true};
   const rev = st.revived?.[id];
   if (st.missed?.[id] && !(rev && rev.at > st.missed[id].at)) return {t: "Missed", c: "c-bad", d: "bad", done: true, missed: true};
-  if (st.holds?.[id]) return {t: "Held by you", c: "c-warn", d: "warn", held: true};
+  if (st.holds?.[id]) return {t: "On hold", c: "c-warn", d: "warn", held: true};
   const ap = st.approvals?.[id], pv = st.previewed?.[id];
   if (ap && pv && ap.hash === pv.hash) return {t: "Approved", c: "c-ok", d: "ok"};
-  if (ap && pv) return {t: "Changed · tap again", c: "c-clay", d: "warn", need: "changed after you approved it: tap Approve again", tap: true};
-  if (pv) return {t: "Waiting for your tap", c: "c-clay", d: "warn", need: "waiting for your Approve tap", tap: true};
-  return {t: "Preview not sent yet", c: "", d: ""};
+  if (ap && pv) return {t: "Tap again", c: "c-clay", d: "warn", need: "Changed after you approved it", how: "Open Telegram, tap Approve on the new preview.", tap: true};
+  if (pv) return {t: "Needs your tap", c: "c-clay", d: "warn", need: "Waiting for your OK", how: "Open Telegram, tap Approve on its preview.", tap: true};
+  return {t: "Preview later", c: "", d: ""};
 }
 function plain(msg) {
   const m = msg.replace(/\s*\[skip ci\]/, "").match(/^autopost:\s*(\w+)\s*(alert)?\s*(.*)$/i);
@@ -381,217 +493,301 @@ function plain(msg) {
     publishing: "Started posting " + name, posted: "Posted " + name, missed: "Missed " + name + " (not approved in time)",
     digest: "Sent the day plan for " + rest}[verb.toLowerCase()]) || "Posting bot: " + verb + " " + rest;
 }
-const STEP = {"Set up job": "Starting up", "Save data": "Saving what it found", "Run": "Checking Instagram, YouTube and Telegram", "Run autopost": "Posting what's due, then listening for your taps"};
+const STEP = {"Set up job": "Starting up", "Save data": "Saving what it found", "Run": "Reading Instagram, YouTube and your Telegram", "Run autopost": "Posting what's due, then listening for your taps"};
 const stepName = s => STEP[s] || (/^(Run actions|Run pip)/.test(s) ? "Getting ready" : s);
 function firstLine(t) { return String(t || "").split("\n").map(x => x.trim()).filter(x => x && !/^#/.test(x) && !/·\s*(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(x))[0] || ""; }
-const chipOf = d => ({ok: "c-ok", run: "c-run", warn: "c-warn", bad: "c-bad"}[d] || "");
+const SHORT = {daaku: "Posting bot", brain: "MS Brain", analyst: "Pattern Analyst", growth: "Growth lead", reelmaker: "Reel Maker", strategist: "Strategist", campaign: "Campaign planner", trends: "Trend radar", scout: "Tech scout", seo: "SEO scout"};
+const ICON = {
+  brain: '<path d="M4 18V10M10 18V6M16 18v-5M22 18H2"/>', analyst: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
+  trends: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', scout: '<path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/>',
+  seo: '<circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6"/>', growth: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  strategist: '<path d="M4 20h16M6 16l10-10 3 3-10 10H6z"/>', campaign: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  reelmaker: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>', daaku: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+  you: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/>', ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>'};
+const svgIc = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id] || ICON.growth}</svg>`;
+
+// ---------- the map ----------
+const ROWS = [
+  {label: "NUMBERS", ids: ["brain"]},
+  {label: "LEARN", ids: ["analyst"]},
+  {label: "SCOUTS", ids: ["trends", "scout", "seo"]},
+  {label: "DECIDE", ids: ["growth"]},
+  {label: "MAKE", ids: ["strategist", "campaign", "reelmaker"]},
+  {label: "POST", ids: ["daaku"]},
+  {label: "", ids: ["you", "ig"]},
+];
+const EDGES = [["brain","analyst"],["analyst","growth"],["trends","growth"],["scout","growth"],["seo","growth"],["growth","strategist"],["growth","campaign"],["growth","reelmaker"],["reelmaker","daaku"],["daaku","you"],["you","ig"],["ig","brain","loop"]];
+function drawEdges() {
+  const map = $("#map"); if (!map || !map.offsetWidth) return;
+  const box = map.getBoundingClientRect(), pt = (id, side) => { const el = map.querySelector(`[data-node="${id}"]`); if (!el) return null;
+    const r = el.getBoundingClientRect(); return {x: r.left - box.left + r.width / 2, y: side === "b" ? r.bottom - box.top : side === "t" ? r.top - box.top : r.top - box.top + r.height / 2, r: r.right - box.left, l: r.left - box.left}; };
+  const hot = new Set((S.view?.busy || []));
+  let s = `<svg viewBox="0 0 ${box.width} ${box.height}" aria-hidden="true">`;
+  EDGES.forEach(([a, b, loop], i) => {
+    let d;
+    if (loop) { const A = pt(a, "m"), B = pt(b, "m"); if (!A || !B) return; const x = Math.min(box.width - 4, Math.max(...[...map.querySelectorAll(".node")].map(n => n.getBoundingClientRect().right - box.left)) + 14);
+      const k = 12, dir = B.y < A.y ? -1 : 1; d = `M${A.r} ${A.y} L${x - k} ${A.y} Q${x} ${A.y} ${x} ${A.y + dir * k} L${x} ${B.y - dir * k} Q${x} ${B.y} ${x - k} ${B.y} L${B.r} ${B.y}`; }
+    else if (a === "you" && b === "ig") { const A = pt(a, "m"), B = pt(b, "m"); if (!A || !B) return; d = `M${A.r} ${A.y} L ${B.l} ${B.y}`; }
+    else { const A = pt(a, "b"), B = pt(b, "t"); if (!A || !B) return; const my = (A.y + B.y) / 2; d = `M${A.x} ${A.y} C ${A.x} ${my}, ${B.x} ${my}, ${B.x} ${B.y}`; }
+    const h = hot.has(a) || hot.has(b);
+    s += `<path id="e${i}" class="edge ${h ? "hot" : ""} ${loop ? "loop" : ""}" d="${d}"/>`;
+    s += `<circle r="${h ? 4 : 3}" class="particle ${h ? "hot" : ""}"><animateMotion dur="${h ? 1.4 : 3.6 + (i % 3) * .7}s" repeatCount="indefinite" begin="0s"><mpath href="#e${i}"/></animateMotion></circle>`;
+  });
+  map.querySelector(":scope>svg")?.remove();
+  map.insertAdjacentHTML("afterbegin", s + "</svg>");
+}
+const ro = new ResizeObserver(() => drawEdges());
 
 // ---------- render ----------
-let openAg = new Set(), tlPicked = null;
+let filt = "all", sheetFor = null;
 function render() {
   const now = new Date(), st = S.state || {};
-  const A = S.roster.map(a => ({a, s: statusOf(a, now)}));
+  const A = S.roster.map(a => ({a, s: statusOf(a, now)})), byId = Object.fromEntries(A.map(x => [x.a.id, x]));
   const bots = A.filter(x => x.a.group === "bot"), agents = A.filter(x => x.a.group === "agent");
-
-  const today = dayKey(now), tom = dayKey(new Date(+now + 864e5));
+  const today = dayKey(now);
   const todays = (S.items || []).filter(p => dayKey(p.at) === today);
-  const postedToday = todays.filter(p => itemStatus(p, st).posted).length;
+  const postedToday = todays.filter(p => itemStatus(p, st).posted);
   const taps = (S.items || []).filter(p => p.at > new Date(+now - HOUR) && p.at < new Date(+now + 36 * HOUR) && itemStatus(p, st).tap);
   const f = S.followers?.[S.followers.length - 1];
-  $("#k-f").textContent = f ? f.followers : "–";
   const goal = (S.goals || []).find(g => new Date(g.by + "T23:59:00+05:30") > now);
-  if (goal && f) $("#k-need").textContent = Math.max(0, Math.ceil((goal.n - f.followers) / Math.max(1, Math.ceil((new Date(goal.by + "T23:59:00+05:30") - now) / 864e5))));
-  $("#k-posted").textContent = `${postedToday} of ${todays.length}`;
-  $("#k-tap").textContent = taps.length;
-
-  // right now
-  const cards = [];
-  for (const {a, s} of bots) if (s.liveRun) {
-    const job = S.jobs[s.liveRun.id], steps = (job?.steps || []).filter(x => !/^(Post |Complete job)/.test(x.name));
-    const cur = steps.find(x => x.status === "in_progress") || steps.find(x => x.status === "queued");
-    const n = cur ? steps.indexOf(cur) + 1 : steps.length;
-    const started = new Date(s.liveRun.run_started_at || s.liveRun.created_at);
-    cards.push(`<div class="live"><div class="who"><span class="dot d-run"></span>${esc(a.name)}</div>
-      <div class="what">${esc(cur ? stepName(cur.name) : "Starting up")}</div>
-      <div class="bar"><i style="width:${steps.length ? Math.round(n / steps.length * 100) : 10}%"></i></div>
-      <div class="meta">Step ${n || 1} of ${steps.length || "?"} · running for <span class="cd" data-el="${+started}"></span> · <a href="${esc(s.liveRun.html_url)}" target="_blank" rel="noopener">watch the log</a></div></div>`);
-  }
-  const lives = (S.live || []).filter(x => isFreshLive(x) || (x.state !== "working" && Date.now() - new Date(x.updated) < 3 * HOUR))
-    .sort((x, y) => (y.state === "working") - (x.state === "working") || (y.updated > x.updated ? 1 : -1));
-  for (const x of lives) {
-    const a = S.roster.find(r => r.id === x.who), name = a ? a.name : "Claude chat · " + x.who.replace(/^chat-/, "").replace(/-/g, " ");
-    const pct = x.steps ? Math.min(100, Math.round((x.step_n || 0) / x.steps * 100)) : null, w = x.state === "working";
-    const log = (x.log || []).slice(-3).reverse().map(l => `<li>${esc(hm(new Date(l.at)))} · <b>${esc(l.text)}</b></li>`).join("");
-    cards.push(`<div class="live ${w ? "" : esc(x.state)}"><div class="who"><span class="dot ${w ? "d-run" : x.state === "done" ? "d-ok" : "d-bad"}"></span>${esc(name)}
-        <span class="chip ${w ? "c-run" : x.state === "done" ? "c-ok" : "c-bad"}" style="margin-left:auto">${w ? "working" : x.state === "done" ? "finished " + esc(ago(new Date(x.updated))) : "failed"}</span></div>
-      <div class="what">${esc(w ? (x.step || x.task) : (x.result || x.task))}</div>
-      ${w ? `<div class="bar ${pct === null ? "ind" : ""}"><i style="width:${pct ?? 30}%"></i></div>` : ""}
-      <div class="meta">${esc(x.task)}${x.steps ? ` · step ${x.step_n || 0} of ${x.steps}` : ""}${w ? ` · for <span class="cd" data-el="${+new Date(x.started)}"></span>` : ""}</div>
-      <ul class="log">${log}</ul></div>`);
-  }
-  for (const {a, s} of agents) if (s.guess && !lives.find(x => x.who === a.id))
-    cards.push(`<div class="live"><div class="who"><span class="dot d-run"></span>${esc(a.name)}</div><div class="what">Started at ${esc(hm(s.prev))}, probably still working</div>
-      <div class="bar ind"><i></i></div><div class="meta">${esc(a.job)}</div></div>`);
-  if (!cards.length) {
-    const nx = A.filter(x => x.s.next && x.a.group === "agent").sort((x, y) => x.s.next - y.s.next)[0];
-    const d = bots.find(x => x.a.id === "daaku");
-    cards.push(`<div class="card quiet"><span class="dot d-ok"></span><div>All quiet right now. ${d && !d.s.night && d.s.next ? `Posting bot checks again in <b class="cd" data-cd="${+d.s.next}"></b>. ` : ""}${nx ? `Next AI agent: <b>${esc(nx.a.name)}</b> in <b class="cd" data-cd="${+nx.s.next}"></b>.` : ""}</div></div>`);
-  }
-  $("#now").innerHTML = cards.join("");
+  const daysLeft = goal ? Math.max(1, Math.ceil((new Date(goal.by + "T23:59:00+05:30") - now) / DAY)) : null;
+  const perDay = goal && f ? Math.max(0, Math.ceil((goal.n - f.followers) / daysLeft)) : null;
 
   // needs you
   const needs = [];
   for (const p of (S.items || [])) {
     const s = itemStatus(p, st);
-    if (s.need && p.at > new Date(+now - HOUR) && p.at < new Date(+now + 36 * HOUR)) needs.push(`<b>${esc(p.title || p.id)}</b> (${esc(when(p.at))}): ${esc(s.need)} on Telegram`);
-    if (s.held && p.at > now && p.at < new Date(+now + 36 * HOUR)) needs.push(`<b>${esc(p.title || p.id)}</b> (${esc(when(p.at))}) is on hold. It won't post unless you approve it.`);
-    if (s.missed && st.missed[p.id] && new Date(st.missed[p.id].at) > new Date(+now - 18 * HOUR)) needs.push(`<b>${esc(p.title || p.id)}</b> missed its ${esc(hm(p.at))} slot (${esc(st.missed[p.id].reason || "")}).`);
+    if (s.need && p.at > new Date(+now - HOUR) && p.at < new Date(+now + 36 * HOUR)) needs.push({t: `${s.need}: ${p.title || p.id}`, d: `${when(p.at)}. ${s.how}`});
+    if (s.held && p.at > now && p.at < new Date(+now + 36 * HOUR)) needs.push({t: `On hold: ${p.title || p.id}`, d: `${when(p.at)}. It won't post unless you tap Approve.`});
+    if (s.missed && st.missed[p.id] && new Date(st.missed[p.id].at) > new Date(+now - 18 * HOUR)) needs.push({t: `Missed its slot: ${p.title || p.id}`, d: `${hm(p.at)}. You can still tap "post now" on Telegram for 24 h.`});
   }
   for (const {a} of A) for (const ln of String(a.noteText || "").split("\n"))
-    if (/^\s*(you|aap|abhay)\b\s*[:,-]/i.test(ln) && a.notes?.[0] && new Date(a.notes[0].name.slice(0, 10) + "T23:59:00+05:30") > new Date(+now - 864e5))
-      needs.push(`<span class="tag">${esc(a.name)}</span>${esc(ln.replace(/^\s*(you|aap|abhay)\s*[:,-]\s*/i, ""))}`);
+    if (/^\s*(you|aap|abhay)\b\s*[:,-]/i.test(ln) && a.notes?.[0] && new Date(a.notes[0].name.slice(0, 10) + "T23:59:00+05:30") > new Date(+now - DAY))
+      needs.push({t: `${SHORT[a.id] || a.name} asks`, d: ln.replace(/^\s*(you|aap|abhay)\s*[:,-]\s*/i, "")});
   for (const {a, s} of A) {
-    if (s.bad) needs.push(`<span class="tag">${esc(a.name)}</span>${esc(s.chip)}. ${s.runUrl ? `<a href="${esc(s.runUrl)}" target="_blank" rel="noopener">See the log</a>` : "Tell Claude in the project chat."}`);
-    if (s.late) needs.push(`<span class="tag">${esc(a.name)}</span>${esc(s.chip)}. Tell Claude in the project chat if it stays like this.`);
+    if (s.bad) needs.push({t: `${SHORT[a.id] || a.name}: ${s.word}`, d: "Tell Claude in the project chat and it will fix it."});
+    if (s.late) needs.push({t: `${SHORT[a.id] || a.name}: ${s.word}`, d: "No report from that run. Tell Claude in the project chat if it stays like this."});
   }
-  $("#needs").innerHTML = needs.length ? `<h2>Needs you · ${needs.length}</h2><p class="hint">Only these need you. Everything else runs by itself.</p><div class="card need"><ul>${needs.map(n => `<li>${n}</li>`).join("")}</ul></div>`
-    : `<h2>Needs you</h2><div class="card">Nothing. The agents are on their own.</div>`;
 
-  // today timeline
-  const d0 = istMidnight(now), W = 1200, X = t => ((t - d0) / 864e5) * W;
-  const marks = [];
-  for (const {a} of agents) if (a.cron) for (const t of cronDay(a.cron, now)) marks.push({t, lane: 0, label: a.name.replace(/^(Pattern|Content|Campaign|Trend|Tech \+ Claude|SEO) /, "$1 ").split(" ").slice(0, 2).join(" "), info: `${hm(t)} · ${a.name}: ${a.job}`, cls: "a", d: t < now ? "ok" : ""});
-  for (const p of todays) { const s = itemStatus(p, st); marks.push({t: p.at, lane: 1, label: hm(p.at).replace(":00", "").replace(" ", ""), info: `${hm(p.at)} · ${p.title || p.id} · ${s.t}`, cls: "", d: s.d}); }
-  const col = {ok: "var(--ok)", warn: "#d39b2a", bad: "var(--bad)", run: "var(--run)", "": "#c9bfae"};
-  let tl = `<div class="tlin"><div class="lane" style="top:2px">AI agents</div><div class="lane" style="top:62px">Posts</div>`;
-  for (let h = 0; h <= 24; h += 3) tl += `<div class="hr" style="left:${h / 24 * W}px"><span>${h % 12 || 12}${h < 12 || h === 24 ? "am" : "pm"}</span></div>`;
-  let pi = 0;
-  marks.forEach((m, i) => { const top = m.lane ? 82 + (pi++ % 2) * 24 : 22;
-    tl += `<button class="mk ${m.cls}" data-i="${i}" style="left:${X(m.t)}px;top:${top}px" aria-label="${esc(m.info)}"><i style="background:${col[m.d] || col[""]}"></i><span>${esc(m.label)}</span></button>`; });
-  tl += `<div class="nowl" id="nowl" style="left:${X(now)}px"></div></div>`;
-  const tlEl = $("#tl"), first = !tlEl.dataset.done, keep = tlEl.scrollLeft;
-  tlEl.innerHTML = tl;
-  tlEl.scrollLeft = first ? Math.max(0, X(now) - tlEl.clientWidth / 2) : keep;
-  if (first && tlEl.clientWidth) tlEl.dataset.done = 1;
-  tlEl.querySelectorAll(".mk").forEach(b => b.onclick = () => { tlPicked = marks[+b.dataset.i].info; $("#tlinfo").textContent = tlPicked; });
-  $("#tlinfo").textContent = tlPicked || "Tap a square or a dot.";
+  // who is working
+  const lives = (S.live || []).filter(x => isFreshLive(x) || (x.state !== "working" && Date.now() - new Date(x.updated) < 3 * HOUR))
+    .sort((x, y) => (y.state === "working") - (x.state === "working") || (y.updated > x.updated ? 1 : -1));
+  const busyIds = A.filter(x => x.s.busy).map(x => x.a.id);
+  const chatBusy = lives.filter(x => x.state === "working" && !S.roster.find(r => r.id === x.who));
+  S.view = {busy: busyIds};
+  const nBusy = busyIds.length + chatBusy.length;
 
-  // bots
-  $("#bots").innerHTML = bots.map(({a, s}) => {
-    const beat = s.busy ? "on" : s.bad ? "bad" : s.late ? "warn" : s.night ? "" : "ok";
-    let stats = "";
-    if (a.id === "daaku") stats = `<div><b>${postedToday}/${todays.length}</b>posted today</div><div><b>${taps.length}</b>waiting for tap</div>`;
-    if (a.id === "brain") stats = `<div><b>${f ? f.followers : "–"}</b>followers</div>`;
-    return `<div class="card bot"><div class="beat ${beat}"></div><div>
-      <div class="bname">${esc(a.name)} <span class="chip ${chipOf(s.dot)}">${esc(s.chip)}</span></div>
-      <div class="bjob">${esc(a.job)}</div>
-      <div class="stat"><div><b>${s.busy ? "now" : esc(ago(s.lastRun) || "–")}</b>last run</div>${s.next ? `<div><b class="cd" data-cd="${+s.next}"></b>next run</div>` : ""}${stats}</div>
-      <div class="btns">${s.runUrl ? `<a class="btn" href="${esc(s.runUrl)}" target="_blank" rel="noopener">Latest run log</a>` : ""}</div></div></div>`;
-  }).join("");
+  // hero
+  const orb = $("#orb"); orb.classList.toggle("busy", nBusy > 0); orb.classList.toggle("attn", !nBusy && needs.length > 0);
+  $("#heroTitle").textContent = needs.length ? (needs.length === 1 ? "All running. 1 thing needs you." : `All running. ${needs.length} things need you.`)
+    : nBusy ? `${nBusy} ${nBusy === 1 ? "agent is" : "agents are"} working right now.` : "All running. Nothing needs you.";
+  const nx = A.filter(x => x.s.next && x.a.group === "agent").sort((x, y) => x.s.next - y.s.next)[0];
+  const wk = A.filter(x => x.s.busy).map(x => SHORT[x.a.id] || x.a.name).concat(chatBusy.map(() => "a Claude chat"));
+  $("#heroSub").innerHTML = (wk.length ? `Working now: <b>${esc(wk.join(", "))}</b>. ` : "") + (nx ? `Next up: <b>${esc(SHORT[nx.a.id] || nx.a.name)}</b> in <b class="cd" data-cd="${+nx.s.next}"></b>.` : "");
+  $("#k-f").textContent = f ? f.followers : "–";
+  if (goal && f) { $("#k-goal").textContent = (f.followers / goal.n * 100).toFixed(1) + "%"; $("#k-goal-l").textContent = `of ${fmtN(goal.n)} · need ${perDay}/day`; }
+  $("#k-posted").textContent = `${postedToday.length} of ${todays.length}`;
+  $("#k-tap").textContent = taps.length; $("#k-tap-box").classList.toggle("hot", taps.length > 0);
 
-  // AI agents
-  $("#agents").innerHTML = agents.map(({a, s}) => {
-    const summary = s.lv && s.busy ? (s.lv.step || s.lv.task) : firstLine(a.noteText) || (s.last && !/^data: tick/i.test(s.last.msg) ? s.last.msg : s.last ? "Wrote its report " + when(s.last.at) : a.job);
-    const note = a.noteText ? a.noteText.split("\n").filter(x => x.trim()).slice(0, 8).join("\n") : "";
-    const recent = s.recent.slice(0, 3).map(c => `<div class="kv"><i>${esc(ago(c.at))}</i><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.msg)}</a></div>`).join("");
-    const llog = s.lv ? (s.lv.log || []).slice(-6).reverse().map(l => `<li>${esc(when(new Date(l.at)))} · <b>${esc(l.text)}</b></li>`).join("") : "";
-    const o = openAg.has(a.id);
-    return `<div class="ag ${o ? "open" : ""}" data-id="${esc(a.id)}"><button aria-expanded="${o}">
-        <span class="dot d-${esc(s.dot)}"></span><span><span class="an">${esc(a.name)}</span> <span class="chip ${chipOf(s.dot)}">${esc(s.chip)}</span>
-        <span class="as">${esc(summary)}</span></span><span class="chev">›</span></button>
-      <div class="more">
-        <div class="kv"><i>Its job</i>${esc(a.job)}</div>
-        <div class="kv"><i>Last output</i>${esc(s.last ? when(s.last.at) : "none yet")}</div>
-        ${s.next ? `<div class="kv"><i>Next run</i>${esc(when(s.next))} · in <span class="cd" data-cd="${+s.next}"></span></div>` : ""}
-        ${llog ? `<div class="kv"><i>Live steps</i></div><ul class="log">${llog}</ul>` : ""}
-        ${note ? `<div class="kv" style="margin-top:8px"><i>Its note to you${a.notes[0].waiting ? " (not sent yet)" : ""}</i></div><div class="note">${esc(note)}</div>` : ""}
-        ${recent ? `<div class="kv" style="margin-top:6px"><i>Recent work</i></div>${recent}` : ""}
-        <div class="btns">${a.reportPath ? `<button class="b" data-rep="${esc(a.reportPath)}">Full report</button>` : ""}
-        ${a.runbook ? `<a class="btn" href="https://github.com/${BRAIN}/blob/main/${esc(a.runbook)}" target="_blank" rel="noopener">Its instructions</a>` : ""}</div>
-        <div class="md" hidden></div></div></div>`;
-  }).join("");
-  document.querySelectorAll(".ag>button").forEach(b => b.onclick = () => { const ag = b.parentElement, id = ag.dataset.id;
-    ag.classList.toggle("open"); const o = ag.classList.contains("open"); o ? openAg.add(id) : openAg.delete(id); b.setAttribute("aria-expanded", o); });
-  document.querySelectorAll("[data-rep]").forEach(btn => btn.onclick = async () => {
-    const box = btn.closest(".more").querySelector(".md");
-    if (!box.hidden) { box.hidden = true; btn.textContent = "Full report"; return; }
-    box.hidden = false; box.textContent = "Loading…"; btn.textContent = "Hide report";
-    try { const t = await text(BRAIN, btn.dataset.rep); box.innerHTML = `<p class="sub">${esc(btn.dataset.rep)}</p>` + (btn.dataset.rep.endsWith(".md") ? md(t || "") : `<pre>${esc(t)}</pre>`); }
-    catch (e) { box.textContent = e.message; }
-  });
+  // needs card
+  $("#needs").innerHTML = needs.length ? `<h2>Needs you</h2><p class="hint">Only these. Everything else runs by itself.</p><div class="card need"><ol>${needs.map(n => `<li><div><b>${esc(n.t)}</b><span class="do">${esc(n.d)}</span></div></li>`).join("")}</ol></div>`
+    : `<h2>Needs you</h2><div class="card allgood"><span class="tick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f7d55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Nothing right now.</b><div class="sub">The agents are working on their own.</div></div></div>`;
 
-  // Claude in chats
-  const mainChat = commitsOf("ms-brain", S.brainCommits).concat(commitsOf("ms-autopost", S.postCommits))
-    .filter(c => /claude/i.test(c.by) && !/^(data: tick|autopost:|live:)/i.test(c.msg) && claim(c.msg)?.group === "chat" && now - c.at < 36 * HOUR).sort((x, y) => y.at - x.at);
-  const onMain = new Set((S.brainCommits || []).map(c => c.sha));
-  const branchWork = Object.values(S.branchInfo).map(v => commitsOf("ms-brain", v.commits).filter(c => !onMain.has(c.sha) && !/^(live:|data: tick|autopost:|Merge )/i.test(c.msg))).filter(c => c.length).sort((x, y) => y[0].at - x[0].at);
-  let ch = "";
-  for (const c of branchWork.slice(0, 4)) ch += `<div class="ag"><div style="padding:10px 2px"><div class="an"><span class="dot ${now - c[0].at < HOUR ? "d-run" : "d-ok"}"></span> A chat is working · ${esc(ago(c[0].at))}</div>
-    ${c.slice(0, 3).map(x => `<div class="kv"><i>${esc(hm(x.at))}</i><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.msg)}</a></div>`).join("")}<div class="sub">Still a draft: the agents use it once you merge it.</div></div></div>`;
-  if (mainChat.length) ch += `<div class="ag"><div style="padding:10px 2px"><div class="an"><span class="dot ${now - mainChat[0].at < HOUR ? "d-run" : "d-ok"}"></span> Saved to the live setup</div>
-    ${mainChat.slice(0, 5).map(x => `<div class="kv"><i>${esc(hm(x.at))}</i><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.msg)}</a></div>`).join("")}</div></div>`;
-  $("#chats").innerHTML = ch || `<p class="muted">No chat work in the last day.</p>`;
-
-  // queue
-  const Q = (S.items || []).filter(p => p.at > new Date(+now - 18 * HOUR) && (dayKey(p.at) === today || dayKey(p.at) === tom));
-  let html = "", lastDay = "";
-  for (const p of Q) {
-    const s = itemStatus(p, st), dk = dayKey(p.at);
-    if (dk !== lastDay) { html += `<div class="day">${dk === today ? "Today" : "Tomorrow"}</div>`; lastDay = dk; }
-    html += `<div class="row"><div class="t">${esc(hm(p.at)).replace(" ", "&nbsp;")}</div><div><div>${esc(p.title || p.id)}</div><div class="sub">${esc(p.type)}${p.youtube ? " + YouTube" : ""}${p.at > now && !s.done ? " · " + esc(ago(p.at)) : ""}</div></div>
-      <div>${s.url && /^https:/.test(s.url) ? `<a class="chip ${s.c}" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)} ↗</a>` : `<span class="chip ${s.c}">${esc(s.t)}</span>`}</div></div>`;
+  // live cards
+  const cards = [];
+  for (const {a, s} of bots) if (s.liveRun) {
+    const job = S.jobs[s.liveRun.id], steps = (job?.steps || []).filter(x => !/^(Post |Complete job)/.test(x.name));
+    const cur = steps.find(x => x.status === "in_progress") || steps.find(x => x.status === "queued");
+    const n = cur ? steps.indexOf(cur) + 1 : steps.length;
+    cards.push(`<div class="live"><div class="who"><span class="pdot p-run"></span>${esc(SHORT[a.id])}<span class="chip c-run" style="margin-left:auto">step ${n || 1} of ${steps.length || "?"}</span></div>
+      <div class="what">${esc(cur ? stepName(cur.name) : "Starting up")}</div><div class="bar"><i style="width:${steps.length ? Math.round(n / steps.length * 100) : 10}%"></i></div>
+      <div class="meta">Running for <span class="cd" data-el="${+new Date(s.liveRun.run_started_at || s.liveRun.created_at)}"></span></div></div>`);
   }
-  $("#queue").innerHTML = html || `<p class="muted">Nothing scheduled for today or tomorrow.</p>`;
+  for (const x of lives) {
+    const a = S.roster.find(r => r.id === x.who), name = a ? (SHORT[a.id] || a.name) : "Claude chat · " + x.who.replace(/^chat-/, "").replace(/-/g, " ");
+    const pct = x.steps ? Math.min(100, Math.round((x.step_n || 0) / x.steps * 100)) : null, w = x.state === "working";
+    cards.push(`<div class="live ${w ? "" : esc(x.state)}"><div class="who"><span class="pdot ${w ? "p-run" : x.state === "done" ? "p-ok" : "p-bad"}"></span>${esc(name)}
+        <span class="chip ${w ? "c-run" : x.state === "done" ? "c-ok" : "c-bad"}" style="margin-left:auto">${w ? (x.steps ? `step ${x.step_n || 0} of ${x.steps}` : "working") : x.state === "done" ? "finished " + esc(ago(new Date(x.updated))) : "failed"}</span></div>
+      <div class="what">${esc(w ? (x.step || x.task) : (x.result || x.task))}</div>
+      ${w ? `<div class="bar ${pct === null ? "ind" : ""}"><i style="width:${pct ?? 30}%"></i></div>` : ""}
+      <div class="meta">${esc(x.task)}${w ? ` · for <span class="cd" data-el="${+new Date(x.started)}"></span>` : ""}</div>
+      <ul class="log">${(x.log || []).slice(-3).reverse().map(l => `<li>${esc(hm(new Date(l.at)))} · <b>${esc(l.text)}</b></li>`).join("")}</ul></div>`);
+  }
+  for (const {a, s} of agents) if (s.guess && !lives.find(x => x.who === a.id))
+    cards.push(`<div class="live"><div class="who"><span class="pdot p-run"></span>${esc(SHORT[a.id] || a.name)}<span class="chip c-run" style="margin-left:auto">started ${esc(hm(s.prev))}</span></div>
+      <div class="what">Probably still working</div><div class="bar ind"><i></i></div><div class="meta">${esc(a.job)}</div></div>`);
+  $("#liveWrap").innerHTML = cards.length ? `<h2>Working right now</h2><p class="hint">Moves by itself as they work.</p><div class="now">${cards.join("")}</div>` : "";
 
-  // activity
+  // map
+  const node = id => {
+    if (id === "you") { const w = taps.length; return `<button class="node you ${w ? "s-warn" : ""}" data-node="you"><span class="nh"><span class="ic">${svgIc("you")}</span><span class="nn">You</span></span><span class="ns">${w ? w + " waiting for your tap" : "Approve on Telegram"}</span></button>`; }
+    if (id === "ig") return `<button class="node ${postedToday.length ? "s-ok" : ""}" data-node="ig"><span class="nh"><span class="ic">${svgIc("ig")}</span><span class="nn">Instagram + YouTube</span></span><span class="ns">${postedToday.length} posted today</span></button>`;
+    const x = byId[id]; if (!x) return "";
+    const {a, s} = x;
+    const line = s.busy ? (s.lv?.step || (s.liveRun ? "running" : "working")) : s.st === "ok" && s.next ? "Next " + when(s.next).replace(/^today /, "") : s.word;
+    return `<button class="node ${a.group === "bot" ? "bot" : ""} s-${esc(s.st)}" data-node="${esc(id)}"><span class="nh"><span class="ic">${svgIc(id)}</span><span class="nn">${esc(SHORT[id] || a.name)}</span></span><span class="ns">${esc(s.busy ? "● " + line : line)}</span></button>`;
+  };
+  $("#map").innerHTML = ROWS.map(r => `<div class="mrow">${r.label ? `<span class="mlabel">${r.label}</span>` : ""}${r.ids.map(node).join("")}</div>`).join("");
+  $("#map").querySelectorAll(".node").forEach(b => b.onclick = () => openSheet(b.dataset.node));
+  ro.disconnect(); ro.observe($("#map")); requestAnimationFrame(drawEdges);
+
+  // today list
+  const rows = [];
+  for (const {a} of agents) if (a.cron) for (const t of cronDay(a.cron, now)) { const s = byId[a.id].s; const did = evidence(a).some(e => e >= new Date(+t - 30 * MIN) && e < new Date(+t + 8 * HOUR));
+    rows.push({t, kind: "agent", id: a.id, name: SHORT[a.id] || a.name, desc: a.job, chip: t > now ? ["Scheduled", ""] : did ? ["Done", "c-ok"] : s.busy ? ["Working", "c-run"] : ["No report", "c-warn"], col: t > now ? "" : did ? "var(--ok)" : "#d9a030"}); }
+  for (const p of todays) { const s = itemStatus(p, st); rows.push({t: p.at, kind: "post", name: p.title || p.id, desc: p.type + (p.youtube ? " + YouTube" : ""), chip: [s.t, s.c], url: s.url, col: ({ok: "var(--ok)", warn: "#d9a030", bad: "var(--bad)", run: "var(--run)"})[s.d] || ""}); }
+  rows.sort((x, y) => x.t - y.t);
+  let th = "", nowPut = false;
+  for (const r of rows.filter(r => filt === "all" || r.kind === filt)) {
+    if (!nowPut && r.t > now) { th += `<div class="nowline"><span>Now · <span class="cd" data-clock="1"></span></span></div>`; nowPut = true; }
+    th += `<div class="ti ${r.t < now ? "past" : ""}"${r.id ? ` data-node="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer"` : ""}><div class="tt">${esc(hm(r.t))}</div><span class="kind ${r.kind === "agent" ? "ag" : ""}" style="${r.col ? "background:" + r.col : ""}"></span>
+      <div><div class="tn">${esc(r.name)}</div><div class="td">${r.kind === "agent" ? "AI agent · tap for details" : esc(r.desc)}</div></div>
+      ${r.url && /^https:/.test(r.url) ? `<a class="chip ${r.chip[1]}" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.chip[0])} ↗</a>` : `<span class="chip ${r.chip[1]}">${esc(r.chip[0])}</span>`}</div>`;
+  }
+  if (!nowPut) th += `<div class="nowline"><span>Now · <span class="cd" data-clock="1"></span></span></div>`;
+  $("#todayList").innerHTML = `<div class="day">${esc(WD[istParts(now).wd])} ${istParts(now).d} ${MO[istParts(now).mo]}</div>` + th;
+  $("#todayList").querySelectorAll("[data-node]").forEach(b => b.onclick = () => openSheet(b.dataset.node));
+
+  // numbers
+  if (goal && f) {
+    const pct = Math.min(1, f.followers / goal.n), C = 2 * Math.PI * 50;
+    const pts = S.followers || [], firstP = pts[0], spanD = firstP ? Math.max(1, (new Date(f.t) - new Date(firstP.t)) / DAY) : 1;
+    const pace = firstP ? (f.followers - firstP.followers) / spanD : 0;
+    $("#goal").innerHTML = `<svg class="ringsvg" viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50" fill="none" stroke-width="12"/><circle class="fg" id="gring" cx="60" cy="60" r="50" fill="none" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#1f1e1c">${f.followers}</text><text x="60" y="76" text-anchor="middle" font-size="11" fill="#71695e">of ${fmtN(goal.n)}</text></svg>
+      <div><div class="big">${perDay}/day</div><div class="sub">needed for ${fmtN(goal.n)} by ${esc(goal.by.slice(8))} ${MO[+goal.by.slice(5, 7) - 1]} (${daysLeft} days left)</div>
+      <div style="margin-top:8px;font-size:14px">Current pace: <b>${pace >= 0 ? "+" : ""}${pace.toFixed(1)}/day</b> since ${esc(when(new Date(firstP.t)).replace(/, \d.*$/, ""))}</div></div>`;
+    requestAnimationFrame(() => { const g = $("#gring"); if (g) g.style.strokeDashoffset = C * (1 - Math.max(.012, pct)); });
+  }
+  const pts = (S.followers || []).map(p => ({t: new Date(p.t), v: p.followers}));
+  if (pts.length > 1) {
+    const W = 320, H = 150, P = {l: 30, r: 8, t: 10, b: 22}, t0 = +pts[0].t, t1 = +pts[pts.length - 1].t;
+    const vmin = Math.min(...pts.map(p => p.v)), vmax = Math.max(...pts.map(p => p.v)), lo = Math.max(0, vmin - 2), hi = vmax + 2;
+    const X = t => P.l + (t - t0) / Math.max(1, t1 - t0) * (W - P.l - P.r), Y = v => H - P.b - (v - lo) / (hi - lo) * (H - P.t - P.b);
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${X(+p.t).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(" ");
+    let g = ""; for (const v of [lo, Math.round((lo + hi) / 2), hi]) g += `<line class="gl" x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${P.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    const days = []; for (let t = +istMidnight(pts[0].t) + DAY; t < t1; t += DAY) days.push(t);
+    g += days.filter((_, i, a) => a.length < 6 || i % 2 === 0).map(t => `<text x="${X(t)}" y="${H - 6}" text-anchor="middle">${istParts(new Date(t)).d} ${MO[istParts(new Date(t)).mo]}</text>`).join("");
+    $("#fchart").innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b4532a" stop-opacity=".28"/><stop offset="1" stop-color="#b4532a" stop-opacity="0"/></linearGradient></defs>${g}<path class="ar" d="${d} L${X(t1)} ${H - P.b} L${X(t0)} ${H - P.b} Z"/><path class="ln" d="${d}"/></svg>
+      <div class="sub">${pts[pts.length - 1].v - pts[0].v >= 0 ? "+" : ""}${pts[pts.length - 1].v - pts[0].v} followers since ${esc(when(pts[0].t).replace(/, \d.*$/, ""))}.</div>`;
+  } else $("#fchart").innerHTML = `<p class="muted">Not enough readings yet.</p>`;
+  const posts = (S.dna?.posts || []).filter(p => p.numbers && p.numbers.views != null).sort((a, b) => a.posted < b.posted ? 1 : -1).slice(0, 10);
+  const vmax = Math.max(1, ...posts.map(p => p.numbers.views)), med = S.dna?.median_reel_views;
+  $("#views").innerHTML = posts.length ? posts.map(p => `<div class="hb"><span class="lab" title="${esc(p.title)}">${esc(p.title.replace(/^(Reel|Video story|Story)\s*[·:]\s*/i, ""))}</span><span class="val">${fmtN(p.numbers.views)}</span>
+      <span class="trk"><i class="${med && p.numbers.views >= 2 * med ? "top" : ""}" style="width:${Math.max(2, p.numbers.views / vmax * 100)}%"></i></span></div>`).join("")
+      + `<p class="sub" style="margin:8px 0 0">Dark bars = 2x our usual reel (${fmtN(med)} views). Follows from these posts: ${posts.reduce((s, p) => s + (p.numbers.follows || 0), 0)}.</p>` : `<p class="muted">No post numbers yet.</p>`;
+  $("#rel").innerHTML = agents.filter(x => x.a.cron).map(({a}) => { const r = reliability(a, now);
+    return `<div class="relrow"><span>${esc(SHORT[a.id] || a.name)}</span><span class="rel">${r.length ? r.map(x => `<i class="${x.ok ? "" : x.pending ? "u" : "m"}" title="${esc(when(x.t))}">${x.ok ? "✓" : x.pending ? "…" : "!"}</i>`).join("") : '<span class="sub">first run soon</span>'}</span></div>`; }).join("");
+  $("#botruns").innerHTML = bots.map(({a, s}) => { const rs = s.runs.slice(0, 30).reverse();
+    const dur = r => r.status === "completed" ? (new Date(r.updated_at) - new Date(r.run_started_at || r.created_at)) / MIN : (Date.now() - new Date(r.run_started_at || r.created_at)) / MIN;
+    const mx = Math.max(1, ...rs.map(dur)), okN = rs.filter(r => r.conclusion === "success").length, fail = rs.filter(r => r.conclusion === "failure").length;
+    return `<div style="margin:6px 0 14px"><b>${esc(SHORT[a.id])}</b> <span class="sub">${okN} OK${fail ? `, <b style="color:var(--bad)">${fail} failed</b>` : ""} · usually ${Math.round(rs.map(dur).sort((x, y) => x - y)[Math.floor(rs.length / 2)] || 0)} min</span>
+      <div class="runs">${rs.map(r => `<i class="${r.status !== "completed" ? "r" : r.conclusion === "failure" ? "f" : ""}" style="height:${Math.max(8, dur(r) / mx * 100)}%" title="${esc(when(new Date(r.created_at)))}"></i>`).join("")}</div></div>`; }).join("");
+
+  // history
   const runs = [...(S.brainRuns || []).map(r => ({...r, repo: "ms-brain"})), ...(S.postRuns || []).map(r => ({...r, repo: "ms-autopost"}))];
   const mainShas = new Set((S.brainCommits || []).map(c => c.sha));
   const branchC = Object.values(S.branchInfo).flatMap(v => commitsOf("ms-brain", v.commits)).filter(c => !mainShas.has(c.sha) && !/^(data: tick|autopost:|Merge )/i.test(c.msg)).map(c => ({...c, chat: true}));
   const ev = [...commitsOf("ms-brain", S.brainCommits), ...commitsOf("ms-autopost", S.postCommits), ...branchC]
     .filter(c => !/^(data: tick|live:)/i.test(c.msg))
-    .map(c => ({at: c.at, who: /^Merge pull request/.test(c.msg) ? "You" : c.chat ? "Claude chat (draft)" : claim(c.msg)?.name || c.repo,
+    .map(c => ({at: c.at, who: /^Merge pull request/.test(c.msg) ? "You" : c.chat ? "Claude chat (draft)" : SHORT[claim(c.msg)?.id] || claim(c.msg)?.name || c.repo,
       msg: /^Merge pull request/.test(c.msg) ? "Merged a change from Claude (" + c.msg.replace(/ from .*/, "").replace("Merge pull request ", "PR ") + ")" : plain(c.msg), url: c.url}))
-    .concat((S.live || []).flatMap(x => (x.log || []).map(l => ({at: new Date(l.at), who: (S.roster.find(r => r.id === x.who) || {}).name || "Claude chat", msg: ({start: "Started: ", done: "Finished: ", fail: "Failed: "}[l.kind] || "") + l.text}))))
-    .concat(runs.filter(r => r.conclusion === "failure").map(r => ({at: new Date(r.created_at), who: r.repo === "ms-autopost" ? "Posting bot (Daaku)" : "MS Brain", msg: "Run failed: " + r.name, url: r.html_url, bad: true})))
+    .concat((S.live || []).flatMap(x => (x.log || []).map(l => ({at: new Date(l.at), who: SHORT[x.who] || (S.roster.find(r => r.id === x.who) || {}).name || "Claude chat", msg: ({start: "Started: ", done: "Finished: ", fail: "Failed: "}[l.kind] || "") + l.text}))))
+    .concat(runs.filter(r => r.conclusion === "failure").map(r => ({at: new Date(r.created_at), who: r.repo === "ms-autopost" ? "Posting bot" : "MS Brain", msg: "Run failed: " + r.name, url: r.html_url})))
     .filter(e => e.msg).sort((x, y) => y.at - x.at).filter((e, i, arr) => !(i > 0 && arr[i - 1].msg === e.msg)).slice(0, 90);
   let fh = "", fd = "";
   for (const e of ev) {
     const dk = dayKey(e.at); if (dk !== fd) { fh += `<div class="day">${esc(when(e.at).replace(/,? \d+:\d+ [AP]M$/, ""))}</div>`; fd = dk; }
-    fh += `<div class="row"><div class="t">${esc(hm(e.at)).replace(" ", "&nbsp;")}</div><div><span class="tag">${esc(e.who)}</span>${e.bad ? `<span class="chip c-bad">failed</span> ` : ""}${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.msg)}</a>` : esc(e.msg)}</div></div>`;
+    fh += `<div class="row"><div class="t">${esc(hm(e.at)).replace(" ", "&nbsp;")}</div><div><span class="tag">${esc(e.who)}</span>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.msg)}</a>` : esc(e.msg)}</div></div>`;
   }
   $("#feed").innerHTML = fh || `<p class="muted">No activity yet.</p>`;
-
-  const busy = A.filter(x => x.s.busy).length + (S.live || []).filter(x => isFreshLive(x) && !S.roster.find(r => r.id === x.who)).length;
-  $("#sum").innerHTML = `${busy ? `<b>${busy}</b> working now` : "All quiet"} · ${bots.length} bots · ${agents.length} AI agents · ${needs.length ? `<b>${needs.length}</b> need${needs.length === 1 ? "s" : ""} you` : "nothing needs you"}`;
   $("#upd").textContent = "Updated " + hm(S.loaded) + ". Checks GitHub every 20 seconds.";
+  S.render = {A, byId, taps, postedToday, todays};
+  if (sheetFor) openSheet(sheetFor, true);
   tick();
 }
 
+// ---------- detail sheet ----------
+function openSheet(id, keep) {
+  const R = S.render; if (!R) return; sheetFor = id;
+  let h = "";
+  const head = (title, chip, cls) => `<div class="shead"><div><h3 id="shTitle">${esc(title)}</h3>${chip ? `<span class="chip ${cls}" style="margin-top:6px">${esc(chip)}</span>` : ""}</div><button class="close" id="shClose" aria-label="Close">×</button></div>`;
+  if (id === "you") {
+    h = head("You", R.taps.length ? R.taps.length + " waiting for your tap" : "Nothing to approve", R.taps.length ? "c-clay" : "c-ok")
+      + `<p>Nothing goes on Instagram until you tap Approve on Telegram. These are waiting:</p>`
+      + (R.taps.map(p => `<div class="kv"><i>${esc(when(p.at))}</i><span>${esc(p.title || p.id)}</span></div>`).join("") || `<p class="muted">Nothing right now.</p>`);
+  } else if (id === "ig") {
+    h = head("Instagram + YouTube", R.postedToday.length + " posted today", "c-ok")
+      + (R.todays.map(p => { const s = itemStatus(p, S.state || {}); return `<div class="kv"><i>${esc(hm(p.at))}</i><span>${esc(p.title || p.id)} ${s.url && /^https:/.test(s.url) ? `<a class="chip ${s.c}" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)} ↗</a>` : `<span class="chip ${s.c}">${esc(s.t)}</span>`}</span></div>`; }).join("") || `<p class="muted">Nothing today.</p>`);
+  } else {
+    const x = R.byId[id]; if (!x) return; const {a, s} = x, now = new Date();
+    const cls = {ok: "c-ok", run: "c-run", warn: "c-warn", bad: "c-bad"}[s.st] || "";
+    h = head(a.name, s.word, cls) + `<p style="margin:10px 0 4px">${esc(a.job)}</p>`;
+    h += `<div class="kv"><i>Type</i><span>${a.group === "bot" ? "Bot: plain code on a timer, no thinking" : "AI agent: Claude thinks and writes"}</span></div>`;
+    if (a.cron) h += `<div class="kv"><i>Runs</i><span>${esc(a.id === "daaku" ? "Every 10 minutes, 6:30 AM to midnight" : a.id === "brain" ? "Every hour" : cronText(a.cron))}</span></div>`;
+    h += `<div class="kv"><i>Last</i><span>${esc(s.busy ? "Working right now" : s.lastRun ? when(s.lastRun) : s.last ? when(s.last.at) : "Not yet")}</span></div>`;
+    if (s.next) h += `<div class="kv"><i>Next</i><span>${esc(when(s.next))} · in <b class="cd" data-cd="${+s.next}"></b></span></div>`;
+    if (s.liveRun) { const job = S.jobs[s.liveRun.id], steps = (job?.steps || []).filter(z => !/^(Post |Complete job)/.test(z.name));
+      h += `<div class="sec">Right now</div>` + steps.map(z => `<div class="kv"><i>${z.status === "completed" ? "✓ done" : z.status === "in_progress" ? "● now" : "· next"}</i><span>${esc(stepName(z.name))}</span></div>`).join(""); }
+    if (s.lv) h += `<div class="sec">${s.lv.state === "working" ? "Live steps" : "Last run, step by step"}</div><ul class="log">${(s.lv.log || []).slice().reverse().map(l => `<li>${esc(when(new Date(l.at)))} · <b>${esc(l.text)}</b></li>`).join("")}</ul>`;
+    const rel = reliability(a, now);
+    if (rel.length) h += `<div class="sec">Last ${rel.length} scheduled runs</div><div class="rel">${rel.map(r => `<i class="${r.ok ? "" : r.pending ? "u" : "m"}" title="${esc(when(r.t))}">${r.ok ? "✓" : r.pending ? "…" : "!"}</i>`).join("")}</div>`;
+    if (a.workflow) { const rs = s.runs.slice(0, 30).reverse(), dur = r => ((r.status === "completed" ? new Date(r.updated_at) : new Date()) - new Date(r.run_started_at || r.created_at)) / MIN, mx = Math.max(1, ...rs.map(dur));
+      h += `<div class="sec">Last ${rs.length} runs</div><div class="runs">${rs.map(r => `<i class="${r.status !== "completed" ? "r" : r.conclusion === "failure" ? "f" : ""}" style="height:${Math.max(8, dur(r) / mx * 100)}%"></i>`).join("")}</div>`; }
+    if (a.noteText) h += `<div class="sec">Its last note to you${a.notes[0].waiting ? " (not sent yet)" : ""}</div><div class="note">${esc(a.noteText.split("\n").filter(z => z.trim()).slice(0, 10).join("\n"))}</div>`;
+    if (s.recent.length && a.id !== "brain") h += `<div class="sec">Recent work</div>` + s.recent.map(c => `<div class="kv"><i>${esc(ago(c.at))}</i><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(plain(c.msg) || c.msg)}</a></div>`).join("");
+    h += `<div class="btns">${a.reportPath ? `<button class="btn act" id="shRep" data-rep="${esc(a.reportPath)}">Read its full report</button>` : ""}
+      ${a.runbook ? `<a class="btn" href="https://github.com/${BRAIN}/blob/main/${esc(a.runbook)}" target="_blank" rel="noopener">Its instructions</a>` : ""}
+      ${s.runUrl ? `<a class="btn" href="${esc(s.runUrl)}" target="_blank" rel="noopener">Run log</a>` : ""}</div><div class="md" id="shMd" hidden></div>`;
+  }
+  const body = $("#shBody"), openMd = !$("#shMd")?.hidden && keep ? $("#shMd").innerHTML : null, sc = $("#sheet").scrollTop;
+  body.innerHTML = h;
+  if (openMd) { $("#shMd").hidden = false; $("#shMd").innerHTML = openMd; }
+  $("#sheet").scrollTop = keep ? sc : 0;
+  $("#shClose").onclick = closeSheet;
+  const rep = $("#shRep"); if (rep) rep.onclick = async () => { const box = $("#shMd"); if (!box.hidden) { box.hidden = true; return; }
+    box.hidden = false; box.textContent = "Loading…"; try { const t = await text(BRAIN, rep.dataset.rep); box.innerHTML = rep.dataset.rep.endsWith(".md") ? md(t || "") : `<pre>${esc(t)}</pre>`; } catch (e) { box.textContent = e.message; } };
+  if (!keep) { $("#sheet").classList.add("on"); $("#scrim").classList.add("on"); $("#shClose").focus(); }
+  tick();
+}
+function closeSheet() { sheetFor = null; $("#sheet").classList.remove("on"); $("#scrim").classList.remove("on"); }
+$("#scrim").onclick = closeSheet;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+function cronText(c) {
+  const [mi, h, dom, , dow] = c.split(/\s+/), t = hm(new Date(Date.UTC(2026, 0, 1, +h, +mi) - IST));
+  if (dom !== "*") return `On the ${dom.split(",").map(d => d + (d === "12" || d === "27" ? "th" : "")).join(" and ")} of each month, ${t}`;
+  if (dow !== "*") return `Every ${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][+dow]}, ${t}`;
+  return "Every day, " + t;
+}
+
+// ---------- ticking ----------
 function tick() {
   const now = Date.now();
   document.querySelectorAll("[data-cd]").forEach(e => { const ms = +e.dataset.cd - now; e.textContent = ms > 0 ? clock(ms) : "any moment"; });
   document.querySelectorAll("[data-el]").forEach(e => { e.textContent = clock(now - +e.dataset.el); });
-  const nl = $("#nowl"); if (nl) nl.style.left = ((now - istMidnight(new Date())) / 864e5 * 1200) + "px";
+  document.querySelectorAll("[data-clock]").forEach(e => { const p = istParts(new Date()); e.textContent = `${p.h % 12 || 12}:${String(p.mi).padStart(2, "0")} ${p.h < 12 ? "AM" : "PM"}`; });
 }
 
+// ---------- routing, refresh ----------
 function route() {
-  const v = (location.hash || "#home").slice(1), ok = ["home", "queue", "activity", "setup"].includes(v) ? v : "home";
+  const v = (location.hash || "#now").slice(1), ok = ["now", "today", "numbers", "history", "setup"].includes(v) ? v : "now";
   document.querySelectorAll("main>section").forEach(s => s.hidden = s.id !== "v-" + ok);
   document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + ok));
-  if (ok === "home" && S.roster) { const t = $("#tl"); t.dataset.done = ""; render(); }
+  if (ok === "now") requestAnimationFrame(drawEdges);
 }
+$("#filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filt = b.dataset.f;
+  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b)); if (S.roster) render(); });
 function showErr(m) { const e = $("#err"); e.style.display = m ? "block" : "none"; e.textContent = m || ""; }
 let n = 0, busyLoad = false;
 async function refresh(full) {
-  if (!TOKEN) { $("#sum").textContent = "Connect once to see your agents."; if (location.hash !== "#setup") location.hash = "#setup"; return; }
+  if (!TOKEN) { $("#heroTitle").textContent = "Connect once to see your agents."; $("#heroSub").textContent = "Open Setup below."; if (location.hash !== "#setup") location.hash = "#setup"; return; }
   if (busyLoad) return; busyLoad = true;
-  try { if (full || !S.roster) await loadSlow(); await loadFast(); S.loaded = new Date(); render(); showErr(""); }
+  try { if (full || !S.roster) await loadSlow(); await loadFast(); S.loaded = new Date(); const first = !S.rendered; if (first) document.body.classList.add("first"); render(); S.rendered = true; if (first) setTimeout(() => document.body.classList.remove("first"), 900); showErr(""); }
   catch (e) { showErr(e.status === 401 ? "GitHub refused the key (expired or wrong). Open Setup and paste a new one." : "Couldn't load: " + e.message); }
   finally { busyLoad = false; }
 }
 window.addEventListener("hashchange", route); route();
 $("#tokf").addEventListener("submit", e => { e.preventDefault(); const v = $("#tok").value.trim(); if (!v) return;
-  TOKEN = v; try { localStorage.setItem(KEY, v); } catch (x) {} $("#tok").value = ""; S = fresh(); location.hash = "#home"; refresh(true); });
+  TOKEN = v; try { localStorage.setItem(KEY, v); } catch (x) {} $("#tok").value = ""; S = fresh(); location.hash = "#now"; refresh(true); });
 $("#forget").addEventListener("click", () => { TOKEN = ""; try { localStorage.removeItem(KEY); } catch (x) {} showErr("Key removed from this device."); });
 refresh(true);
 setInterval(tick, 1000);
