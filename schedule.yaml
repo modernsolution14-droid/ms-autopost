@@ -857,6 +857,52 @@ posts:
     title: "Afternoon story: Demo, QR scan kiya, WhatsApp pe alert aaya. (reply)"
     media: media/stories/wed16-pm-demo-qr-alert.jpg
 
+  - id: wed-dd-ep8-40-nal-kahan-gaye
+    when: 2026-12-16 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 8: 40 nal kahan gaye? (56 s)"
+    media: media/reels/2026-12-16-dd-ep8-40-nal-kahan-gaye.mp4
+    cover: media/covers/2026-12-16-dd-ep8-40-nal-kahan-gaye-cover.jpg
+    caption: |
+      Aapke computer aur godown mein aaj kitne piece ka farq hai? Comment mein bataiye.
+
+      Har baar maal chori nahi hota. Kai baar bas likha nahi jaata: sample, badli, jaldi ka udhaar.
+      Humara tareeka:
+      → bina scan ke koi maal bahar nahi
+      → roz subah system sirf 5 cheezein ginwata hai
+      → farq saal ke aakhir mein nahi, usi din pakda jaata hai
+
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal: 200 photo bheji, phir bhi design galat. Follow karo.
+      Ye reel apne godown wale ko bhejo.
+
+      #dukaandiaries #hardwareshop #stockmanagement #godown #msmeindia
+    youtube:
+      title: "Dukaan Diaries Ep 8: 40 nal kahan gaye?"
+      description: |
+        Aapke computer aur godown mein aaj kitne piece ka farq hai? Comment mein bataiye.
+
+        Har baar maal chori nahi hota. Kai baar bas likha nahi jaata: sample, badli, jaldi ka udhaar.
+        Humara tareeka:
+        → bina scan ke koi maal bahar nahi
+        → roz subah system sirf 5 cheezein ginwata hai
+        → farq saal ke aakhir mein nahi, usi din pakda jaata hai
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal: 200 photo bheji, phir bhi design galat. Follow karo.
+        Ye reel apne godown wale ko bhejo.
+
+        #dukaandiaries #hardwareshop #stockmanagement #godown #msmeindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "hardware"]
+
+  - id: wed-dd-ep8-40-nal-kahan-gaye-teaser-story
+    when: 2026-12-16 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 8 teaser (7 s)"
+    media: media/stories/2026-12-16-dd-ep8-40-nal-kahan-gaye-teaser.mp4
+
   - id: wed16-night-jobwork
     when: 2026-12-16 21:30
     type: story
