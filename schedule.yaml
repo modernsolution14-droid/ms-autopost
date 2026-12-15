@@ -909,6 +909,50 @@ posts:
     title: "Night story: Raat ka sawaal, Job work pe kitna maal bahar pada hai? (reply)"
     media: media/stories/wed16-night-jobwork.jpg
 
+  - id: wed-seekho-phere-aur-17-call
+    when: 2026-12-16 21:30
+    type: reel
+    title: "Reel · Seekho: Phere aur 17 call (58 s)"
+    media: media/reels/2026-12-16-seekho-phere-aur-17-call.mp4
+    cover: media/covers/2026-12-16-seekho-phere-aur-17-call-cover.jpg
+    caption: |
+      Pichhli shaadi mein aapke phone par dukaan se kitne call aaye the? Comment mein bataiye.
+
+      Maal hai, staff hai, par har jawab sirf maalik ke dimaag mein. Teen ilaaj:
+      1. Bina phone ke: 7 din ek copy mein likho, staff ne kya-kya poochha
+      2. Phone se: har rack pe number, uski photo staff ke WhatsApp group mein
+      3. System: staff WhatsApp pe part ka naam likhe, jawab aaye rack number aur bacha stock
+
+      Seekho: ek problem, teen ilaaj. 2 log ki dukaan? Copy kaafi hai. 10 log aapse poochhte hain? Tab system.
+      Ye reel apne dukaan ke manager ko bhejo.
+      Kal Seekho: din mein 50 baar 'aaj ka rate?'. Follow karo.
+
+      #seekho #autoparts #spareparts #shopowner #msmeindia
+    youtube:
+      title: "Seekho: Phere aur 17 call"
+      description: |
+        Pichhli shaadi mein aapke phone par dukaan se kitne call aaye the? Comment mein bataiye.
+
+        Maal hai, staff hai, par har jawab sirf maalik ke dimaag mein. Teen ilaaj:
+        1. Bina phone ke: 7 din ek copy mein likho, staff ne kya-kya poochha
+        2. Phone se: har rack pe number, uski photo staff ke WhatsApp group mein
+        3. System: staff WhatsApp pe part ka naam likhe, jawab aaye rack number aur bacha stock
+
+        Seekho: ek problem, teen ilaaj. 2 log ki dukaan? Copy kaafi hai. 10 log aapse poochhte hain? Tab system.
+        Ye reel apne dukaan ke manager ko bhejo.
+        Kal Seekho: din mein 50 baar 'aaj ka rate?'. Follow karo.
+
+        #seekho #autoparts #spareparts #shopowner #msmeindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "auto parts shop"]
+
+  - id: wed-seekho-phere-aur-17-call-teaser-story
+    when: 2026-12-16 21:32
+    type: story
+    title: "Video story: Seekho teaser (7 s)"
+    media: media/stories/2026-12-16-seekho-phere-aur-17-call-teaser.mp4
+
 
   # ───────────── Thu 17 Dec · stories ─────────────
   - id: thu17-am-q-rate
