@@ -6,49 +6,96 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#232220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MS Agents">
 <title>Agents · live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--sand:#efe9df;--card:#faf7f1;--ink:#232220;--mute:#6f685d;--line:#ddd4c4;--clay:#b4532a;--clay2:#f3dccf;--ok:#3d7a52;--okbg:#dcebdf;--warn:#9a6a12;--warnbg:#f4e6c4;--bad:#a8322a;--badbg:#f5d7d2;--run:#2f5f8a;--runbg:#d8e5f0}
+:root{--sand:#efe9df;--card:#faf7f1;--ink:#232220;--ink2:#2f2d2a;--mute:#6f685d;--line:#ddd4c4;--clay:#b4532a;--clay2:#f3dccf;--ok:#3d7a52;--okbg:#dcebdf;--warn:#9a6a12;--warnbg:#f4e6c4;--bad:#a8322a;--badbg:#f5d7d2;--run:#2f5f8a;--runbg:#d8e5f0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit}
-header{background:var(--ink);color:#f3efe6;padding:18px 16px 14px}
 .wrap{max-width:1100px;margin:0 auto}
-h1{font-size:30px;line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+header{background:var(--ink);color:#f3efe6;padding:18px 16px 16px}
+h1{font-size:28px;line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
 #sum{font-size:16px;color:#d9d2c4;margin:0}
 #sum b{color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.kpi{background:#2f2d2a;border-radius:10px;padding:9px 11px}
-.kpi b{display:block;font-size:20px;font-weight:650;line-height:1.2}
+.kpi{background:var(--ink2);border-radius:12px;padding:9px 12px}
+.kpi b{display:block;font-size:21px;font-weight:650;line-height:1.2}
 .kpi span{font-size:13px;color:#bdb5a6}
-@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:26px}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 nav{position:sticky;top:0;z-index:5;background:var(--sand);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;padding:8px 12px;overflow-x:auto}
-nav a{flex:none;text-decoration:none;padding:9px 14px;border-radius:99px;color:var(--mute);font-weight:500;font-size:15px;min-height:40px}
+nav a{flex:none;text-decoration:none;padding:9px 15px;border-radius:99px;color:var(--mute);font-weight:500;font-size:15px}
 nav a.on{background:var(--ink);color:#fff}
-main{padding:14px 12px 60px}
-h2{font-size:19px;margin:20px 4px 10px;font-weight:650}
-h2 small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
-.need{background:var(--clay2);border-color:#e6c2ae}
-.need li{margin:5px 0}
-.need ul{margin:4px 0 0;padding-left:20px}
-.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-start;justify-content:space-between}
-.name{font-weight:650;font-size:17px;line-height:1.25}
-.job{color:var(--mute);font-size:14px;margin:2px 0 8px}
+main{padding:6px 12px 60px}
+h2{font-size:19px;margin:22px 4px 4px;font-weight:650}
+.hint{color:var(--mute);font-size:14px;margin:0 4px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .chip{flex:none;display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#e9e2d5;color:var(--mute);white-space:nowrap}
 .c-ok{background:var(--okbg);color:var(--ok)}.c-run{background:var(--runbg);color:var(--run)}.c-warn{background:var(--warnbg);color:var(--warn)}.c-bad{background:var(--badbg);color:var(--bad)}.c-clay{background:var(--clay);color:#fff}
-.c-run::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px;animation:p 1.2s infinite}
-@keyframes p{50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){.c-run::before{animation:none}}
-.line{font-size:14px;margin:4px 0}
-.line i{font-style:normal;color:var(--mute)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c9bfae;flex:none}
+.d-ok{background:var(--ok)}.d-warn{background:#d39b2a}.d-bad{background:var(--bad)}.d-run{background:var(--run);box-shadow:0 0 0 0 rgba(47,95,138,.6);animation:ring 1.6s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 9px rgba(47,95,138,0)}100%{box-shadow:0 0 0 0 rgba(47,95,138,0)}}
+.now{display:grid;gap:10px}
+.live{background:#fff;border:1px solid #c8d8e6;border-radius:16px;padding:13px 15px;position:relative;overflow:hidden}
+.live.done{border-color:#cfe0d3}.live.failed{border-color:#e9c1bb}
+.live .who{display:flex;align-items:center;gap:9px;font-weight:650;font-size:16px;flex-wrap:wrap}
+.live .what{margin:4px 0 2px;font-size:15px}
+.live .meta{color:var(--mute);font-size:13px}
+.bar{height:6px;background:#e7e1d6;border-radius:99px;margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--run);border-radius:99px;transition:width .6s}
+.bar.ind i{width:35%!important;animation:slide 1.4s infinite ease-in-out}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+.done .bar i{background:var(--ok)}.failed .bar i{background:var(--bad)}
+.log{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}
+.log li{padding:1px 0}
+.log b{color:var(--ink);font-weight:500}
+.quiet{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.need{background:var(--clay2);border-color:#e6c2ae}
+.need ul{margin:2px 0 0;padding-left:20px}.need li{margin:5px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--clay);margin-right:6px}
+.tl{overflow-x:auto;padding-bottom:4px}
+.tlin{position:relative;width:1200px;height:150px}
+.hr{position:absolute;top:0;bottom:22px;border-left:1px dashed #d8cfbf}
+.hr span{position:absolute;bottom:-22px;left:-14px;font-size:12px;color:var(--mute);width:28px;text-align:center}
+.lane{position:absolute;left:4px;font-size:12px;color:var(--mute);font-weight:600}
+.mk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;cursor:pointer;font:inherit}
+.mk i{width:12px;height:12px;border-radius:50%;background:#c9bfae;border:2px solid var(--card)}
+.mk.a i{border-radius:3px;width:12px;height:12px}
+.mk span{font-size:11px;color:var(--ink);white-space:nowrap;margin-top:2px;max-width:90px;overflow:hidden;text-overflow:ellipsis}
+.nowl{position:absolute;top:0;bottom:22px;width:2px;background:var(--clay)}
+.nowl::before{content:"now";position:absolute;top:-2px;left:4px;font-size:11px;font-weight:700;color:var(--clay)}
+#tlinfo{font-size:14px;min-height:22px;margin-top:6px}
+.bot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.beat{width:46px;height:46px;border-radius:50%;background:#e7e1d6;display:grid;place-items:center;position:relative}
+.beat::after{content:"";width:16px;height:16px;border-radius:50%;background:#b9ae9b}
+.beat.on::after{background:var(--run)}
+.beat.on::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--run);animation:pulse 1.6s infinite}
+.beat.ok::after{background:var(--ok)}.beat.warn::after{background:#d39b2a}.beat.bad::after{background:var(--bad)}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.bname{font-weight:650;font-size:17px}
+.bjob{color:var(--mute);font-size:14px}
+.stat{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.stat div{font-size:13px;color:var(--mute)}.stat b{display:block;font-size:18px;color:var(--ink);font-weight:650}
+.cd{font-variant-numeric:tabular-nums}
+.ag{border-bottom:1px solid var(--line)}
+.ag:last-child{border-bottom:0}
+.ag>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 2px;cursor:pointer}
+.ag>button:focus-visible{outline:3px solid var(--clay);outline-offset:2px;border-radius:8px}
+.an{font-weight:600}
+.as{display:block;color:var(--mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.chev{color:var(--mute);font-size:22px;transition:transform .2s}
+.ag.open .chev{transform:rotate(90deg)}
+.more{display:none;padding:0 2px 14px 22px}
+.ag.open .more{display:block}
+.kv{font-size:14px;margin:3px 0}.kv i{font-style:normal;color:var(--mute);display:inline-block;min-width:92px}
 .note{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;margin:8px 0}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-button,.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.b,.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 button.act{background:var(--clay);border-color:var(--clay);color:#fff}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
 .md{font-size:14px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px;overflow-x:auto}
@@ -61,37 +108,50 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .t{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
 .sub{color:var(--mute);font-size:13px}
 .feed .row{grid-template-columns:76px minmax(0,1fr)}
-.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--clay);margin-right:6px}
 .day{font-weight:650;margin:16px 4px 4px;color:var(--mute);font-size:14px}
 input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
-#err{display:none;margin:10px 0}
+#err{display:none;margin:12px 0}
 .muted{color:var(--mute)}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Agents, live</h1>
+  <h1>Modern Solution · control room</h1>
   <p id="sum">Connecting…</p>
   <div class="kpis">
     <div class="kpi"><b id="k-f">–</b><span>followers</span></div>
     <div class="kpi"><b id="k-need">–</b><span>needed per day</span></div>
-    <div class="kpi"><b id="k-bot">–</b><span>posting bot</span></div>
-    <div class="kpi"><b id="k-brain">–</b><span>brain tick</span></div>
+    <div class="kpi"><b id="k-posted">–</b><span>posted today</span></div>
+    <div class="kpi"><b id="k-tap">–</b><span>waiting for your tap</span></div>
   </div>
 </div></header>
 <nav><div class="wrap" id="tabs">
-  <a href="#agents">Agents</a><a href="#queue">Posting queue</a><a href="#activity">Activity</a><a href="#setup">Setup</a>
+  <a href="#home">Live</a><a href="#queue">Posting queue</a><a href="#activity">Activity</a><a href="#setup">Setup</a>
 </div></nav>
 <main class="wrap">
   <div id="err" class="card need"></div>
-  <section id="v-agents"><div id="needs"></div><h2>Every agent <small id="upd"></small></h2><div class="grid" id="agents"></div></section>
-  <section id="v-queue" hidden><h2>Posting queue <small>today and tomorrow · nothing posts without your tap</small></h2><div class="card" id="queue"></div></section>
-  <section id="v-activity" hidden><h2>What happened <small>newest first, both repos</small></h2><div class="card feed" id="feed"></div></section>
+  <section id="v-home">
+    <h2>Right now</h2><p class="hint">Whatever a bot, an agent or Claude in your chats is doing this moment. It moves by itself.</p>
+    <div class="now" id="now"></div>
+    <div id="needs"></div>
+    <h2>Today</h2><p class="hint">Squares are AI agent runs, dots are posts. Tap one to see what it is.</p>
+    <div class="card"><div class="tl" id="tl"></div><div id="tlinfo" class="muted"></div></div>
+    <h2>Bots</h2><p class="hint">Plain code on a timer. They don't think, they just run.</p>
+    <div class="grid2" id="bots"></div>
+    <h2>AI agents</h2><p class="hint">Claude agents that think and write. Tap one to see what it did.</p>
+    <div class="card" id="agents"></div>
+    <h2>Claude in your chats</h2><p class="hint">Work you ask for in the project chat, as it happens.</p>
+    <div class="card" id="chats"></div>
+    <p class="sub" id="upd" style="margin:12px 4px"></p>
+  </section>
+  <section id="v-queue" hidden><h2>Posting queue</h2><p class="hint">Today and tomorrow. Nothing posts without your tap on Telegram.</p><div class="card" id="queue"></div></section>
+  <section id="v-activity" hidden><h2>What happened</h2><p class="hint">Everything the bots, agents and chats did, newest first.</p><div class="card feed" id="feed"></div></section>
   <section id="v-setup" hidden>
     <h2>Connect (one time per phone or laptop)</h2>
     <div class="card">
-      <p>This page shows nothing by itself. It reads your private agent files straight from GitHub with a key that stays only in this browser.</p>
+      <p>This page holds no data. It reads your agents' work straight from GitHub with a key that stays only in this browser.</p>
       <ol>
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
         <li>Name <b>agent viewer</b>, expiry 90 days, repository access <b>Only select repositories → ms-brain</b>.</li>
@@ -99,12 +159,12 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:10px}
         <li>Generate, copy, paste here, Save.</li>
       </ol>
       <form id="tokf"><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub token">
-      <div class="btns"><button class="act" type="submit">Save and load</button><button type="button" id="forget">Forget key on this device</button></div></form>
-      <p class="sub">Read-only: this page can't post, approve or change anything. Free, uses only GitHub's API.</p>
+      <div class="btns"><button class="b act" type="submit">Save and load</button><button class="b" type="button" id="forget">Forget key on this device</button></div></form>
+      <p class="sub">Read-only: this page can't post, approve or change anything. Free, uses only GitHub's API.<br>Phone: add this page to your Home Screen to open it like an app.</p>
     </div>
   </section>
 </main>
-<footer id="foot">Refreshes by itself every minute while open.</footer>
+<footer>Checks GitHub every 20 seconds while open.</footer>
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script>
 {
@@ -113,9 +173,8 @@ const KEY = "ms_viewer_token";
 let TOKEN = ""; try { TOKEN = localStorage.getItem(KEY) || ""; } catch (e) {}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const IST = 330 * 60000;
+const IST = 330 * 60000, MIN = 60000, HOUR = 3600000;
 
-// ---------- GitHub ----------
 async function gh(path, raw) {
   const h = {Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
   if (TOKEN) h.Authorization = "Bearer " + TOKEN;
@@ -124,31 +183,32 @@ async function gh(path, raw) {
   if (!r.ok) { const e = new Error(r.status + " " + (await r.text()).slice(0, 140)); e.status = r.status; throw e; }
   return raw ? r.text() : r.json();
 }
-const text = (repo, p) => gh(`repos/${repo}/contents/${p}?ref=main`, true);
-const list = async (repo, p) => (await gh(`repos/${repo}/contents/${p}?ref=main`)) || [];
+const text = (repo, p, ref) => gh(`repos/${repo}/contents/${p}?ref=${encodeURIComponent(ref || "main")}`, true);
+const list = async (repo, p, ref) => (await gh(`repos/${repo}/contents/${p}?ref=${encodeURIComponent(ref || "main")}`)) || [];
 const soft = p => p.catch(e => { if (e.status === 401) throw e; console.warn(e); return null; });
 
-// ---------- time (shown in India time) ----------
 const istParts = d => { const x = new Date(d.getTime() + IST); return {y:x.getUTCFullYear(), mo:x.getUTCMonth(), d:x.getUTCDate(), h:x.getUTCHours(), mi:x.getUTCMinutes(), wd:x.getUTCDay()}; };
 const dayKey = d => { const p = istParts(d); return `${p.y}-${p.mo}-${p.d}`; };
-const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-function hm(d) { const p = istParts(d); const h = p.h % 12 || 12; return `${h}:${String(p.mi).padStart(2,"0")} ${p.h < 12 ? "AM" : "PM"}`; }
+const istMidnight = d => { const p = istParts(d); return new Date(Date.UTC(p.y, p.mo, p.d) - IST); };
+const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function hm(d) { const p = istParts(d); return `${p.h % 12 || 12}:${String(p.mi).padStart(2,"0")} ${p.h < 12 ? "AM" : "PM"}`; }
 function when(d) {
   if (!d) return "never";
   const now = new Date(), dk = dayKey(d);
   if (dk === dayKey(now)) return "today " + hm(d);
-  if (dk === dayKey(new Date(now - 864e5))) return "yesterday " + hm(d);
+  if (dk === dayKey(new Date(+now - 864e5))) return "yesterday " + hm(d);
   if (dk === dayKey(new Date(+now + 864e5))) return "tomorrow " + hm(d);
-  const p = istParts(d); return `${WD[p.wd]} ${p.d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][p.mo]}, ${hm(d)}`;
+  const p = istParts(d); return `${WD[p.wd]} ${p.d} ${MO[p.mo]}, ${hm(d)}`;
 }
 function ago(d) {
-  if (!d) return ""; let m = Math.round((Date.now() - d) / 60000); const fut = m < 0; m = Math.abs(m);
+  if (!d) return ""; let m = Math.round((Date.now() - d) / MIN); const fut = m < 0; m = Math.abs(m);
   const s = m < 1 ? "now" : m < 60 ? m + " min" : m < 1440 ? Math.round(m / 60) + " h" : Math.round(m / 1440) + " d";
   return s === "now" ? "just now" : fut ? "in " + s : s + " ago";
 }
+function clock(ms) { ms = Math.max(0, ms); const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return h >= 48 ? Math.round(h / 24) + " days" : h ? `${h}h ${String(m).padStart(2,"0")}m` : `${m}:${String(x).padStart(2,"0")}`; }
 const istDate = s => { const m = String(s).match(/(\d{4})-(\d\d)-(\d\d)[ T](\d\d?):(\d\d)/); return m ? new Date(Date.UTC(+m[1], m[2]-1, +m[3], +m[4], +m[5]) - IST) : null; };
 
-// ---------- cron (IST) ----------
 function field(f, lo, hi) {
   const ok = new Set();
   for (const part of f.split(",")) {
@@ -160,18 +220,23 @@ function field(f, lo, hi) {
 }
 function cronStep(expr, from, dir) {
   const [mi, h, dom, mo, dow] = expr.trim().split(/\s+/);
-  const M = field(mi,0,59), H = field(h,0,23), D = field(dom,1,31), MO = field(mo,1,12), W = field(dow,0,6);
-  let t = Math.floor((from.getTime() + IST) / 60000) + dir;
+  const M = field(mi,0,59), H = field(h,0,23), D = field(dom,1,31), MOs = field(mo,1,12), W = field(dow,0,6);
+  let t = Math.floor((from.getTime() + IST) / MIN) + dir;
   for (let n = 0; n < 60 * 24 * 40; n++, t += dir) {
-    const x = new Date(t * 60000);
-    if (!MO.has(x.getUTCMonth() + 1) || !D.has(x.getUTCDate()) || !W.has(x.getUTCDay())) { t = dir > 0 ? Math.floor(t / 1440) * 1440 + 1439 : Math.floor(t / 1440) * 1440; continue; }
+    const x = new Date(t * MIN);
+    if (!MOs.has(x.getUTCMonth() + 1) || !D.has(x.getUTCDate()) || !W.has(x.getUTCDay())) { t = dir > 0 ? Math.floor(t / 1440) * 1440 + 1439 : Math.floor(t / 1440) * 1440; continue; }
     if (!H.has(x.getUTCHours())) { t = dir > 0 ? Math.floor(t / 60) * 60 + 59 : Math.floor(t / 60) * 60; continue; }
-    if (M.has(x.getUTCMinutes())) return new Date(t * 60000 - IST);
+    if (M.has(x.getUTCMinutes())) return new Date(t * MIN - IST);
   }
   return null;
 }
+function cronDay(expr, day) {
+  if (/^\*/.test(expr.trim())) return [];
+  const out = []; let t = new Date(+istMidnight(day) - 1);
+  for (let i = 0; i < 30; i++) { t = cronStep(expr, t, 1); if (!t || dayKey(t) !== dayKey(day)) break; out.push(t); }
+  return out;
+}
 
-// ---------- tiny markdown (escaped first) ----------
 function md(src) {
   const inline = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
     .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
@@ -191,109 +256,122 @@ function md(src) {
   return out.join("\n");
 }
 
-// ---------- load everything ----------
-let S = {};
-async function loadAll(full) {
-  const tasks = {
-    brainRuns: soft(gh(`repos/${BRAIN}/actions/runs?per_page=15`)),
-    postRuns: soft(gh(`repos/${POST}/actions/runs?per_page=15`)),
-    brainCommits: soft(gh(`repos/${BRAIN}/commits?sha=main&per_page=100`)),
-    postCommits: soft(gh(`repos/${POST}/commits?sha=main&per_page=40`)),
-    state: soft(text(POST, "state/state.json")),
-  };
-  if (full || !S.roster) Object.assign(tasks, {
-    roster: soft(text(BRAIN, "plans/agents.json")),
-    schedule: soft(text(POST, "schedule.yaml")),
-    followers: soft(text(BRAIN, "data/followers.json")),
-    config: soft(text(BRAIN, "config.yaml")),
-    sent: soft(list(BRAIN, "inbox/sent")),
-    outbox: soft(list(BRAIN, "inbox/outbox")),
-  });
-  const keys = Object.keys(tasks), vals = await Promise.all(Object.values(tasks));
-  const R = {}; keys.forEach((k, i) => R[k] = vals[i]);
-  for (const k of ["brainRuns", "postRuns", "brainCommits", "postCommits"]) if (R[k]) S[k] = R[k];
-  if (R.state) S.state = JSON.parse(R.state);
-  if (full || !S.roster) {
-    if (!R.roster) throw new Error("plans/agents.json is not on ms-brain main yet. Merge the ms-brain pull request that adds it.");
-    S.roster = JSON.parse(R.roster).agents;
-    if (R.schedule) S.items = ((jsyaml.load(R.schedule, {schema: jsyaml.CORE_SCHEMA}) || {}).posts || []).map(p => ({...p, at: istDate(p.when)})).filter(p => p.at).sort((a, b) => a.at - b.at);
-    if (R.followers) S.followers = JSON.parse(R.followers);
-    if (R.config) { const g = [...R.config.matchAll(/followers:\s*(\d+),\s*by:\s*"([\d-]+)"/g)].map(m => ({n: +m[1], by: m[2]})); S.goals = g; }
-    // Telegram notes the agents sent you (last 3 days) + ones still waiting to send
-    const dirs = (R.sent || []).filter(x => x.type === "dir").map(x => x.name).sort().slice(-3);
-    const files = (await Promise.all(dirs.map(d => soft(list(BRAIN, "inbox/sent/" + d))))).flat().filter(Boolean)
-      .concat((R.outbox || []).filter(x => x.type === "file" && !x.name.startsWith(".")).map(x => ({...x, waiting: true})));
-    // per agent: latest report file + newest commit touching its report folder
-    await Promise.all(S.roster.map(async a => {
-      a.notes = files.filter(f => a.note && f.name.toLowerCase().includes(a.note)).sort((x, y) => x.name < y.name ? 1 : -1);
-      if (a.notes[0]) a.noteText = await soft(text(BRAIN, a.notes[0].path));
-      if (a.reports) {
-        const fs = (await soft(list(BRAIN, a.reports)) || []).filter(f => f.type === "file" && !f.name.startsWith(".")).map(f => f.path).sort();
-        a.reportPath = fs[fs.length - 1] || null;
-        const c = a.reportPath ? await soft(gh(`repos/${BRAIN}/commits?sha=main&per_page=1&path=${encodeURIComponent(a.reportPath)}`)) : null;
-        a.reportCommit = c && c[0] ? {at: new Date(c[0].commit.committer.date), msg: c[0].commit.message.split("\n")[0], url: c[0].html_url} : null;
-      }
+// ---------- load ----------
+const fresh = () => ({branchSha: {}, liveCache: {}, branchInfo: {}, jobs: {}});
+let S = fresh();
+async function loadFast() {
+  const [brainRuns, postRuns, brainCommits, postCommits, state, liveMain, branches] = await Promise.all([
+    soft(gh(`repos/${BRAIN}/actions/runs?per_page=15`)), soft(gh(`repos/${POST}/actions/runs?per_page=15`)),
+    soft(gh(`repos/${BRAIN}/commits?sha=main&per_page=100`)), soft(gh(`repos/${POST}/commits?sha=main&per_page=40`)),
+    soft(text(POST, "state/state.json")), soft(list(BRAIN, "live")), soft(gh(`repos/${BRAIN}/branches?per_page=100`))]);
+  if (brainRuns) S.brainRuns = brainRuns.workflow_runs; if (postRuns) S.postRuns = postRuns.workflow_runs;
+  if (brainCommits) S.brainCommits = brainCommits; if (postCommits) S.postCommits = postCommits;
+  if (state) S.state = JSON.parse(state);
+  const running = [...(S.brainRuns || []).map(r => ({r, repo: BRAIN})), ...(S.postRuns || []).map(r => ({r, repo: POST}))].filter(x => x.r.status !== "completed");
+  const jobs = {};
+  await Promise.all(running.map(async ({r, repo}) => { const j = await soft(gh(`repos/${repo}/actions/runs/${r.id}/jobs`)); if (j && j.jobs) jobs[r.id] = j.jobs[0]; }));
+  S.jobs = jobs;
+  const files = [];
+  for (const f of (liveMain || [])) if (f.name.endsWith(".json")) files.push({ref: "main", path: f.path, sha: f.sha});
+  if (branches) {
+    const chat = branches.filter(b => b.name.startsWith("claude/"));
+    await Promise.all(chat.map(async b => {
+      if (S.branchSha[b.name] === b.commit.sha) return;
+      const c = await soft(gh(`repos/${BRAIN}/commits?sha=${encodeURIComponent(b.name)}&per_page=10&since=${new Date(Date.now() - 864e5).toISOString()}`));
+      const lv = c && c.length ? await soft(list(BRAIN, "live", b.name)) : null;
+      S.branchSha[b.name] = b.commit.sha;
+      S.branchInfo[b.name] = {commits: c || [], live: (lv || []).filter(f => f.name.endsWith(".json")).map(f => ({ref: b.name, path: f.path, sha: f.sha}))};
     }));
+    for (const k of Object.keys(S.branchInfo)) if (!chat.find(b => b.name === k)) delete S.branchInfo[k];
+    for (const v of Object.values(S.branchInfo)) files.push(...v.live);
   }
-  S.loaded = new Date();
+  const seen = {};
+  await Promise.all(files.map(async f => {
+    if (!S.liveCache[f.sha]) { const t = await soft(text(BRAIN, f.path, f.ref)); if (t) try { S.liveCache[f.sha] = {...JSON.parse(t), ref: f.ref}; } catch (e) {} }
+    const x = S.liveCache[f.sha]; if (!x || !x.who) return;
+    if (!seen[x.who] || x.updated > seen[x.who].updated) seen[x.who] = x;
+  }));
+  S.live = Object.values(seen);
+}
+async function loadSlow() {
+  const [roster, schedule, followers, config, sent, outbox] = await Promise.all([
+    soft(text(BRAIN, "plans/agents.json")), soft(text(POST, "schedule.yaml")), soft(text(BRAIN, "data/followers.json")),
+    soft(text(BRAIN, "config.yaml")), soft(list(BRAIN, "inbox/sent")), soft(list(BRAIN, "inbox/outbox"))]);
+  if (!roster) throw new Error("plans/agents.json is not on ms-brain main yet.");
+  S.roster = JSON.parse(roster).agents;
+  for (const a of S.roster) if (!a.group) a.group = a.id === "daaku" || a.id === "brain" ? "bot" : a.id === "threads" ? "chat" : "agent";
+  if (schedule) S.items = ((jsyaml.load(schedule, {schema: jsyaml.CORE_SCHEMA}) || {}).posts || []).map(p => ({...p, at: istDate(p.when)})).filter(p => p.at).sort((a, b) => a.at - b.at);
+  if (followers) S.followers = JSON.parse(followers);
+  if (config) S.goals = [...config.matchAll(/followers:\s*(\d+),\s*by:\s*"([\d-]+)"/g)].map(m => ({n: +m[1], by: m[2]}));
+  const dirs = (sent || []).filter(x => x.type === "dir").map(x => x.name).sort().slice(-3);
+  const files = (await Promise.all(dirs.map(d => soft(list(BRAIN, "inbox/sent/" + d))))).flat().filter(Boolean)
+    .concat((outbox || []).filter(x => x.type === "file" && !x.name.startsWith(".")).map(x => ({...x, waiting: true})));
+  await Promise.all(S.roster.map(async a => {
+    a.notes = files.filter(f => a.note && f.name.toLowerCase().includes(a.note)).sort((x, y) => x.name < y.name ? 1 : -1);
+    a.noteText = a.notes[0] ? await soft(text(BRAIN, a.notes[0].path)) : null;
+    if (a.reports) {
+      const fs = (await soft(list(BRAIN, a.reports)) || []).filter(f => f.type === "file" && !f.name.startsWith(".")).map(f => f.path).sort();
+      a.reportPath = fs[fs.length - 1] || null;
+      const c = a.reportPath ? await soft(gh(`repos/${BRAIN}/commits?sha=main&per_page=1&path=${encodeURIComponent(a.reportPath)}`)) : null;
+      a.reportCommit = c && c[0] ? {at: new Date(c[0].commit.committer.date), msg: c[0].commit.message.split("\n")[0], url: c[0].html_url} : null;
+    }
+  }));
 }
 
-// ---------- work out each agent's status ----------
+// ---------- status ----------
+const commitsOf = (repo, arr) => (arr || []).map(c => ({repo, sha: c.sha, at: new Date(c.commit.committer.date), msg: c.commit.message.split("\n")[0], url: c.html_url, by: c.commit.author.name}));
 function claim(msg) {
-  for (const a of S.roster) if (a.id !== "threads" && a.commits && new RegExp(a.commits, "i").test(msg)) return a;
-  return S.roster.find(a => a.id === "threads") || null;
+  if (/^live:/i.test(msg)) return null;
+  for (const a of S.roster) if (a.group !== "chat" && a.commits && new RegExp(a.commits, "i").test(msg)) return a;
+  return S.roster.find(a => a.group === "chat") || null;
 }
-const commitsOf = (repo, arr) => (arr || []).map(c => ({repo, at: new Date(c.commit.committer.date), msg: c.commit.message.split("\n")[0], url: c.html_url, by: c.commit.author.name}));
+const liveOf = id => (S.live || []).find(x => x.who === id);
+const isFreshLive = x => x && x.state === "working" && Date.now() - new Date(x.updated) < 90 * MIN;
 function statusOf(a, now) {
-  const runs = a.workflow ? ((a.repo === "ms-autopost" ? S.postRuns : S.brainRuns)?.workflow_runs || []).filter(r => r.path.endsWith(a.workflow)) : [];
+  const runs = a.workflow ? ((a.repo === "ms-autopost" ? S.postRuns : S.brainRuns) || []).filter(r => r.path.endsWith(a.workflow)) : [];
   const commits = [...commitsOf("ms-brain", S.brainCommits), ...commitsOf("ms-autopost", S.postCommits)];
-  const mine = a.id === "threads" ? commits.filter(c => !/^(data: tick|autopost:|Merge pull request)/i.test(c.msg) && claim(c.msg)?.id === "threads" && /claude/i.test(c.by))
-    : a.commits ? commits.filter(c => new RegExp(a.commits, "i").test(c.msg)) : [];
-  mine.sort((x, y) => y.at - x.at);
+  const mine = (a.commits ? commits.filter(c => !/^live:/i.test(c.msg) && new RegExp(a.commits, "i").test(c.msg)) : []).sort((x, y) => y.at - x.at);
   let last = mine[0] || null;
   if (a.reportCommit && (!last || a.reportCommit.at > last.at)) last = a.reportCommit;
+  const lv = liveOf(a.id);
+  if (lv && lv.state !== "working" && (!last || new Date(lv.updated) > last.at)) last = {at: new Date(lv.updated), msg: lv.result || lv.task};
   const prev = a.cron ? cronStep(a.cron, now, -1) : null, next = a.cron ? cronStep(a.cron, now, 1) : null;
-  const out = {last, next, prev, runs, recent: mine.slice(0, 3)};
+  const out = {last, next, prev, runs, recent: mine.slice(0, 3), lv};
   if (a.workflow) {
     const live = runs.find(r => r.status !== "completed"), done = runs.find(r => r.status === "completed");
-    out.lastRun = done ? new Date(done.run_started_at || done.created_at) : null;
-    out.runUrl = (live || done)?.html_url;
-    if (live) return {...out, chip: a.id === "daaku" ? "Working · listening for your taps" : "Working now", cls: "c-run", busy: true};
-    if (done && done.conclusion === "failure") return {...out, chip: "Last run failed", cls: "c-bad", bad: true};
-    const gap = out.lastRun ? (now - out.lastRun) / 60000 : 1e9;
-    const limit = a.id === "daaku" ? 35 : 150;
-    const quiet = a.id === "daaku" && !(prev && now - prev < 40 * 60000);
-    if (gap > limit && !quiet) return {...out, chip: "No run for " + ago(out.lastRun).replace(" ago", ""), cls: "c-warn", late: true};
-    return {...out, chip: quiet ? "Resting till 6:30 AM" : "OK · ran " + ago(out.lastRun), cls: quiet ? "" : "c-ok"};
+    out.lastRun = done ? new Date(done.run_started_at || done.created_at) : null; out.liveRun = live; out.runUrl = (live || done)?.html_url;
+    if (live) return {...out, chip: "Running", dot: "run", busy: true};
+    if (done && done.conclusion === "failure") return {...out, chip: "Last run failed", dot: "bad", bad: true};
+    const gap = out.lastRun ? (now - out.lastRun) / MIN : 1e9;
+    if (a.id === "daaku" && !(prev && now - prev < 40 * MIN)) return {...out, chip: "Sleeping till 6:30 AM", dot: "", night: true};
+    if (gap > (a.id === "daaku" ? 35 : 150)) return {...out, chip: "No run for " + ago(out.lastRun).replace(" ago", ""), dot: "warn", late: true};
+    return {...out, chip: "OK", dot: "ok"};
   }
-  if (a.kind === "threads") return {...out, chip: last ? "Last " + ago(last.at) : "Quiet", cls: last && now - last.at < 3600e3 ? "c-run" : ""};
-  const since = prev ? (now - prev) / 60000 : 1e9;
-  const didThisRun = last && prev && last.at >= new Date(prev - 30 * 60000);
+  if (isFreshLive(lv)) return {...out, chip: "Working now", dot: "run", busy: true};
+  if (lv && lv.state === "failed" && Date.now() - new Date(lv.updated) < 24 * HOUR) return {...out, chip: "Failed", dot: "bad", bad: true};
   const born = a.since ? new Date(a.since + "T00:00:00+05:30") : null;
-  if (!last && (!prev || (born && prev < born))) return {...out, chip: "First run " + ago(next), cls: ""};
-  if (prev && !didThisRun && since < 75) return {...out, chip: "Probably working now", cls: "c-run", busy: true};
-  if (prev && !didThisRun) return {...out, chip: "No report from its " + when(prev) + " run", cls: "c-warn", late: true};
-  return {...out, chip: "Done · " + ago(last ? last.at : prev), cls: "c-ok"};
+  if (!last && (!prev || (born && prev < born))) return {...out, chip: "First run " + ago(next), dot: ""};
+  const didThisRun = last && prev && last.at >= new Date(+prev - 30 * MIN);
+  if (prev && !didThisRun && (now - prev) < 75 * MIN) return {...out, chip: "Probably working", dot: "run", busy: true, guess: true};
+  if (prev && !didThisRun) return {...out, chip: "Missed its " + when(prev) + " run", dot: "warn", late: true};
+  return {...out, chip: "Done " + ago(last ? last.at : prev), dot: "ok"};
 }
 
-// ---------- posting queue ----------
 function itemStatus(p, st) {
   const id = p.id;
-  if (st.posted?.[id] || st.yt_posted?.[id] && p.type === "short") { const x = st.posted?.[id] || st.yt_posted[id]; return {t: "Posted", c: "c-ok", url: x.permalink || x.url, done: true}; }
-  if (st.publishing?.[id] || st.yt_uploading?.[id]) return {t: "Posting now", c: "c-run"};
-  if (st.failed?.[id] || st.yt_failed?.[id]) return {t: "Failed", c: "c-bad", need: "failed to post"};
-  if (st.removed?.[id]) return {t: "Removed", c: "", done: true};
+  if (st.posted?.[id] || (st.yt_posted?.[id] && p.type === "short")) { const x = st.posted?.[id] || st.yt_posted[id]; return {t: "Posted", c: "c-ok", d: "ok", url: x.permalink || x.url, done: true, posted: true}; }
+  if (st.publishing?.[id] || st.yt_uploading?.[id]) return {t: "Posting now", c: "c-run", d: "run"};
+  if (st.failed?.[id] || st.yt_failed?.[id]) return {t: "Failed", c: "c-bad", d: "bad", need: "failed to post"};
+  if (st.removed?.[id]) return {t: "Removed", c: "", d: "", done: true};
   const rev = st.revived?.[id];
-  if (st.missed?.[id] && !(rev && rev.at > st.missed[id].at)) return {t: "Missed · " + (st.missed[id].reason || ""), c: "c-bad", done: true, missed: true};
-  if (st.holds?.[id]) return {t: "Held by you", c: "c-warn", held: true};
+  if (st.missed?.[id] && !(rev && rev.at > st.missed[id].at)) return {t: "Missed", c: "c-bad", d: "bad", done: true, missed: true};
+  if (st.holds?.[id]) return {t: "Held by you", c: "c-warn", d: "warn", held: true};
   const ap = st.approvals?.[id], pv = st.previewed?.[id];
-  if (ap && pv && ap.hash === pv.hash) return {t: "Approved", c: "c-ok"};
-  if (ap && pv) return {t: "Changed · tap Approve again", c: "c-clay", need: "changed after you approved it: tap Approve again"};
-  if (pv) return {t: "Waiting for your tap", c: "c-clay", need: "waiting for your Approve tap"};
-  return {t: "Preview not sent yet", c: ""};
+  if (ap && pv && ap.hash === pv.hash) return {t: "Approved", c: "c-ok", d: "ok"};
+  if (ap && pv) return {t: "Changed · tap again", c: "c-clay", d: "warn", need: "changed after you approved it: tap Approve again", tap: true};
+  if (pv) return {t: "Waiting for your tap", c: "c-clay", d: "warn", need: "waiting for your Approve tap", tap: true};
+  return {t: "Preview not sent yet", c: "", d: ""};
 }
-
-// autopost bot commits in plain words, with the post's title
 function plain(msg) {
   const m = msg.replace(/\s*\[skip ci\]/, "").match(/^autopost:\s*(\w+)\s*(alert)?\s*(.*)$/i);
   if (!m) return msg.replace(/\s*\[skip ci\]/, "");
@@ -303,117 +381,222 @@ function plain(msg) {
     publishing: "Started posting " + name, posted: "Posted " + name, missed: "Missed " + name + " (not approved in time)",
     digest: "Sent the day plan for " + rest}[verb.toLowerCase()]) || "Posting bot: " + verb + " " + rest;
 }
+const STEP = {"Set up job": "Starting up", "Save data": "Saving what it found", "Run": "Checking Instagram, YouTube and Telegram", "Run autopost": "Posting what's due, then listening for your taps"};
+const stepName = s => STEP[s] || (/^(Run actions|Run pip)/.test(s) ? "Getting ready" : s);
+function firstLine(t) { return String(t || "").split("\n").map(x => x.trim()).filter(x => x && !/^#/.test(x) && !/·\s*(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(x))[0] || ""; }
+const chipOf = d => ({ok: "c-ok", run: "c-run", warn: "c-warn", bad: "c-bad"}[d] || "");
 
 // ---------- render ----------
+let openAg = new Set(), tlPicked = null;
 function render() {
   const now = new Date(), st = S.state || {};
   const A = S.roster.map(a => ({a, s: statusOf(a, now)}));
-  // header
+  const bots = A.filter(x => x.a.group === "bot"), agents = A.filter(x => x.a.group === "agent");
+
+  const today = dayKey(now), tom = dayKey(new Date(+now + 864e5));
+  const todays = (S.items || []).filter(p => dayKey(p.at) === today);
+  const postedToday = todays.filter(p => itemStatus(p, st).posted).length;
+  const taps = (S.items || []).filter(p => p.at > new Date(+now - HOUR) && p.at < new Date(+now + 36 * HOUR) && itemStatus(p, st).tap);
   const f = S.followers?.[S.followers.length - 1];
   $("#k-f").textContent = f ? f.followers : "–";
   const goal = (S.goals || []).find(g => new Date(g.by + "T23:59:00+05:30") > now);
   if (goal && f) $("#k-need").textContent = Math.max(0, Math.ceil((goal.n - f.followers) / Math.max(1, Math.ceil((new Date(goal.by + "T23:59:00+05:30") - now) / 864e5))));
-  const d = A.find(x => x.a.id === "daaku")?.s, b = A.find(x => x.a.id === "brain")?.s;
-  $("#k-bot").textContent = d ? (d.busy ? "listening" : ago(d.lastRun)) : "–";
-  $("#k-brain").textContent = b ? (b.busy ? "running" : ago(b.lastRun)) : "–";
+  $("#k-posted").textContent = `${postedToday} of ${todays.length}`;
+  $("#k-tap").textContent = taps.length;
 
-  // queue
-  const today = dayKey(now), tom = dayKey(new Date(+now + 864e5));
-  const Q = (S.items || []).filter(p => p.at > new Date(+now - 18 * 3600e3) && (dayKey(p.at) === today || dayKey(p.at) === tom));
+  // right now
+  const cards = [];
+  for (const {a, s} of bots) if (s.liveRun) {
+    const job = S.jobs[s.liveRun.id], steps = (job?.steps || []).filter(x => !/^(Post |Complete job)/.test(x.name));
+    const cur = steps.find(x => x.status === "in_progress") || steps.find(x => x.status === "queued");
+    const n = cur ? steps.indexOf(cur) + 1 : steps.length;
+    const started = new Date(s.liveRun.run_started_at || s.liveRun.created_at);
+    cards.push(`<div class="live"><div class="who"><span class="dot d-run"></span>${esc(a.name)}</div>
+      <div class="what">${esc(cur ? stepName(cur.name) : "Starting up")}</div>
+      <div class="bar"><i style="width:${steps.length ? Math.round(n / steps.length * 100) : 10}%"></i></div>
+      <div class="meta">Step ${n || 1} of ${steps.length || "?"} · running for <span class="cd" data-el="${+started}"></span> · <a href="${esc(s.liveRun.html_url)}" target="_blank" rel="noopener">watch the log</a></div></div>`);
+  }
+  const lives = (S.live || []).filter(x => isFreshLive(x) || (x.state !== "working" && Date.now() - new Date(x.updated) < 3 * HOUR))
+    .sort((x, y) => (y.state === "working") - (x.state === "working") || (y.updated > x.updated ? 1 : -1));
+  for (const x of lives) {
+    const a = S.roster.find(r => r.id === x.who), name = a ? a.name : "Claude chat · " + x.who.replace(/^chat-/, "").replace(/-/g, " ");
+    const pct = x.steps ? Math.min(100, Math.round((x.step_n || 0) / x.steps * 100)) : null, w = x.state === "working";
+    const log = (x.log || []).slice(-3).reverse().map(l => `<li>${esc(hm(new Date(l.at)))} · <b>${esc(l.text)}</b></li>`).join("");
+    cards.push(`<div class="live ${w ? "" : esc(x.state)}"><div class="who"><span class="dot ${w ? "d-run" : x.state === "done" ? "d-ok" : "d-bad"}"></span>${esc(name)}
+        <span class="chip ${w ? "c-run" : x.state === "done" ? "c-ok" : "c-bad"}" style="margin-left:auto">${w ? "working" : x.state === "done" ? "finished " + esc(ago(new Date(x.updated))) : "failed"}</span></div>
+      <div class="what">${esc(w ? (x.step || x.task) : (x.result || x.task))}</div>
+      ${w ? `<div class="bar ${pct === null ? "ind" : ""}"><i style="width:${pct ?? 30}%"></i></div>` : ""}
+      <div class="meta">${esc(x.task)}${x.steps ? ` · step ${x.step_n || 0} of ${x.steps}` : ""}${w ? ` · for <span class="cd" data-el="${+new Date(x.started)}"></span>` : ""}</div>
+      <ul class="log">${log}</ul></div>`);
+  }
+  for (const {a, s} of agents) if (s.guess && !lives.find(x => x.who === a.id))
+    cards.push(`<div class="live"><div class="who"><span class="dot d-run"></span>${esc(a.name)}</div><div class="what">Started at ${esc(hm(s.prev))}, probably still working</div>
+      <div class="bar ind"><i></i></div><div class="meta">${esc(a.job)}</div></div>`);
+  if (!cards.length) {
+    const nx = A.filter(x => x.s.next && x.a.group === "agent").sort((x, y) => x.s.next - y.s.next)[0];
+    const d = bots.find(x => x.a.id === "daaku");
+    cards.push(`<div class="card quiet"><span class="dot d-ok"></span><div>All quiet right now. ${d && !d.s.night && d.s.next ? `Posting bot checks again in <b class="cd" data-cd="${+d.s.next}"></b>. ` : ""}${nx ? `Next AI agent: <b>${esc(nx.a.name)}</b> in <b class="cd" data-cd="${+nx.s.next}"></b>.` : ""}</div></div>`);
+  }
+  $("#now").innerHTML = cards.join("");
+
+  // needs you
   const needs = [];
   for (const p of (S.items || [])) {
     const s = itemStatus(p, st);
-    if (s.need && p.at > new Date(+now - 3600e3) && p.at < new Date(+now + 36 * 3600e3)) needs.push(`<b>${esc(p.title || p.id)}</b> (${esc(when(p.at))}): ${esc(s.need)} on Telegram`);
-    if (s.held && p.at > now && p.at < new Date(+now + 36 * 3600e3)) needs.push(`<b>${esc(p.title || p.id)}</b> (${esc(when(p.at))}) is on hold. It won't post unless you approve it.`);
-    if (s.missed && st.missed[p.id] && new Date(st.missed[p.id].at) > new Date(+now - 18 * 3600e3)) needs.push(`<b>${esc(p.title || p.id)}</b> missed its ${esc(hm(p.at))} slot (${esc(st.missed[p.id].reason || "")}).`);
+    if (s.need && p.at > new Date(+now - HOUR) && p.at < new Date(+now + 36 * HOUR)) needs.push(`<b>${esc(p.title || p.id)}</b> (${esc(when(p.at))}): ${esc(s.need)} on Telegram`);
+    if (s.held && p.at > now && p.at < new Date(+now + 36 * HOUR)) needs.push(`<b>${esc(p.title || p.id)}</b> (${esc(when(p.at))}) is on hold. It won't post unless you approve it.`);
+    if (s.missed && st.missed[p.id] && new Date(st.missed[p.id].at) > new Date(+now - 18 * HOUR)) needs.push(`<b>${esc(p.title || p.id)}</b> missed its ${esc(hm(p.at))} slot (${esc(st.missed[p.id].reason || "")}).`);
   }
-  let html = "", lastDay = "";
-  for (const p of Q) {
-    const s = itemStatus(p, st), dk = dayKey(p.at);
-    if (dk !== lastDay) { html += `<div class="day">${dk === today ? "Today" : "Tomorrow"}</div>`; lastDay = dk; }
-    html += `<div class="row"><div class="t">${esc(hm(p.at)).replace(" ", "&nbsp;")}</div><div><div>${esc(p.title || p.id)}</div><div class="sub">${esc(p.type)}${p.youtube ? " + YouTube" : ""}</div></div>
-      <div>${s.url && /^https:/.test(s.url) ? `<a class="chip ${s.c}" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)} ↗</a>` : `<span class="chip ${s.c}">${esc(s.t)}</span>`}</div></div>`;
-  }
-  $("#queue").innerHTML = html || `<p class="muted">Nothing scheduled for today or tomorrow.</p>`;
-
-  // agent notes asking for you
   for (const {a} of A) for (const ln of String(a.noteText || "").split("\n"))
     if (/^\s*(you|aap|abhay)\b\s*[:,-]/i.test(ln) && a.notes?.[0] && new Date(a.notes[0].name.slice(0, 10) + "T23:59:00+05:30") > new Date(+now - 864e5))
       needs.push(`<span class="tag">${esc(a.name)}</span>${esc(ln.replace(/^\s*(you|aap|abhay)\s*[:,-]\s*/i, ""))}`);
   for (const {a, s} of A) {
-    if (s.bad) needs.push(`<span class="tag">${esc(a.name)}</span>last run failed. ${s.runUrl ? `<a href="${esc(s.runUrl)}" target="_blank" rel="noopener">See the log</a>` : ""}`);
+    if (s.bad) needs.push(`<span class="tag">${esc(a.name)}</span>${esc(s.chip)}. ${s.runUrl ? `<a href="${esc(s.runUrl)}" target="_blank" rel="noopener">See the log</a>` : "Tell Claude in the project chat."}`);
     if (s.late) needs.push(`<span class="tag">${esc(a.name)}</span>${esc(s.chip)}. Tell Claude in the project chat if it stays like this.`);
   }
-  $("#needs").innerHTML = needs.length ? `<h2>Needs you <small>${needs.length}</small></h2><div class="card need"><ul>${needs.map(n => `<li>${n}</li>`).join("")}</ul></div>` : `<h2>Needs you</h2><div class="card">Nothing right now. The agents are on their own.</div>`;
+  $("#needs").innerHTML = needs.length ? `<h2>Needs you · ${needs.length}</h2><p class="hint">Only these need you. Everything else runs by itself.</p><div class="card need"><ul>${needs.map(n => `<li>${n}</li>`).join("")}</ul></div>`
+    : `<h2>Needs you</h2><div class="card">Nothing. The agents are on their own.</div>`;
 
-  // agent cards
-  $("#agents").innerHTML = A.map(({a, s}) => {
-    const note = a.noteText ? a.noteText.split("\n").filter(x => x.trim()).slice(0, 7).join("\n") : "";
-    const recent = s.recent.slice(0, a.id === "threads" ? 3 : 2).map(c => `<div class="line"><i>${esc(ago(c.at))}</i> · ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.msg)}</a>` : esc(c.msg)}</div>`).join("");
-    const lastLine = s.last ? `<div class="line"><i>Last output</i> ${esc(when(s.last.at))}</div>` : s.lastRun ? `<div class="line"><i>Last run</i> ${esc(when(s.lastRun))}</div>` : "";
-    return `<article class="card" id="a-${esc(a.id)}">
-      <div class="top"><div class="name">${esc(a.name)}</div><span class="chip ${s.cls}">${esc(s.chip)}</span></div>
-      <div class="job">${esc(a.job)}</div>
-      ${lastLine}${a.workflow && s.lastRun && s.last ? `<div class="line"><i>Last run</i> ${esc(when(s.lastRun))}</div>` : ""}
-      ${s.next ? `<div class="line"><i>Next</i> ${esc(when(s.next))} (${esc(ago(s.next))})</div>` : ""}
-      ${note ? `<div class="note">${a.notes[0].waiting ? "<b>Waiting to send:</b>\n" : ""}${esc(note)}</div>` : ""}
-      ${a.id === "daaku" || a.id === "brain" ? "" : recent}
-      <div class="btns">
-        ${a.reportPath ? `<button data-rep="${esc(a.reportPath)}">Full report</button>` : ""}
-        ${a.runbook ? `<a class="btn" href="https://github.com/${BRAIN}/blob/main/${esc(a.runbook)}" target="_blank" rel="noopener">Its instructions</a>` : ""}
-        ${a.workflow ? `<a class="btn" href="https://github.com/${a.repo === "ms-autopost" ? POST : BRAIN}/actions/workflows/${esc(a.workflow)}" target="_blank" rel="noopener">Run log</a>` : ""}
-      </div><div class="md" hidden></div></article>`;
+  // today timeline
+  const d0 = istMidnight(now), W = 1200, X = t => ((t - d0) / 864e5) * W;
+  const marks = [];
+  for (const {a} of agents) if (a.cron) for (const t of cronDay(a.cron, now)) marks.push({t, lane: 0, label: a.name.replace(/^(Pattern|Content|Campaign|Trend|Tech \+ Claude|SEO) /, "$1 ").split(" ").slice(0, 2).join(" "), info: `${hm(t)} · ${a.name}: ${a.job}`, cls: "a", d: t < now ? "ok" : ""});
+  for (const p of todays) { const s = itemStatus(p, st); marks.push({t: p.at, lane: 1, label: hm(p.at).replace(":00", "").replace(" ", ""), info: `${hm(p.at)} · ${p.title || p.id} · ${s.t}`, cls: "", d: s.d}); }
+  const col = {ok: "var(--ok)", warn: "#d39b2a", bad: "var(--bad)", run: "var(--run)", "": "#c9bfae"};
+  let tl = `<div class="tlin"><div class="lane" style="top:2px">AI agents</div><div class="lane" style="top:62px">Posts</div>`;
+  for (let h = 0; h <= 24; h += 3) tl += `<div class="hr" style="left:${h / 24 * W}px"><span>${h % 12 || 12}${h < 12 || h === 24 ? "am" : "pm"}</span></div>`;
+  let pi = 0;
+  marks.forEach((m, i) => { const top = m.lane ? 82 + (pi++ % 2) * 24 : 22;
+    tl += `<button class="mk ${m.cls}" data-i="${i}" style="left:${X(m.t)}px;top:${top}px" aria-label="${esc(m.info)}"><i style="background:${col[m.d] || col[""]}"></i><span>${esc(m.label)}</span></button>`; });
+  tl += `<div class="nowl" id="nowl" style="left:${X(now)}px"></div></div>`;
+  const tlEl = $("#tl"), first = !tlEl.dataset.done, keep = tlEl.scrollLeft;
+  tlEl.innerHTML = tl;
+  tlEl.scrollLeft = first ? Math.max(0, X(now) - tlEl.clientWidth / 2) : keep;
+  if (first && tlEl.clientWidth) tlEl.dataset.done = 1;
+  tlEl.querySelectorAll(".mk").forEach(b => b.onclick = () => { tlPicked = marks[+b.dataset.i].info; $("#tlinfo").textContent = tlPicked; });
+  $("#tlinfo").textContent = tlPicked || "Tap a square or a dot.";
+
+  // bots
+  $("#bots").innerHTML = bots.map(({a, s}) => {
+    const beat = s.busy ? "on" : s.bad ? "bad" : s.late ? "warn" : s.night ? "" : "ok";
+    let stats = "";
+    if (a.id === "daaku") stats = `<div><b>${postedToday}/${todays.length}</b>posted today</div><div><b>${taps.length}</b>waiting for tap</div>`;
+    if (a.id === "brain") stats = `<div><b>${f ? f.followers : "–"}</b>followers</div>`;
+    return `<div class="card bot"><div class="beat ${beat}"></div><div>
+      <div class="bname">${esc(a.name)} <span class="chip ${chipOf(s.dot)}">${esc(s.chip)}</span></div>
+      <div class="bjob">${esc(a.job)}</div>
+      <div class="stat"><div><b>${s.busy ? "now" : esc(ago(s.lastRun) || "–")}</b>last run</div>${s.next ? `<div><b class="cd" data-cd="${+s.next}"></b>next run</div>` : ""}${stats}</div>
+      <div class="btns">${s.runUrl ? `<a class="btn" href="${esc(s.runUrl)}" target="_blank" rel="noopener">Latest run log</a>` : ""}</div></div></div>`;
   }).join("");
+
+  // AI agents
+  $("#agents").innerHTML = agents.map(({a, s}) => {
+    const summary = s.lv && s.busy ? (s.lv.step || s.lv.task) : firstLine(a.noteText) || (s.last && !/^data: tick/i.test(s.last.msg) ? s.last.msg : s.last ? "Wrote its report " + when(s.last.at) : a.job);
+    const note = a.noteText ? a.noteText.split("\n").filter(x => x.trim()).slice(0, 8).join("\n") : "";
+    const recent = s.recent.slice(0, 3).map(c => `<div class="kv"><i>${esc(ago(c.at))}</i><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.msg)}</a></div>`).join("");
+    const llog = s.lv ? (s.lv.log || []).slice(-6).reverse().map(l => `<li>${esc(when(new Date(l.at)))} · <b>${esc(l.text)}</b></li>`).join("") : "";
+    const o = openAg.has(a.id);
+    return `<div class="ag ${o ? "open" : ""}" data-id="${esc(a.id)}"><button aria-expanded="${o}">
+        <span class="dot d-${esc(s.dot)}"></span><span><span class="an">${esc(a.name)}</span> <span class="chip ${chipOf(s.dot)}">${esc(s.chip)}</span>
+        <span class="as">${esc(summary)}</span></span><span class="chev">›</span></button>
+      <div class="more">
+        <div class="kv"><i>Its job</i>${esc(a.job)}</div>
+        <div class="kv"><i>Last output</i>${esc(s.last ? when(s.last.at) : "none yet")}</div>
+        ${s.next ? `<div class="kv"><i>Next run</i>${esc(when(s.next))} · in <span class="cd" data-cd="${+s.next}"></span></div>` : ""}
+        ${llog ? `<div class="kv"><i>Live steps</i></div><ul class="log">${llog}</ul>` : ""}
+        ${note ? `<div class="kv" style="margin-top:8px"><i>Its note to you${a.notes[0].waiting ? " (not sent yet)" : ""}</i></div><div class="note">${esc(note)}</div>` : ""}
+        ${recent ? `<div class="kv" style="margin-top:6px"><i>Recent work</i></div>${recent}` : ""}
+        <div class="btns">${a.reportPath ? `<button class="b" data-rep="${esc(a.reportPath)}">Full report</button>` : ""}
+        ${a.runbook ? `<a class="btn" href="https://github.com/${BRAIN}/blob/main/${esc(a.runbook)}" target="_blank" rel="noopener">Its instructions</a>` : ""}</div>
+        <div class="md" hidden></div></div></div>`;
+  }).join("");
+  document.querySelectorAll(".ag>button").forEach(b => b.onclick = () => { const ag = b.parentElement, id = ag.dataset.id;
+    ag.classList.toggle("open"); const o = ag.classList.contains("open"); o ? openAg.add(id) : openAg.delete(id); b.setAttribute("aria-expanded", o); });
   document.querySelectorAll("[data-rep]").forEach(btn => btn.onclick = async () => {
-    const box = btn.closest("article").querySelector(".md");
+    const box = btn.closest(".more").querySelector(".md");
     if (!box.hidden) { box.hidden = true; btn.textContent = "Full report"; return; }
     box.hidden = false; box.textContent = "Loading…"; btn.textContent = "Hide report";
     try { const t = await text(BRAIN, btn.dataset.rep); box.innerHTML = `<p class="sub">${esc(btn.dataset.rep)}</p>` + (btn.dataset.rep.endsWith(".md") ? md(t || "") : `<pre>${esc(t)}</pre>`); }
     catch (e) { box.textContent = e.message; }
   });
 
-  // activity feed
-  const runs = [...(S.brainRuns?.workflow_runs || []).map(r => ({...r, repo: "ms-brain"})), ...(S.postRuns?.workflow_runs || []).map(r => ({...r, repo: "ms-autopost"}))];
-  const ev = [...commitsOf("ms-brain", S.brainCommits), ...commitsOf("ms-autopost", S.postCommits)]
-    .filter(c => !/^data: tick/i.test(c.msg))
-    .map(c => ({at: c.at, who: /^Merge pull request/.test(c.msg) ? "You" : claim(c.msg)?.name || c.repo, msg: /^Merge pull request/.test(c.msg) ? "Merged a change from Claude (" + c.msg.replace(/ from .*/, "").replace("Merge pull request ", "PR ") + ")" : plain(c.msg), url: c.url}))
-    .filter((e, i, arr) => e.msg && !(i > 0 && arr[i - 1].msg === e.msg))
+  // Claude in chats
+  const mainChat = commitsOf("ms-brain", S.brainCommits).concat(commitsOf("ms-autopost", S.postCommits))
+    .filter(c => /claude/i.test(c.by) && !/^(data: tick|autopost:|live:)/i.test(c.msg) && claim(c.msg)?.group === "chat" && now - c.at < 36 * HOUR).sort((x, y) => y.at - x.at);
+  const onMain = new Set((S.brainCommits || []).map(c => c.sha));
+  const branchWork = Object.values(S.branchInfo).map(v => commitsOf("ms-brain", v.commits).filter(c => !onMain.has(c.sha) && !/^(live:|data: tick|autopost:|Merge )/i.test(c.msg))).filter(c => c.length).sort((x, y) => y[0].at - x[0].at);
+  let ch = "";
+  for (const c of branchWork.slice(0, 4)) ch += `<div class="ag"><div style="padding:10px 2px"><div class="an"><span class="dot ${now - c[0].at < HOUR ? "d-run" : "d-ok"}"></span> A chat is working · ${esc(ago(c[0].at))}</div>
+    ${c.slice(0, 3).map(x => `<div class="kv"><i>${esc(hm(x.at))}</i><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.msg)}</a></div>`).join("")}<div class="sub">Still a draft: the agents use it once you merge it.</div></div></div>`;
+  if (mainChat.length) ch += `<div class="ag"><div style="padding:10px 2px"><div class="an"><span class="dot ${now - mainChat[0].at < HOUR ? "d-run" : "d-ok"}"></span> Saved to the live setup</div>
+    ${mainChat.slice(0, 5).map(x => `<div class="kv"><i>${esc(hm(x.at))}</i><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.msg)}</a></div>`).join("")}</div></div>`;
+  $("#chats").innerHTML = ch || `<p class="muted">No chat work in the last day.</p>`;
+
+  // queue
+  const Q = (S.items || []).filter(p => p.at > new Date(+now - 18 * HOUR) && (dayKey(p.at) === today || dayKey(p.at) === tom));
+  let html = "", lastDay = "";
+  for (const p of Q) {
+    const s = itemStatus(p, st), dk = dayKey(p.at);
+    if (dk !== lastDay) { html += `<div class="day">${dk === today ? "Today" : "Tomorrow"}</div>`; lastDay = dk; }
+    html += `<div class="row"><div class="t">${esc(hm(p.at)).replace(" ", "&nbsp;")}</div><div><div>${esc(p.title || p.id)}</div><div class="sub">${esc(p.type)}${p.youtube ? " + YouTube" : ""}${p.at > now && !s.done ? " · " + esc(ago(p.at)) : ""}</div></div>
+      <div>${s.url && /^https:/.test(s.url) ? `<a class="chip ${s.c}" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)} ↗</a>` : `<span class="chip ${s.c}">${esc(s.t)}</span>`}</div></div>`;
+  }
+  $("#queue").innerHTML = html || `<p class="muted">Nothing scheduled for today or tomorrow.</p>`;
+
+  // activity
+  const runs = [...(S.brainRuns || []).map(r => ({...r, repo: "ms-brain"})), ...(S.postRuns || []).map(r => ({...r, repo: "ms-autopost"}))];
+  const mainShas = new Set((S.brainCommits || []).map(c => c.sha));
+  const branchC = Object.values(S.branchInfo).flatMap(v => commitsOf("ms-brain", v.commits)).filter(c => !mainShas.has(c.sha) && !/^(data: tick|autopost:|Merge )/i.test(c.msg)).map(c => ({...c, chat: true}));
+  const ev = [...commitsOf("ms-brain", S.brainCommits), ...commitsOf("ms-autopost", S.postCommits), ...branchC]
+    .filter(c => !/^(data: tick|live:)/i.test(c.msg))
+    .map(c => ({at: c.at, who: /^Merge pull request/.test(c.msg) ? "You" : c.chat ? "Claude chat (draft)" : claim(c.msg)?.name || c.repo,
+      msg: /^Merge pull request/.test(c.msg) ? "Merged a change from Claude (" + c.msg.replace(/ from .*/, "").replace("Merge pull request ", "PR ") + ")" : plain(c.msg), url: c.url}))
+    .concat((S.live || []).flatMap(x => (x.log || []).map(l => ({at: new Date(l.at), who: (S.roster.find(r => r.id === x.who) || {}).name || "Claude chat", msg: ({start: "Started: ", done: "Finished: ", fail: "Failed: "}[l.kind] || "") + l.text}))))
     .concat(runs.filter(r => r.conclusion === "failure").map(r => ({at: new Date(r.created_at), who: r.repo === "ms-autopost" ? "Posting bot (Daaku)" : "MS Brain", msg: "Run failed: " + r.name, url: r.html_url, bad: true})))
-    .sort((x, y) => y.at - x.at).slice(0, 80);
+    .filter(e => e.msg).sort((x, y) => y.at - x.at).filter((e, i, arr) => !(i > 0 && arr[i - 1].msg === e.msg)).slice(0, 90);
   let fh = "", fd = "";
   for (const e of ev) {
-    const dk = dayKey(e.at); if (dk !== fd) { fh += `<div class="day">${esc(when(e.at).replace(/ \d+:\d+ [AP]M$/, "").replace(/,$/, ""))}</div>`; fd = dk; }
-    fh += `<div class="row"><div class="t">${esc(hm(e.at)).replace(" ", "&nbsp;")}</div><div><span class="tag">${esc(e.who)}</span>${e.bad ? `<span class="chip c-bad">failed</span> ` : ""}<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.msg)}</a></div></div>`;
+    const dk = dayKey(e.at); if (dk !== fd) { fh += `<div class="day">${esc(when(e.at).replace(/,? \d+:\d+ [AP]M$/, ""))}</div>`; fd = dk; }
+    fh += `<div class="row"><div class="t">${esc(hm(e.at)).replace(" ", "&nbsp;")}</div><div><span class="tag">${esc(e.who)}</span>${e.bad ? `<span class="chip c-bad">failed</span> ` : ""}${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.msg)}</a>` : esc(e.msg)}</div></div>`;
   }
   $("#feed").innerHTML = fh || `<p class="muted">No activity yet.</p>`;
 
-  const busy = A.filter(x => x.s.busy).length, attn = needs.length;
-  $("#sum").innerHTML = `<b>${busy}</b> working now · <b>${A.length}</b> agents · ${attn ? `<b>${attn}</b> need${attn === 1 ? "s" : ""} you` : "nothing needs you"}`;
-  $("#upd").textContent = "updated " + hm(S.loaded);
+  const busy = A.filter(x => x.s.busy).length + (S.live || []).filter(x => isFreshLive(x) && !S.roster.find(r => r.id === x.who)).length;
+  $("#sum").innerHTML = `${busy ? `<b>${busy}</b> working now` : "All quiet"} · ${bots.length} bots · ${agents.length} AI agents · ${needs.length ? `<b>${needs.length}</b> need${needs.length === 1 ? "s" : ""} you` : "nothing needs you"}`;
+  $("#upd").textContent = "Updated " + hm(S.loaded) + ". Checks GitHub every 20 seconds.";
+  tick();
 }
 
-// ---------- routing, refresh ----------
+function tick() {
+  const now = Date.now();
+  document.querySelectorAll("[data-cd]").forEach(e => { const ms = +e.dataset.cd - now; e.textContent = ms > 0 ? clock(ms) : "any moment"; });
+  document.querySelectorAll("[data-el]").forEach(e => { e.textContent = clock(now - +e.dataset.el); });
+  const nl = $("#nowl"); if (nl) nl.style.left = ((now - istMidnight(new Date())) / 864e5 * 1200) + "px";
+}
+
 function route() {
-  const v = (location.hash || "#agents").slice(1), ok = ["agents", "queue", "activity", "setup"].includes(v) ? v : "agents";
-  document.querySelectorAll("section").forEach(s => s.hidden = s.id !== "v-" + ok);
+  const v = (location.hash || "#home").slice(1), ok = ["home", "queue", "activity", "setup"].includes(v) ? v : "home";
+  document.querySelectorAll("main>section").forEach(s => s.hidden = s.id !== "v-" + ok);
   document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + ok));
+  if (ok === "home" && S.roster) { const t = $("#tl"); t.dataset.done = ""; render(); }
 }
 function showErr(m) { const e = $("#err"); e.style.display = m ? "block" : "none"; e.textContent = m || ""; }
 let n = 0, busyLoad = false;
 async function refresh(full) {
   if (!TOKEN) { $("#sum").textContent = "Connect once to see your agents."; if (location.hash !== "#setup") location.hash = "#setup"; return; }
   if (busyLoad) return; busyLoad = true;
-  try { await loadAll(full); render(); showErr(""); }
+  try { if (full || !S.roster) await loadSlow(); await loadFast(); S.loaded = new Date(); render(); showErr(""); }
   catch (e) { showErr(e.status === 401 ? "GitHub refused the key (expired or wrong). Open Setup and paste a new one." : "Couldn't load: " + e.message); }
   finally { busyLoad = false; }
 }
 window.addEventListener("hashchange", route); route();
 $("#tokf").addEventListener("submit", e => { e.preventDefault(); const v = $("#tok").value.trim(); if (!v) return;
-  TOKEN = v; try { localStorage.setItem(KEY, v); } catch (x) {} $("#tok").value = ""; location.hash = "#agents"; S = {}; refresh(true); });
-$("#forget").addEventListener("click", () => { TOKEN = ""; try { localStorage.removeItem(KEY); } catch (x) {} S = {}; showErr("Key removed from this device."); });
+  TOKEN = v; try { localStorage.setItem(KEY, v); } catch (x) {} $("#tok").value = ""; S = fresh(); location.hash = "#home"; refresh(true); });
+$("#forget").addEventListener("click", () => { TOKEN = ""; try { localStorage.removeItem(KEY); } catch (x) {} showErr("Key removed from this device."); });
 refresh(true);
-setInterval(() => { if (document.hidden) return; n++; refresh(n % 5 === 0); }, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && S.loaded && Date.now() - S.loaded > 60000) refresh(true); });
+setInterval(tick, 1000);
+setInterval(() => { if (document.hidden) return; n++; refresh(n % 15 === 0); }, 20000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.loaded && Date.now() - S.loaded > 20000) refresh(Date.now() - S.loaded > 5 * MIN); });
 }
 </script>
 </body>
