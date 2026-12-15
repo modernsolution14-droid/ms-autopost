@@ -905,52 +905,6 @@ posts:
     title: "Afternoon story: Demo, QR scan kiya, WhatsApp pe alert aaya. (reply)"
     media: media/stories/wed16-pm-demo-qr-alert.jpg
 
-  - id: wed-dd-ep6-machine-kab-se-band
-    when: 2026-12-16 13:30
-    type: reel
-    title: "Reel · Dukaan Diaries ep 6: Machine kab se band? (56 s)"
-    media: media/reels/2026-12-16-dd-ep6-machine-kab-se-band.mp4
-    cover: media/covers/2026-12-16-dd-ep6-machine-kab-se-band-cover.jpg
-    caption: |
-      Pichhle mahine aapki machine kitne ghante band rahi? Comment mein bataiye.
-
-      Register shift ke baad bharta hai. Tab tak nuksaan ho chuka hota hai.
-      Humara tareeka:
-      → har machine pe QR, har 2 ghante scan + ginti
-      → scan nahi hua ya ginti giri, 10 minute mein maalik ko WhatsApp
-      → har subah machine-wise report
-
-      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal Ep 7: 200 photo bheji, phir bhi design galat. Follow karo.
-      Ye reel apne plant supervisor ko bhejo.
-
-      #dukaandiaries #manufacturing #factoryowner #msmeindia #industry40
-    youtube:
-      title: "Dukaan Diaries Ep 6: Machine kab se band?"
-      description: |
-        Pichhle mahine aapki machine kitne ghante band rahi? Comment mein bataiye.
-
-        Register shift ke baad bharta hai. Tab tak nuksaan ho chuka hota hai.
-        Humara tareeka:
-        → har machine pe QR, har 2 ghante scan + ginti
-        → scan nahi hua ya ginti giri, 10 minute mein maalik ko WhatsApp
-        → har subah machine-wise report
-
-        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Kal Ep 7: 200 photo bheji, phir bhi design galat. Follow karo.
-        Ye reel apne plant supervisor ko bhejo.
-
-        #dukaandiaries #manufacturing #factoryowner #msmeindia #industry40
-
-        Instagram: @modernsolution.in
-      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "factory"]
-
-  - id: wed-dd-ep6-machine-kab-se-band-teaser-story
-    when: 2026-12-16 13:32
-    type: story
-    title: "Video story: Dukaan Diaries ep 6 teaser (7 s)"
-    media: media/stories/2026-12-16-dd-ep6-machine-kab-se-band-teaser.mp4
-
   - id: wed16-night-jobwork
     when: 2026-12-16 21:30
     type: story
