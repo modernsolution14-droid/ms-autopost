@@ -967,53 +967,6 @@ posts:
     title: "Afternoon story: Kya aap jaante the?, Catalogue mein design number daal sakte hain. (reply)"
     media: media/stories/thu17-pm-know-design.jpg
 
-  - id: thu-dd-ep6-design-number
-    when: 2026-12-17 13:30
-    type: reel
-    title: "Reel · Dukaan Diaries ep 6: Design number (55 s)"
-    media: media/reels/2026-12-17-dd-ep6-design-number.mp4
-    cover: media/covers/2026-12-17-dd-ep6-design-number-cover.jpg
-    caption: |
-      Aap din mein retailers ko kitni design photos bhejte ho? Comment mein bataiye.
-
-      Photo pe order matlab galat thaan, maal wapas, aur bhaada dono taraf ka.
-      Humara tareeka:
-      → har design ka number, stock ke saath
-      → retailer WhatsApp pe likhe 'cotton', design aur stock turant
-      → number + thaan likho, order pakka; dispatch pe LR photo khud
-
-      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo.
-      Ye reel apne catalogue wale ko bhejo.
-
-      #dukaandiaries #textilebusiness #clothmanufacturer #suratfabric #wholesalefabric
-    youtube:
-      title: "Dukaan Diaries Ep 6: Design number"
-      description: |
-        Aap din mein retailers ko kitni design photos bhejte ho? Comment mein bataiye.
-
-        Photo pe order matlab galat thaan, maal wapas, aur bhaada dono taraf ka.
-        Humara tareeka:
-        → har design ka number, stock ke saath
-        → retailer WhatsApp pe likhe 'cotton', design aur stock turant
-        → number + thaan likho, order pakka; dispatch pe LR photo khud
-
-        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo.
-        Ye reel apne catalogue wale ko bhejo.
-
-        #dukaandiaries #textilebusiness #clothmanufacturer #suratfabric #wholesalefabric
-
-        Instagram: @modernsolution.in
-      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "textile"]
-    first_comment: "Aap retailers ko design kaise bhejte ho? Jaise: roz photos, ya ek PDF catalogue"
-
-  - id: thu-dd-ep6-design-number-teaser-story
-    when: 2026-12-17 13:32
-    type: story
-    title: "Video story: Dukaan Diaries ep 6 teaser (7 s)"
-    media: media/stories/2026-12-17-dd-ep6-design-number-teaser.mp4
-
   - id: thu17-night-galat-order
     when: 2026-12-17 21:30
     type: story
