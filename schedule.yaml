@@ -1020,6 +1020,49 @@ posts:
     title: "Night story: Raat ka sawaal, Galat order sabse zyada kis wajah se? (reply)"
     media: media/stories/thu17-night-galat-order.jpg
 
+  - id: thu-seekho-aaj-ka-rate
+    when: 2026-12-17 21:30
+    type: reel
+    title: "Reel · Seekho #7: Aaj ka rate? (55 s)"
+    media: media/reels/2026-12-17-seekho-aaj-ka-rate.mp4
+    cover: media/covers/2026-12-17-seekho-aaj-ka-rate-cover.jpg
+    caption: |
+      Aapke yahan din mein kitne 'aaj ka rate?' call aate hain? Comment kijiye.
+
+      Dikkat call nahi. Rate roz badalta hai aur sahi list kisi ke paas nahi. Teen ilaaj:
+      1. Bina phone ke: counter pe rate board, har subah badlo
+      2. Phone se: subah rate ka status, quick reply mein list (par rate badla to har jagah haath se badlo)
+      3. System: aap ek sheet mein rate badlo, dealer 'rate' likhe to aaj ka rate uske slab ke saath (ye system hum banate hain)
+
+      Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Apne sales staff ko bhejo.
+      Follow karo, har din ek naya ilaaj.
+
+      #seekho #wholesalebusiness #traders #distributor #smallbusinessindia
+    youtube:
+      title: "Seekho #7: Aaj ka rate?"
+      description: |
+        Aapke yahan din mein kitne 'aaj ka rate?' call aate hain? Comment kijiye.
+
+        Dikkat call nahi. Rate roz badalta hai aur sahi list kisi ke paas nahi. Teen ilaaj:
+        1. Bina phone ke: counter pe rate board, har subah badlo
+        2. Phone se: subah rate ka status, quick reply mein list (par rate badla to har jagah haath se badlo)
+        3. System: aap ek sheet mein rate badlo, dealer 'rate' likhe to aaj ka rate uske slab ke saath (ye system hum banate hain)
+
+        Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Apne sales staff ko bhejo.
+        Follow karo, har din ek naya ilaaj.
+
+        #seekho #wholesalebusiness #traders #distributor #smallbusinessindia
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "trader"]
+    first_comment: "Aapke yahan rate kaise batate ho? Jaise: subah WhatsApp status, ya har call pe khud bolke"
+
+  - id: thu-seekho-aaj-ka-rate-teaser-story
+    when: 2026-12-17 21:32
+    type: story
+    title: "Video story: Seekho #7 teaser (7 s)"
+    media: media/stories/2026-12-17-seekho-aaj-ka-rate-teaser.mp4
+
 
   # ───────────── Fri 18 Dec · stories ─────────────
   - id: fri18-am-tip-vaada
