@@ -179,6 +179,10 @@
    "at": "2026-12-10T08:20:36+05:30",
    "hash": "700d0ff5bed5ac68"
   },
+  "thu-dd-ep6-design-number": {
+   "at": "2026-12-16T20:00:59+05:30",
+   "hash": "65afd9fb1da7814a"
+  },
   "thu-orders-poll-story": {
    "at": "2026-12-10T13:10:47+05:30",
    "hash": "e66cae59e4dd41cf"
@@ -1327,9 +1331,10 @@
   849050109,
   849050110,
   849050111,
-  849050112
+  849050112,
+  849050113
  ],
- "telegram_offset": 849050112,
+ "telegram_offset": 849050113,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
