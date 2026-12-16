@@ -962,11 +962,11 @@ posts:
     title: "Morning story: Subah ka sawaal, 'Aaj ka rate?' din mein kitni baar? (reply)"
     media: media/stories/thu17-am-q-rate.jpg
 
-  - id: thu17-pm-know-design
+  - id: thu17-pm-photo-button
     when: 2026-12-17 13:00
     type: story
-    title: "Afternoon story: Kya aap jaante the?, Catalogue mein design number daal sakte hain. (reply)"
-    media: media/stories/thu17-pm-know-design.jpg
+    title: "Afternoon story: Kya aap jaante the?, Number nahi, photo pe button. (reply)"
+    media: media/stories/thu17-pm-photo-button.jpg
 
   - id: thu-dd-ep6-design-number
     when: 2026-12-17 13:30

@@ -179,6 +179,14 @@
    "at": "2026-12-10T08:20:36+05:30",
    "hash": "700d0ff5bed5ac68"
   },
+  "thu-dd-ep6-design-number": {
+   "at": "2026-12-16T21:06:55+05:30",
+   "hash": "65afd9fb1da7814a"
+  },
+  "thu-dd-ep6-design-number-teaser-story": {
+   "at": "2026-12-16T21:06:56+05:30",
+   "hash": "8d87ec886cf18236"
+  },
   "thu-orders-poll-story": {
    "at": "2026-12-10T13:10:47+05:30",
    "hash": "e66cae59e4dd41cf"
@@ -191,9 +199,25 @@
    "at": "2026-12-10T18:10:37+05:30",
    "hash": "ebd7487c12b274f1"
   },
+  "thu-seekho-aaj-ka-rate": {
+   "at": "2026-12-16T21:06:57+05:30",
+   "hash": "3ae3aae2b458cb8c"
+  },
+  "thu-seekho-aaj-ka-rate-teaser-story": {
+   "at": "2026-12-16T21:06:57+05:30",
+   "hash": "56433bad29358d9d"
+  },
   "thu17-am-q-rate": {
-   "at": "2026-12-16T13:35:35+05:30",
+   "at": "2026-12-16T21:06:54+05:30",
    "hash": "90f306135e4176bf"
+  },
+  "thu17-night-galat-order": {
+   "at": "2026-12-16T21:06:56+05:30",
+   "hash": "36f99f0981e892e8"
+  },
+  "thu17-pm-photo-button": {
+   "at": "2026-12-16T21:06:55+05:30",
+   "hash": "506e8bd9eaa237dc"
   },
   "tue-case-study-carousel": {
    "at": "2026-12-08T21:09:47+05:30",
@@ -288,6 +312,7 @@
    "hash": "a8a81370d21ef38f"
   }
  },
+ "asked": {},
  "comment_counts": {
   "a98f0c124621d390": 1
  },
@@ -334,12 +359,19 @@
   "2026-12-16": {
    "at": "2026-12-15T20:30:17+05:30",
    "message_id": 390
+  },
+  "2026-12-17": {
+   "at": "2026-12-16T20:31:25+05:30",
+   "message_id": 418
   }
  },
  "failed": {},
  "holds": {
   "sat-mithu-ka-card": {
    "at": "2026-12-12T16:30:49+05:30"
+  },
+  "thu17-pm-know-design": {
+   "at": "2026-12-16T19:59:50+05:30"
   }
  },
  "missed": {
@@ -748,11 +780,29 @@
    "media_id": "17984569086174409",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4048226546350993187"
   },
+  "wed-seekho-phere-aur-17-call": {
+   "at": "2026-12-16T21:31:57+05:30",
+   "late_min": 1,
+   "media_id": "18108633683642194",
+   "permalink": "https://www.instagram.com/reel/DhA-_DZgw5t/"
+  },
+  "wed-seekho-phere-aur-17-call-teaser-story": {
+   "at": "2026-12-16T21:32:44+05:30",
+   "late_min": 0,
+   "media_id": "18086269739372646",
+   "permalink": "https://www.instagram.com/stories/modernsolution.in/4053517192908289201"
+  },
   "wed16-am-tip-machine": {
    "at": "2026-12-16T08:30:06+05:30",
    "late_min": 0,
    "media_id": "18025636322976634",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4053118954587109871"
+  },
+  "wed16-night-jobwork": {
+   "at": "2026-12-16T21:30:05+05:30",
+   "late_min": 0,
+   "media_id": "18478199791143350",
+   "permalink": "https://www.instagram.com/stories/modernsolution.in/4053511651466365819"
   },
   "wed16-pm-demo-qr-alert": {
    "at": "2026-12-16T13:00:07+05:30",
@@ -982,6 +1032,16 @@
    "hash": "700d0ff5bed5ac68",
    "message_id": 70
   },
+  "thu-dd-ep6-design-number": {
+   "at": "2026-12-16T17:31:10+05:30",
+   "hash": "65afd9fb1da7814a",
+   "message_id": 410
+  },
+  "thu-dd-ep6-design-number-teaser-story": {
+   "at": "2026-12-16T17:41:00+05:30",
+   "hash": "8d87ec886cf18236",
+   "message_id": 411
+  },
   "thu-orders-poll-story": {
    "at": "2026-12-09T17:00:39+05:30",
    "hash": "e66cae59e4dd41cf",
@@ -997,10 +1057,35 @@
    "hash": "ebd7487c12b274f1",
    "message_id": 87
   },
+  "thu-seekho-aaj-ka-rate": {
+   "at": "2026-12-16T20:31:21+05:30",
+   "hash": "3ae3aae2b458cb8c",
+   "message_id": 416
+  },
+  "thu-seekho-aaj-ka-rate-teaser-story": {
+   "at": "2026-12-16T20:31:24+05:30",
+   "hash": "56433bad29358d9d",
+   "message_id": 417
+  },
   "thu17-am-q-rate": {
    "at": "2026-12-16T12:31:05+05:30",
    "hash": "90f306135e4176bf",
    "message_id": 405
+  },
+  "thu17-night-galat-order": {
+   "at": "2026-12-16T20:31:14+05:30",
+   "hash": "36f99f0981e892e8",
+   "message_id": 413
+  },
+  "thu17-pm-know-design": {
+   "at": "2026-12-16T17:01:04+05:30",
+   "hash": "22d533b67d1a21d8",
+   "message_id": 407
+  },
+  "thu17-pm-photo-button": {
+   "at": "2026-12-16T20:10:49+05:30",
+   "hash": "506e8bd9eaa237dc",
+   "message_id": 412
   },
   "tue-case-study-carousel": {
    "at": "2026-12-08T20:34:38+05:30",
@@ -1308,9 +1393,17 @@
   849050108,
   849050109,
   849050110,
-  849050111
+  849050111,
+  849050112,
+  849050113,
+  849050114,
+  849050115,
+  849050116,
+  849050117,
+  849050118,
+  849050119
  ],
- "telegram_offset": 849050111,
+ "telegram_offset": 849050119,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
@@ -1418,6 +1511,11 @@
    "at": "2026-12-10T01:15:55+05:30",
    "url": "https://youtube.com/shorts/k71FMteCGsw",
    "video_id": "k71FMteCGsw"
+  },
+  "wed-seekho-phere-aur-17-call": {
+   "at": "2026-12-16T21:32:50+05:30",
+   "url": "https://youtube.com/shorts/VhoLiWrBcCs",
+   "video_id": "VhoLiWrBcCs"
   }
  },
  "yt_uploading": {}

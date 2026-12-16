@@ -1,4 +1,5 @@
 """The agent's work on each run: read Telegram, send previews and reminders, post what's due."""
+import hashlib
 import re
 import time as _time
 import traceback
@@ -23,6 +24,14 @@ def buttons_pending(iid):
 
 def buttons_approved(iid):
     return kb([[("✅ Approved · tap to hold", f"ho|{iid}")]])
+
+
+def buttons_ask_hold(iid):
+    return kb([[("⏸ Yes, hold it", f"ho|{iid}"), ("▶️ No, keep it", f"keep|{iid}")]])
+
+
+def buttons_kept(iid):
+    return kb([[("▶️ Kept in its slot · tap to hold", f"ho|{iid}")]])
 
 
 def buttons_postnow(iid):
@@ -258,6 +267,13 @@ class Agent:
             self.state["approvals"].pop(arg, None)
             self._mark(arg, buttons_held(arg), message_id)
             return f"On hold: {it.label} {clock.fmt(it.when)}. It won't be posted."
+        if action == "keep" and arg in self.by_id:
+            it = self.by_id[arg]
+            self.state["asked"].setdefault(arg, {})["kept"] = now
+            if self.tg and message_id:
+                self.tg.set_buttons(message_id, buttons_kept(arg))
+            return (f"Kept: {it.label} {clock.fmt(it.when)}. " +
+                    ("It's approved." if self.approved(it) else "Approve its preview when you're happy."))
         if action == "old" and arg in self.by_id:
             return "Old version. Approve the newest preview of this item (further down)."
         if action == "pn" and arg in self.by_id:
@@ -328,6 +344,8 @@ class Agent:
     # ------------------------------------------------------------------ previews
     def preview(self, it, note=""):
         """Shows exactly what will be posted, with approve/hold buttons on the last message."""
+        if it.ask and not it.propose:      # abhay 16 Dec: a remade item asks him before it takes the slot
+            note += f"❓ <b>{esc(it.ask)}</b>\nApprove = yes, put it in this slot · Hold = no\n"
         h = note + self.header(it)
         files = [ROOT / f for f in it.media]
         if it.type == "story":
@@ -369,6 +387,7 @@ class Agent:
             if not self.needs_preview(it) or it.when < now - timedelta(minutes=GRACE_MIN):
                 continue
             soon = it.when <= now + timedelta(hours=force_hours or PREVIEW_AHEAD_HOURS)
+            soon = soon or bool(it.ask and not it.propose)    # an agent's question goes out at once, not at 8:30 PM
             tomorrow_after_digest = now >= digest_time and it.when < end_tomorrow
             if soon or tomorrow_after_digest:
                 # A new version of something already previewed (abhay 10 Dec: repeated previews looked like the same
@@ -388,6 +407,20 @@ class Agent:
                     self.alert(f"✏️ <b>Changed after you approved it:</b> {esc(it.title or it.id)}. "
                                "It is the same post (it goes out once): please approve the new version below.")
                 self.preview(it, note)
+
+    def send_asks(self):
+        """abhay 16 Dec: an agent never holds or drops something on its own. It sets propose: hold + ask: <why> on
+        the item, and this sends him one question with buttons; nothing changes until he taps."""
+        for it in self.items:
+            if it.propose != "hold" or self.done(it) or it.id in self.state["holds"]:
+                continue
+            key = hashlib.sha256((it.propose + "\0" + it.ask).encode()).hexdigest()[:12]
+            if (self.state["asked"].get(it.id) or {}).get("key") == key:
+                continue
+            mid = self.tg.send(f"🤔 <b>An agent wants to hold this.</b> Nothing changes until you tap.\n{self.header(it)}\n"
+                               f"\n<b>Why:</b> {esc(it.ask)}", buttons_ask_hold(it.id))
+            self.state["asked"][it.id] = {"key": key, "message_id": mid, "at": clock.now().isoformat(timespec="seconds")}
+            self.state.save(f"ask {it.id}")
 
     def send_digest(self, day=None, force=False):
         now = clock.now()
@@ -875,6 +908,7 @@ class Agent:
                 self.state.save(f"preflight {iid}")
         self.items = [i for i in self.items if i.id not in blocked]
         self.send_previews()
+        self.send_asks()
         self.send_digest()
         self.send_reminders()
         for it in self.due_items():

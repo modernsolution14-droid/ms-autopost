@@ -36,6 +36,8 @@ class Item:
     first_comment: str = None     # feed posts only: the page's own first comment, posted right after the post goes live
     ai_label: bool = False        # feed posts only: Instagram's "AI info" label. On by default for reels (our reels carry
                                   # AI voices); `ai_label: false` turns it off, `ai_label: true` adds it to an image/carousel
+    ask: str = None               # abhay 16 Dec: an agent's question shown on Telegram ("Remade with new voices: put it in this slot?")
+    propose: str = None           # "hold": an agent suggests holding it; abhay decides with buttons, nothing changes until he taps
 
     @property
     def is_video(self):
@@ -147,12 +149,18 @@ def load(path=SCHEDULE_FILE):
             raise ScheduleError(f"{iid}: ai_label must be true or false")
         elif ai_label and typ not in ("image", "carousel", "reel"):
             raise ScheduleError(f"{iid}: ai_label only works on a feed post (image, carousel, reel)")
+        ask = " ".join(str(raw.get("ask") or "").split()) or None
+        propose = str(raw.get("propose") or "").strip().lower() or None
+        if propose not in (None, "hold"):
+            raise ScheduleError(f"{iid}: propose can only be hold (an agent asks abhay before holding)")
+        if propose and not ask:
+            raise ScheduleError(f"{iid}: propose: hold needs an ask: line saying why")
         items.append(Item(
             id=iid, when=_parse_when(raw.get("when"), iid), type=typ, media=[str(m) for m in media],
             title=str(raw.get("title", "")).strip(), caption=(raw.get("caption") or "").strip(),
             cover=raw.get("cover"), collaborators=[str(c).lstrip("@") for c in raw.get("collaborators") or []],
             share_to_feed=bool(raw.get("share_to_feed", True)), youtube=yt, trial=trial,
-            first_comment=first_comment, ai_label=ai_label,
+            first_comment=first_comment, ai_label=ai_label, ask=ask, propose=propose,
         ))
     items.sort(key=lambda i: i.when)
     return items
