@@ -346,6 +346,8 @@ class Agent:
             if it.youtube:
                 extra += (f"\n\n<b>{'YouTube Short' if it.type == 'short' else 'Also on YouTube (Short)'}</b>\n{esc(it.youtube['title'])}"
                           + ("" if it.youtube["privacy"] == "public" else f" · {it.youtube['privacy']}"))
+            if it.first_comment:
+                extra += f"\n\n<b>First comment</b> (the page posts it right after)\n{esc(it.first_comment)}"
             if it.collaborators:
                 extra += "\nCollab invite: " + ", ".join("@" + esc(c) for c in it.collaborators)
             mid = self.tg.send(f"{h}\n\n<b>Caption</b>\n{esc(it.caption) or '(none)'}{extra}", buttons_pending(it.id))
@@ -639,8 +641,26 @@ class Agent:
         if self.ig.dropped:
             link += "\nNote: Instagram didn't accept " + ", ".join(sorted(set(self.ig.dropped))) + ", so it went out without it."
             self.ig.dropped.clear()
+        link += self.post_first_comment(it, media_id)
         lateness = f" ({late} min late)" if late >= 2 else ""
         self.alert(f"✅ <b>Live</b> at {clock.fmt_time(clock.now())}{lateness}\n{self.header(it)}{link}")
+
+    def post_first_comment(self, it, media_id):
+        """The page's own first comment (the owner question that starts the conversation). Tried once, right after
+        the post is live and recorded; a failure never touches the post itself."""
+        if not it.first_comment or not media_id:
+            return ""
+        rec = self.state["posted"].get(it.id) or {}
+        if rec.get("first_comment"):
+            return ""
+        try:
+            self.ig.comment(media_id, it.first_comment)
+        except IGError as e:
+            print(f"{it.id}: first comment failed: {e}")
+            return "\nFirst comment didn't post (Instagram said no). Add it by hand if you like."
+        rec["first_comment"] = True
+        self.state.save(f"first comment {it.id}")
+        return "\nFirst comment posted."
 
     def post_short(self, it):
         """A YouTube-only item: uploaded at its time once approved, exactly like the YouTube copy of a reel."""

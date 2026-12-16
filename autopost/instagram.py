@@ -199,6 +199,10 @@ class Instagram:
                           {"fields": "id,text,username,timestamp,hidden,replies{id,text,username,timestamp}",
                            "limit": 50}).get("data", [])
 
+    def comment(self, media_id, message):
+        """The page's own comment under its post. Sent once only, like a reply."""
+        return self._call("POST", f"{media_id}/comments", {"message": message}, tries=1)["id"]
+
     def reply_comment(self, comment_id, message):
         """A public reply under the comment. Sent once only: a lost answer is never re-sent blindly."""
         return self._call("POST", f"{comment_id}/replies", {"message": message}, tries=1)["id"]

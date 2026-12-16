@@ -632,6 +632,11 @@ ok(len(cig.replies) == 1 and any(k == "toast" and "Already replied" in t for k, 
 ctg2.tap("cd|1790000000000100|17900000000000001|"); cagent().read_telegram()
 ok(cig.deleted == ["1790000000000100"] and ctg2.buttons[1]["inline_keyboard"][0][0]["text"].startswith("1️⃣"),
    "undo removes our reply from Instagram and brings the reply buttons back")
+ok(ctg2.buttons[1]["inline_keyboard"][0][2]["callback_data"] == "cr|3|17900000000000001|" and cm.EPISODE[:30] in lead,
+   "every card has a third reply: the problem goes on the episode list (comment engine)")
+ctg2.tap("cr|3|17900000000000001|"); cagent().read_telegram()
+ok(cig.replies[-1][1] == cm.EPISODE, "tap Send reply 3: the episode reply is posted")
+ctg2.tap(f"cd|{cig.replies[-1][2]}|17900000000000001|"); cagent().read_telegram()
 
 ctg2.uid += 1
 ctg2.queue.append({"update_id": ctg2.uid, "message": {"text": "Ravi ji, aapko DM kiya hai 🙏", "chat": {"id": 42},
@@ -666,9 +671,45 @@ cagent().check_comments()
 ok(first_batch == 8 and len(ctg2.sent) - n == 11, "a burst of comments: 8 cards now, the other 3 on the next check, none twice")
 instagram.session = _old_session
 
+
+# ---- first comment (16 Dec): the page's own owner question under a new post, after it is live
+import tempfile as _tf
+from autopost import schedule as _sch
+_d = Path(_tf.mkdtemp()); _y = _d / "s.yaml"
+_y.write_text("posts:\n  - id: r1\n    when: 2026-12-20 13:30\n    type: reel\n    media: media/x.mp4\n    caption: hi\n"
+              "  - id: r2\n    when: 2026-12-20 13:30\n    type: reel\n    media: media/x.mp4\n    caption: hi\n"
+              "    first_comment: Aapke godown mein sabse zyada kya gayab hota hai?\n", encoding="utf-8")
+_a, _b = _sch.load(_y)
+ok(_a.first_comment is None and _b.first_comment.startswith("Aapke") and _a.content_hash() != _b.content_hash(),
+   "first_comment is read from the schedule and is part of what you approve")
+_y.write_text("posts:\n  - id: s1\n    when: 2026-12-20 13:30\n    type: story\n    media: media/x.jpg\n    first_comment: hi\n", encoding="utf-8")
+try:
+    _sch.load(_y); _bad = False
+except _sch.ScheduleError:
+    _bad = True
+ok(_bad, "a story can't carry a first comment")
+
+class _FCIG:
+    def __init__(self, fail=False): self.sent = []; self.fail = fail
+    def comment(self, media_id, message):
+        if self.fail: raise instagram.IGError("nope")
+        self.sent.append((media_id, message)); return "c1"
+_s12 = State({k: (v.copy() if isinstance(v, dict) else v) for k, v in state_mod.DEFAULT.items()})
+_s12["posted"]["r2"] = {"media_id": "m77"}
+_ig = _FCIG(); _ag = Agent(tg=FakeTG(), ig=_ig, items=[], state=_s12, base_url="https://x.github.io/ms-autopost/")
+with contextlib.redirect_stdout(io.StringIO()):
+    _note = _ag.post_first_comment(_b, "m77"); _again = _ag.post_first_comment(_b, "m77")
+ok(_ig.sent == [("m77", _b.first_comment)] and "posted" in _note and _again == "" and _s12["posted"]["r2"]["first_comment"],
+   "after publishing, the first comment goes up once and is remembered")
+_s12["posted"]["r2"] = {"media_id": "m77"}
+_ag.ig = _FCIG(fail=True)
+with contextlib.redirect_stdout(io.StringIO()):
+    _note = _ag.post_first_comment(_b, "m77")
+ok("didn't post" in _note and not _s12["posted"]["r2"].get("first_comment"), "a refused first comment is reported, never retried blindly")
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):
         print("-----", k); print(t[:900])
         if "Tomorrow" in t: break
 print(f"\nALL {checks} CHECKS PASSED · {len(ig_server.published)} publishes · {len(tg.sent)} Telegram messages")
+
