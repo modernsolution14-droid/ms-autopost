@@ -36,6 +36,15 @@ REPLIES = {
     "other": ["Shukriya 🙏",
               "Shukriya! Aap kaunsa business chalate hain? 🙏"],
 }
+# Third option on every card (16 Dec, comment engine "aapki problem, hamara agla episode"): the owner's problem
+# goes on the list for an episode. The brain counts problems across comments; the most-asked ones get made.
+EPISODE = "Bahut zaroori baat 🙏 Is problem pe hum ek episode bana rahe hain. Follow kar lijiye, aate hi dikh jaayega."
+
+
+def replies(kind):
+    return REPLIES.get(kind, REPLIES["other"]) + [EPISODE]
+
+
 LABELS = {"lead": "wants details", "question": "a question", "answer": "answered our question",
           "praise": "praise", "other": "comment"}
 
@@ -83,7 +92,7 @@ def buttons(target, own, done=None, reply_id=None):
     if len(f"cd|{reply_id or 'x' * 19}|{t}|{o}") > 64:   # Telegram keeps at most 64 bytes per button
         o = ""
     tail = f"{t}|{o}"
-    send = [("1️⃣ Send reply 1", f"cr|1|{tail}"), ("2️⃣ Send reply 2", f"cr|2|{tail}")]
+    send = [("1️⃣ Send reply 1", f"cr|1|{tail}"), ("2️⃣ Send reply 2", f"cr|2|{tail}"), ("3️⃣ Send reply 3", f"cr|3|{tail}")]
     if done == "replied":
         return kb([[("✅ Replied · tap to undo", f"cd|{reply_id}|{tail}")]])
     if done == "hidden":
@@ -192,10 +201,10 @@ class Desk:
         title = titles.get(m["id"]) or (m.get("caption") or "your post").strip().split("\n")[0][:60]
         link = f'<a href="{esc(m.get("permalink") or "")}">{esc(title)}</a>' if m.get("permalink") else esc(title)
         what = "New reply in a comment thread" if parent else "New comment"
-        r1, r2 = REPLIES[kind]
+        r1, r2, r3 = replies(kind)
         text = (f"💬 <b>{what}</b> ({LABELS[kind]}) on {link}\n"
                 f"<b>@{esc(c.get('username') or '?')}</b>: {esc((c.get('text') or '')[:600])}\n\n"
-                f"1️⃣ {esc(r1)}\n2️⃣ {esc(r2)}\n\n"
+                f"1️⃣ {esc(r1)}\n2️⃣ {esc(r2)}\n3️⃣ {esc(r3)}\n\n"
                 "Tap a reply to post it, or <b>reply to this message</b> with your own words and I'll post them.")
         try:
             self.a.tg.send(text, buttons(target, c["id"]))      # never printed: comments stay out of public logs
@@ -232,7 +241,10 @@ class Desk:
             rec = self.book.setdefault(fp(own), {"at": clock.now().isoformat(timespec="seconds"), "s": "new"})
             if rec.get("s") == "replied":
                 return "Already replied. To add more, reply to the card with your words."
-            text = REPLIES.get(rec.get("i") or "other", REPLIES["other"])[n - 1]
+            options = replies(rec.get("i") or "other")
+            if not 1 <= n <= len(options):
+                return "That reply doesn't exist any more."
+            text = options[n - 1]
             return self._post(target, own, text, message_id, rec)
         target, own = parts[0], parts[1] or parts[0]
         rec = self.book.setdefault(fp(own), {"at": clock.now().isoformat(timespec="seconds"), "s": "new"})
