@@ -1,6 +1,7 @@
 # Modern Solution · Instagram schedule
 # Times are India time (IST). Every item is previewed on Telegram and is posted only after you tap Approve.
 # Types: story (one .jpg or .mp4), image (one .jpg), carousel (2-10 files), reel (one .mp4 + optional cover .jpg)
+# Reels carry Instagram's "AI info" label by default (AI voices); add `ai_label: false` to a reel with no AI in it.
 # Claude edits this file; if anything changes after you approved it, you'll be asked to approve again.
 
 posts:
