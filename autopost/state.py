@@ -16,6 +16,7 @@ DEFAULT = {
     "paused": False,
     "approvals": {},      # id -> {"hash", "at"}
     "holds": {},          # id -> {"at"}
+    "asked": {},          # id -> {"key", "message_id", "at", "kept"}: an agent's hold question already sent
     "previewed": {},      # id -> {"hash", "message_id", "at"}
     "reminded": {},       # id -> hash
     "posted": {},         # id -> {"media_id", "permalink", "at", "late_min"}

@@ -706,6 +706,40 @@ _ag.ig = _FCIG(fail=True)
 with contextlib.redirect_stdout(io.StringIO()):
     _note = _ag.post_first_comment(_b, "m77")
 ok("didn't post" in _note and not _s12["posted"]["r2"].get("first_comment"), "a refused first comment is reported, never retried blindly")
+
+print("Agents ask abhay on Telegram: remakes and holds (16 Dec)")
+at(17, 9, 0)
+_y.write_text("posts:\n"
+              "  - id: q1\n    when: 2026-12-19 13:00\n    type: story\n    media: media/stories/thu17-pm-photo-button.jpg\n"
+              "    ask: \"Remade with new voices. Put it in this slot?\"\n"
+              "  - id: q2\n    when: 2026-12-19 21:30\n    type: story\n    media: media/stories/thu17-pm-photo-button.jpg\n"
+              "    propose: hold\n    ask: \"Old voice, fails the voice bar\"\n"
+              "  - id: q3\n    when: 2026-12-19 22:30\n    type: story\n    media: media/stories/thu17-pm-photo-button.jpg\n", encoding="utf-8")
+_q = _sch.load(_y)
+_s13 = State({k: (v.copy() if isinstance(v, dict) else v) for k, v in state_mod.DEFAULT.items()})
+_tg13 = FakeTG(); _ag13 = Agent(tg=_tg13, ig=None, items=_q, state=_s13, base_url="https://x.github.io/ms-autopost/")
+with contextlib.redirect_stdout(io.StringIO()):
+    _ag13.send_previews(); _ag13.send_asks()
+ok("q1" in _s13["previewed"] and "q3" not in _s13["previewed"] and any("Put it in this slot?" in x and "Approve = yes" in x for x in _tg13.texts()),
+   "a remade item (ask:) is previewed at once with the agent's question, not at 8:30 PM")
+ok("q2" in _s13["asked"] and "q2" not in _s13["holds"] and any("wants to hold" in x and "Old voice" in x for x in _tg13.texts()),
+   "propose: hold sends a question and holds nothing by itself")
+_n = len(_tg13.sent)
+with contextlib.redirect_stdout(io.StringIO()):
+    _ag13.send_asks()
+ok(len(_tg13.sent) == _n, "the hold question is asked once")
+with contextlib.redirect_stdout(io.StringIO()):
+    _r = _ag13.apply("keep", "q2", _s13["asked"]["q2"]["message_id"])
+ok("Kept" in _r and "q2" not in _s13["holds"] and _s13["asked"]["q2"].get("kept"), "No, keep it: the item stays in its slot")
+with contextlib.redirect_stdout(io.StringIO()):
+    _r = _ag13.apply("ho", "q2", _s13["asked"]["q2"]["message_id"])
+ok("q2" in _s13["holds"], "Yes, hold it: held only on abhay's tap")
+_y.write_text("posts:\n  - id: q4\n    when: 2026-12-19 13:00\n    type: story\n    media: media/x.jpg\n    propose: hold\n", encoding="utf-8")
+try:
+    _sch.load(_y); _bad = False
+except _sch.ScheduleError:
+    _bad = True
+ok(_bad, "propose: hold without a reason (ask:) is refused")
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):
