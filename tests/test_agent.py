@@ -36,7 +36,7 @@ class Resp:
 class FakeIG:
     def __init__(self):
         self.n = 0; self.containers = {}; self.published = []; self.calls = []
-        self.fail_publish_once = False; self.video_polls = 2; self.reject_share = False
+        self.fail_publish_once = False; self.video_polls = 2; self.reject_share = False; self.reject_ai = False
     def request(self, method, url, params=None, data=None, timeout=None):
         p = params or data or {}
         path = re.match(r"https://graph\.\w+\.com/(?:v[\d.]+/)?(.*)", url).group(1)
@@ -47,6 +47,8 @@ class FakeIG:
         if path.endswith("/media") and method == "POST":
             if self.reject_share and "share_to_feed" in p:
                 return Resp({"error": {"message": "(#100) Unsupported parameter: share_to_feed", "code": 100}}, 400)
+            if self.reject_ai and "is_ai_generated" in p:
+                return Resp({"error": {"message": "(#100) Invalid parameter", "code": 100}}, 400)
             self.n += 1; cid = f"c{self.n}"
             video = "video_url" in p
             self.containers[cid] = {"p": p, "polls": self.video_polls if video else 0}
@@ -219,6 +221,32 @@ try:
     _sch.load(_tmp / "schedule.yaml"); ok(False, "story trial refused")
 except _sch.ScheduleError:
     ok(True, "only reels can be trial reels")
+
+print("AI label (Instagram 'AI info')")
+cid = Instagram("TOKEN", "178414").create_video("https://x/a.mp4", "REELS", caption="c", ai_label=True)
+ok(ig_server.containers[cid]["p"].get("is_ai_generated") == "true", "AI-labelled reel sends is_ai_generated=true")
+cid = Instagram("TOKEN", "178414").create_video("https://x/a.mp4", "STORIES")
+ok("is_ai_generated" not in ig_server.containers[cid]["p"], "no label unless asked")
+ig_server.reject_ai = True; _ig = Instagram("TOKEN", "178414")
+cid = _ig.create_video("https://x/a.mp4", "REELS", caption="c", ai_label=True)
+ok("is_ai_generated" not in ig_server.containers[cid]["p"] and _ig.dropped == ["is_ai_generated"],
+   "Instagram refusing the label never blocks the reel: retried without it and noted")
+ig_server.reject_ai = False
+(_tmp / "schedule.yaml").write_text(_y.safe_dump({"posts": [
+    {"id": "a1", "when": "2026-12-20 19:00", "type": "reel", "media": "media/reels/order-group-story.mp4", "caption": "c"},
+    {"id": "a2", "when": "2026-12-20 19:05", "type": "reel", "media": "media/reels/order-group-story.mp4", "caption": "c", "ai_label": False},
+    {"id": "a3", "when": "2026-12-20 19:10", "type": "image", "media": "media/stories/story-live.jpg", "caption": "c"}]}))
+_its = {i.id: i for i in _sch.load(_tmp / "schedule.yaml")}
+ok(_its["a1"].ai_label and not _its["a2"].ai_label and not _its["a3"].ai_label, "reels carry the AI label by default; ai_label: false turns it off")
+_h = _its["a1"].content_hash(); _its["a1"].ai_label = True
+ok(_its["a1"].content_hash() == _h, "default label keeps existing approvals")
+_its["a2"].when = _its["a1"].when; _its["a2"].id = "a1"
+ok(_its["a1"].content_hash() != _its["a2"].content_hash(), "turning the label off needs a fresh approval")
+(_tmp / "schedule.yaml").write_text(_y.safe_dump({"posts": [{"id": "a4", "when": "2026-12-20 19:00", "type": "story", "media": "media/stories/story-live.jpg", "ai_label": True}]}))
+try:
+    _sch.load(_tmp / "schedule.yaml"); ok(False, "story label refused")
+except _sch.ScheduleError:
+    ok(True, "ai_label only on feed posts")
 
 print("Other chats are ignored")
 tg.tap("ap|fri-dashboard-reel", chat="999"); run(10, 20, 4)

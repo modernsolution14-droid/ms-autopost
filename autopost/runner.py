@@ -85,7 +85,8 @@ class Agent:
         trial = ("\n🧪 <b>Trial reel</b>: shown to non-followers only"
                  + (", moves to your followers by itself if it does well" if it.trial == "SS_PERFORMANCE" else
                     ", you decide in the app if followers see it")) if it.trial else ""
-        return f"<b>{esc(clock.fmt(it.when))}</b> · {it.label}\n{esc(it.title or it.id)}{trial}"
+        ai = "\n🤖 AI label: on" if it.ai_label else ""
+        return f"<b>{esc(clock.fmt(it.when))}</b> · {it.label}\n{esc(it.title or it.id)}{trial}{ai}"
 
     def alert(self, text, buttons=None):
         print("TELEGRAM:", text.replace("\n", " | "))
@@ -455,11 +456,12 @@ class Agent:
             u = self.url(it.media[0])
             cid = ig.create_video(u, "STORIES") if it.is_video else ig.create_image(u, story=True)
         elif it.type == "image":
-            cid = ig.create_image(self.url(it.media[0]), caption=cap)
+            cid = ig.create_image(self.url(it.media[0]), caption=cap, ai_label=it.ai_label)
         elif it.type == "reel":
             cid = ig.create_video(self.url(it.media[0]), "REELS", caption=cap,
                                   cover_url=self.url(it.cover) if it.cover else None,
-                                  share_to_feed=it.share_to_feed, collaborators=it.collaborators, trial=it.trial)
+                                  share_to_feed=it.share_to_feed, collaborators=it.collaborators, trial=it.trial,
+                                  ai_label=it.ai_label)
         else:
             children = []
             for m in it.media:
@@ -468,7 +470,7 @@ class Agent:
                 else:
                     c = ig.create_image(self.url(m), carousel_item=True); ig.wait_ready(c, 180)
                 children.append(c)
-            cid = ig.create_carousel(children, caption=cap, collaborators=it.collaborators)
+            cid = ig.create_carousel(children, caption=cap, collaborators=it.collaborators, ai_label=it.ai_label)
         ig.wait_ready(cid, 900 if it.is_video else 180)
         return cid
 
@@ -634,6 +636,8 @@ class Agent:
         late = max(0, int((clock.now() - it.when).total_seconds() // 60))
         self.state["posted"][it.id] = {"media_id": media_id, "permalink": info.get("permalink"),
                                        "at": clock.now().isoformat(timespec="seconds"), "late_min": late}
+        if it.ai_label:                      # for the 7-day reach check: was the label really on this post?
+            self.state["posted"][it.id]["ai_label"] = "is_ai_generated" not in self.ig.dropped
         self.state["failed"].pop(it.id, None)
         self.state["publishing"].pop(it.id, None)
         self.state.save(f"posted {it.id}")

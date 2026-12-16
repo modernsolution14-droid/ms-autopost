@@ -38,6 +38,8 @@ class Instagram:
             return self._call("POST", f"{self.user_id}/media", params)["id"]
         except IGError as e:
             bad = [k for k in optional if k in params and k in str(e).lower()]
+            if not bad and e.code == 100 and "is_ai_generated" in optional and "is_ai_generated" in params:
+                bad = ["is_ai_generated"]    # newest field: a vague "invalid parameter" must never block the post
             if e.transient or not bad:
                 raise
             for k in bad:
@@ -110,15 +112,16 @@ class Instagram:
         return self._call("GET", f"{IG_HOST}/refresh_access_token", {"grant_type": "ig_refresh_token"})
 
     # ---- containers ----
-    def create_image(self, url, caption=None, story=False, carousel_item=False):
+    def create_image(self, url, caption=None, story=False, carousel_item=False, ai_label=False):
         p = {"image_url": url}
         if story: p["media_type"] = "STORIES"
         if carousel_item: p["is_carousel_item"] = "true"
         if caption: p["caption"] = caption
-        return self._create(p)
+        if ai_label: p["is_ai_generated"] = "true"
+        return self._create(p, ("is_ai_generated",))
 
     def create_video(self, url, media_type, caption=None, cover_url=None, share_to_feed=True,
-                     collaborators=None, carousel_item=False, trial=None):
+                     collaborators=None, carousel_item=False, trial=None, ai_label=False):
         p = {"video_url": url, "media_type": media_type}
         if carousel_item: p["is_carousel_item"] = "true"
         if caption: p["caption"] = caption
@@ -127,13 +130,16 @@ class Instagram:
         if collaborators: p["collaborators"] = ",".join(collaborators)
         if trial:   # never optional: if Instagram refuses it, fail rather than post to followers as a normal reel
             p["trial_params"] = json.dumps({"graduation_strategy": trial})
-        return self._create(p, ("share_to_feed", "collaborators", "cover_url"))
+        if ai_label:  # Instagram's "AI info" label (Meta, 2 Dec 2026: unlabeled realistic AI audio isn't recommended)
+            p["is_ai_generated"] = "true"
+        return self._create(p, ("share_to_feed", "collaborators", "cover_url", "is_ai_generated"))
 
-    def create_carousel(self, children, caption=None, collaborators=None):
+    def create_carousel(self, children, caption=None, collaborators=None, ai_label=False):
         p = {"media_type": "CAROUSEL", "children": ",".join(children)}
         if caption: p["caption"] = caption
         if collaborators: p["collaborators"] = ",".join(collaborators)
-        return self._create(p, ("collaborators",))
+        if ai_label: p["is_ai_generated"] = "true"
+        return self._create(p, ("collaborators", "is_ai_generated"))
 
     def wait_ready(self, container_id, timeout=600):
         """Polls until Instagram has fetched and processed the file."""
