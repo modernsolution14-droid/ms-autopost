@@ -1588,6 +1588,11 @@
    "url": "https://youtube.com/shorts/tRj1zpcnAMM",
    "video_id": "tRj1zpcnAMM"
   },
+  "thu-seekho-aaj-ka-rate": {
+   "at": "2026-12-17T21:32:19+05:30",
+   "url": "https://youtube.com/shorts/hD3AWsj4Pf8",
+   "video_id": "hD3AWsj4Pf8"
+  },
   "tue-dd-ep5-40-nal-kahan-gaye": {
    "at": "2026-12-15T22:32:13+05:30",
    "url": "https://youtube.com/shorts/dnx6t31gxkA",
@@ -1609,9 +1614,5 @@
    "video_id": "VhoLiWrBcCs"
   }
  },
- "yt_uploading": {
-  "thu-seekho-aaj-ka-rate": {
-   "at": "2026-12-17T21:32:16+05:30"
-  }
- }
+ "yt_uploading": {}
 }
