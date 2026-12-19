@@ -653,6 +653,13 @@
    "media_id": "18128345902933450",
    "permalink": "https://www.instagram.com/reel/Dg2nWQrsthd/"
   },
+  "sat-seekho-credit-note-kahan": {
+   "ai_label": true,
+   "at": "2026-12-19T21:31:09+05:30",
+   "late_min": 1,
+   "media_id": "18150533029597304",
+   "permalink": "https://www.instagram.com/reel/DhItRzyCo3I/"
+  },
   "sat-seekho-mangalwar-khaali": {
    "at": "2026-12-12T20:30:14+05:30",
    "late_min": 0,
@@ -1479,12 +1486,7 @@
    "message_id": 380
   }
  },
- "publishing": {
-  "sat-seekho-credit-note-kahan": {
-   "at": "2026-12-19T21:30:54+05:30",
-   "container": "18111222962041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "fri-seekho-sunday-ki-line": "22d773d3313138d1",
   "fri-seekho-sunday-ki-line-teaser-story": "04e8c8f2361324de",
