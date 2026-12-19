@@ -1149,6 +1149,47 @@ posts:
     title: "Night story: Raat ka sawaal, Sunday ko phone pe kya dekhna chahenge? (reply)"
     media: media/stories/sat19-night-sunday.jpg
 
+  - id: sat-seekho-credit-note-kahan
+    when: 2026-12-19 21:30
+    type: reel
+    title: "Reel · Seekho #8: Credit note kahan? (53 s)"
+    media: media/reels/2026-12-19-seekho-credit-note-kahan.mp4
+    cover: media/covers/2026-12-19-seekho-credit-note-kahan-cover.jpg
+    caption: |
+      Aapka credit note kitne din mein banta hai? A) usi din B) ek hafta C) mahina. Comment karo.
+
+      Stock return ho jaata hai, par parchi salesman ki jeb mein reh jaati hai aur retailer hafton wait karta hai. Teen ilaaj:
+      1. Bina phone ke: return parchi do copy, ek retailer ke paas
+      2. Phone se: maal ki photo usi din retailer ko (par photo se credit note nahi banta)
+      3. System: salesman return scan kare, credit note usi waqt retailer ke WhatsApp pe, agle bill mein adjust
+
+      Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Follow karo, kal: 12 dabbe jame kyun?
+
+      #seekho #distributor #fmcgdistributor #electricaldistributor #salesreturn
+    youtube:
+      title: "Seekho #8: Credit note kahan?"
+      description: |
+        Aapka credit note kitne din mein banta hai? A) usi din B) ek hafta C) mahina. Comment karo.
+
+        Stock return ho jaata hai, par parchi salesman ki jeb mein reh jaati hai aur retailer hafton wait karta hai. Teen ilaaj:
+        1. Bina phone ke: return parchi do copy, ek retailer ke paas
+        2. Phone se: maal ki photo usi din retailer ko (par photo se credit note nahi banta)
+        3. System: salesman return scan kare, credit note usi waqt retailer ke WhatsApp pe, agle bill mein adjust
+
+        Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Follow karo, kal: 12 dabbe jame kyun?
+
+        #seekho #distributor #fmcgdistributor #electricaldistributor #salesreturn
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "electrical"]
+    first_comment: "Aapke yahan return ka hisaab kaun rakhta hai? Jaise: salesman, ya counter pe munshi"
+
+  - id: sat-seekho-credit-note-kahan-teaser-story
+    when: 2026-12-19 21:32
+    type: story
+    title: "Video story: Seekho #8 teaser (7 s)"
+    media: media/stories/2026-12-19-seekho-credit-note-kahan-teaser.mp4
+
 
   # ───────────── Sun 20 Dec · stories ─────────────
   - id: sun20-am-tip-hisaab
