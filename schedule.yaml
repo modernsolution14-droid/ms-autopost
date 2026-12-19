@@ -1098,6 +1098,51 @@ posts:
     title: "Afternoon story: Manufacturer ho?, Dealer ka order group mein kho jaata hai? (reply)"
     media: media/stories/sat19-pm-manufacturer.jpg
 
+  - id: sat-dd-ep7-aadha-coil
+    when: 2026-12-19 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 7: Aadha coil (60 s)"
+    media: media/reels/2026-12-19-dd-ep7-aadha-coil.mp4
+    cover: media/covers/2026-12-19-dd-ep7-aadha-coil-cover.jpg
+    caption: |
+      Aapke dealers ke paas kitne aadhe coil pade hain? A) 5 se kam B) 20 tak C) pata nahi. Comment karo.
+
+      Kata hua coil, meter kisi ko nahi pata. Electrician site pe phansta hai, dealer ka paisa dead stock mein.
+      Humara tareeka:
+      → har coil pe meter wala QR, kaatne pe scan karke meter likho
+      → electrician lene se pehle scan kare, bacha meter pakka
+      → har hafte factory ko list: kis dukaan pe kitne aadhe coil, purane pehle becho ya wapas mangao
+
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo, kal: godown mein 60 bundle kam.
+
+      #dukaandiaries #wireandcable #electricalwires #cablemanufacturer #electrician
+    youtube:
+      title: "Dukaan Diaries Ep 7: Aadha coil"
+      description: |
+        Aapke dealers ke paas kitne aadhe coil pade hain? A) 5 se kam B) 20 tak C) pata nahi. Comment karo.
+
+        Kata hua coil, meter kisi ko nahi pata. Electrician site pe phansta hai, dealer ka paisa dead stock mein.
+        Humara tareeka:
+        → har coil pe meter wala QR, kaatne pe scan karke meter likho
+        → electrician lene se pehle scan kare, bacha meter pakka
+        → har hafte factory ko list: kis dukaan pe kitne aadhe coil, purane pehle becho ya wapas mangao
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo, kal: godown mein 60 bundle kam.
+
+        #dukaandiaries #wireandcable #electricalwires #cablemanufacturer #electrician
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "wire & cable manufacturer (dealer network)"]
+    first_comment: "Aapke dealers ke paas aadhe coil ka kya hota hai? Jaise: wapas aata hai, ya wahin pada rehta hai"
+
+  - id: sat-dd-ep7-aadha-coil-teaser-story
+    when: 2026-12-19 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 7 teaser (7 s)"
+    media: media/stories/2026-12-19-dd-ep7-aadha-coil-teaser.mp4
+
   - id: sat19-night-sunday
     when: 2026-12-19 21:30
     type: story
