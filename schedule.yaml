@@ -1255,6 +1255,47 @@ posts:
     title: "Night story: Raat ka sawaal, Agle hafte kis problem ki reel dekhna chahenge? (reply)"
     media: media/stories/sun20-night-next-reel.jpg
 
+  - id: sun-seekho-12-dabbe-jame
+    when: 2026-12-20 21:30
+    type: reel
+    title: "Reel · Seekho #9: 12 dabbe jame (56 s)"
+    media: media/reels/2026-12-20-seekho-12-dabbe-jame.mp4
+    cover: media/covers/2026-12-20-seekho-12-dabbe-jame-cover.jpg
+    caption: |
+      Aapke rack mein sabse purana dabba kitne mahine ka hai? A) 3 B) 6 C) pata nahi. Comment karo.
+
+      Paint ka stock jamta hai kyunki naya maal aage rakha jaata hai aur purana peeche pada rehta hai. Teen ilaaj:
+      1. Bina phone ke: har dabbe pe marker se mahina, purana aage
+      2. Phone se: sheet mein batch aur mahina, har hafte dekho (par roz kholna padega)
+      3. System: har batch pe QR, dispatch scan pe sabse purana pehle, galat batch pe turant 'ruko'
+
+      Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Follow karo.
+
+      #seekho #paintdealer #paintshop #hardwarestore #inventorymanagement
+    youtube:
+      title: "Seekho #9: 12 dabbe jame"
+      description: |
+        Aapke rack mein sabse purana dabba kitne mahine ka hai? A) 3 B) 6 C) pata nahi. Comment karo.
+
+        Paint ka stock jamta hai kyunki naya maal aage rakha jaata hai aur purana peeche pada rehta hai. Teen ilaaj:
+        1. Bina phone ke: har dabbe pe marker se mahina, purana aage
+        2. Phone se: sheet mein batch aur mahina, har hafte dekho (par roz kholna padega)
+        3. System: har batch pe QR, dispatch scan pe sabse purana pehle, galat batch pe turant 'ruko'
+
+        Seekho: ek problem, teen ilaaj. Har ilaaj ke liye system nahi chahiye. Follow karo.
+
+        #seekho #paintdealer #paintshop #hardwarestore #inventorymanagement
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "paint dealer"]
+    first_comment: "Aapke rack mein purana maal kahan rehta hai? Jaise: peeche, ya sabse upar"
+
+  - id: sun-seekho-12-dabbe-jame-teaser-story
+    when: 2026-12-20 21:32
+    type: story
+    title: "Video story: Seekho #9 teaser (7 s)"
+    media: media/stories/2026-12-20-seekho-12-dabbe-jame-teaser.mp4
+
   # ───────────── YouTube-only Shorts (abhay 12 Dec: reels already on Instagram go to YouTube too) ─────────────
   - id: sat-yt-seekho-sunday-ki-line
     when: 2026-12-12 12:30
