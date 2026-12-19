@@ -1735,6 +1735,11 @@
    "url": "https://youtube.com/shorts/pcz-4Oc1wJY",
    "video_id": "pcz-4Oc1wJY"
   },
+  "sat-seekho-credit-note-kahan": {
+   "at": "2026-12-19T21:32:17+05:30",
+   "url": "https://youtube.com/shorts/i9h7VeG5ge0",
+   "video_id": "i9h7VeG5ge0"
+  },
   "sat-seekho-mangalwar-khaali": {
    "at": "2026-12-12T20:32:17+05:30",
    "url": "https://youtube.com/shorts/TjreTW6Zndw",
@@ -1821,9 +1826,5 @@
    "video_id": "VhoLiWrBcCs"
   }
  },
- "yt_uploading": {
-  "sat-seekho-credit-note-kahan": {
-   "at": "2026-12-19T21:32:14+05:30"
-  }
- }
+ "yt_uploading": {}
 }
