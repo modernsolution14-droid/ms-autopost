@@ -1204,6 +1204,51 @@ posts:
     title: "Afternoon story: Free check, Ek kaam batayiye. Hum free mein check karenge. (reply)"
     media: media/stories/sun20-pm-free-check.jpg
 
+  - id: sun-dd-ep8-60-bundle-kahan
+    when: 2026-12-20 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 8: 60 bundle kahan? (59 s)"
+    media: media/reels/2026-12-20-dd-ep8-60-bundle-kahan.mp4
+    cover: media/covers/2026-12-20-dd-ep8-60-bundle-kahan-cover.jpg
+    caption: |
+      Aapke register aur godown mein kitna farak hai? A) kabhi nahi B) thoda C) pata nahi. Comment karo.
+
+      Mahine ke end ki stock ginti mein pata chalta hai ki maal kam hai, aur shak loader pe jaata hai.
+      Humara tareeka:
+      → har bundle pe QR tag, gate pe aate aur jaate scan
+      → kaanta parchi ki photo usi truck ke saath
+      → shaam ko register vs scan, gap usi din; bina scan maal nikla to turant alert
+
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+      Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo.
+
+      #dukaandiaries #steelbusiness #ironsteel #tmtbars #inventorymanagement
+    youtube:
+      title: "Dukaan Diaries Ep 8: 60 bundle kahan?"
+      description: |
+        Aapke register aur godown mein kitna farak hai? A) kabhi nahi B) thoda C) pata nahi. Comment karo.
+
+        Mahine ke end ki stock ginti mein pata chalta hai ki maal kam hai, aur shak loader pe jaata hai.
+        Humara tareeka:
+        → har bundle pe QR tag, gate pe aate aur jaate scan
+        → kaanta parchi ki photo usi truck ke saath
+        → shaam ko register vs scan, gap usi din; bina scan maal nikla to turant alert
+
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+        Dukaan Diaries: har episode ek business, ek problem, ek naya tareeka. Follow karo.
+
+        #dukaandiaries #steelbusiness #ironsteel #tmtbars #inventorymanagement
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "iron & steel stockist"]
+    first_comment: "Aapke godown mein ginti kab hoti hai? Jaise: roz shaam, ya mahine ke end mein"
+
+  - id: sun-dd-ep8-60-bundle-kahan-teaser-story
+    when: 2026-12-20 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 8 teaser (7 s)"
+    media: media/stories/2026-12-20-dd-ep8-60-bundle-kahan-teaser.mp4
+
   - id: sun20-night-next-reel
     when: 2026-12-20 21:30
     type: story
