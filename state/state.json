@@ -1646,6 +1646,11 @@
    "url": "https://youtube.com/shorts/zFFhw9QeqDQ",
    "video_id": "zFFhw9QeqDQ"
   },
+  "sat-dd-ep7-aadha-coil": {
+   "at": "2026-12-19T13:32:15+05:30",
+   "url": "https://youtube.com/shorts/1Fg-zsnuyIo",
+   "video_id": "1Fg-zsnuyIo"
+  },
   "sat-flex-rate-kya-hai": {
    "at": "2026-12-12T21:30:16+05:30",
    "url": "https://youtube.com/shorts/wn9WCcFS80I",
@@ -1747,9 +1752,5 @@
    "video_id": "VhoLiWrBcCs"
   }
  },
- "yt_uploading": {
-  "sat-dd-ep7-aadha-coil": {
-   "at": "2026-12-19T13:32:12+05:30"
-  }
- }
+ "yt_uploading": {}
 }
