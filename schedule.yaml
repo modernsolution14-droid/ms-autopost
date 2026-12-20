@@ -1547,3 +1547,51 @@ posts:
     type: story
     title: "Video story: Seekho #10 teaser (7 s)"
     media: media/stories/2026-12-21-seekho-demo-piece-kiske-paas-teaser.mp4
+
+  # ───────────── Tue 22 Dec · reels ─────────────
+  - id: tue-dd-ep9-season-khatam-udhaar
+    when: 2026-12-22 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 9: Season khatam, udhaar shuru (Part 2) (42 s)"
+    media: media/reels/2026-12-22-dd-ep9-season-khatam-udhaar.mp4
+    cover: media/covers/2026-12-22-dd-ep9-season-khatam-udhaar-cover.jpg
+    caption: |
+      Aapki market mein sabse zyada udhaar kaunsi party rakhti hai? Comment karo: sabse zyada aaya jawab = agla episode.
+
+      23 party ka udhaar, aur Goyal ji ne ek bhi phone nahi kiya. Paisa naye order ke saath aaya.
+      Humara tareeka:
+      → party WhatsApp pe naya order bhejti hai
+      → bot order note karta hai, saath mein purana bill + UPI button
+      → maal tab niklta hai jab purana aadha clear ho, ya owner khud haan kahe
+
+      Dukaan Diaries · Hisaab ka season, Ep 1 Part 2. Har hafte ek party, ek hisaab. Follow karo.
+      Ye reel us dost ko bhejo jiska udhaar season ke baad atka hai.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #textilebusiness #udhaar #kapdawholesale #paymentreminder #modernsolution
+    youtube:
+      title: "Dukaan Diaries Ep 9: Season khatam, udhaar shuru (Part 2)"
+      description: |
+        Aapki market mein sabse zyada udhaar kaunsi party rakhti hai? Comment karo: sabse zyada aaya jawab = agla episode.
+
+        23 party ka udhaar, aur Goyal ji ne ek bhi phone nahi kiya. Paisa naye order ke saath aaya.
+        Humara tareeka:
+        → party WhatsApp pe naya order bhejti hai
+        → bot order note karta hai, saath mein purana bill + UPI button
+        → maal tab niklta hai jab purana aadha clear ho, ya owner khud haan kahe
+
+        Dukaan Diaries · Hisaab ka season, Ep 1 Part 2. Har hafte ek party, ek hisaab. Follow karo.
+        Ye reel us dost ko bhejo jiska udhaar season ke baad atka hai.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #textilebusiness #udhaar #kapdawholesale #paymentreminder #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "textile"]
+    first_comment: "Aapki market mein udhaar ki sabse mushkil party kaunsi hai? Jaise: 'kal pakka' wali, ya 'bill mila nahi' wali"
+
+  - id: tue-dd-ep9-season-khatam-udhaar-teaser-story
+    when: 2026-12-22 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 9 teaser (7 s)"
+    media: media/stories/2026-12-22-dd-ep9-season-khatam-udhaar-teaser.mp4
