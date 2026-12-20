@@ -1595,3 +1595,46 @@ posts:
     type: story
     title: "Video story: Dukaan Diaries ep 9 teaser (7 s)"
     media: media/stories/2026-12-22-dd-ep9-season-khatam-udhaar-teaser.mp4
+
+  - id: tue-seekho-3-baje-daana-khatam
+    when: 2026-12-22 21:30
+    type: reel
+    title: "Reel · Seekho #11: 3 baje daana khatam (49 s)"
+    media: media/reels/2026-12-22-seekho-3-baje-daana-khatam.mp4
+    cover: media/covers/2026-12-22-seekho-3-baje-daana-khatam-cover.jpg
+    caption: |
+      Aapki factory mein sabse pehle kya khatam hota hai? Comment karo: sabse zyada aaya jawab = agla episode.
+
+      Daana khatam hone ki khabar machine rukne ke baad aati hai, aur 20 log poori dihaadi pe khaali. Teen ilaaj:
+      1. Bina phone ke: aakhri 5 bori pe laal patti, dikhte hi order
+      2. Phone se: har shaam supervisor bachi bori ginke WhatsApp kare
+      3. System: har bori scan hoke nikle, 2 din ka daana bacha toh aapko aur supplier ko message
+
+      Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj doosra. Ek machine hai toh laal patti kaafi hai. Follow karo.
+      Ye reel apne store incharge ko bhejo.
+
+      #plasticmoulding #injectionmoulding #factoryowner #manufacturing #modernsolution
+    youtube:
+      title: "Seekho #11: 3 baje daana khatam"
+      description: |
+        Aapki factory mein sabse pehle kya khatam hota hai? Comment karo: sabse zyada aaya jawab = agla episode.
+
+        Daana khatam hone ki khabar machine rukne ke baad aati hai, aur 20 log poori dihaadi pe khaali. Teen ilaaj:
+        1. Bina phone ke: aakhri 5 bori pe laal patti, dikhte hi order
+        2. Phone se: har shaam supervisor bachi bori ginke WhatsApp kare
+        3. System: har bori scan hoke nikle, 2 din ka daana bacha toh aapko aur supplier ko message
+
+        Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj doosra. Ek machine hai toh laal patti kaafi hai. Follow karo.
+        Ye reel apne store incharge ko bhejo.
+
+        #plasticmoulding #injectionmoulding #factoryowner #manufacturing #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "plastic moulding unit"]
+    first_comment: "Aapki factory mein sabse pehle kya khatam hota hai? Jaise: daana, ya packing ka carton"
+
+  - id: tue-seekho-3-baje-daana-khatam-teaser-story
+    when: 2026-12-22 21:32
+    type: story
+    title: "Video story: Seekho #11 teaser (7 s)"
+    media: media/stories/2026-12-22-seekho-3-baje-daana-khatam-teaser.mp4
