@@ -1504,3 +1504,46 @@ posts:
     type: story
     title: "Video story: Dukaan Diaries ep 9 teaser (7 s)"
     media: media/stories/2026-12-21-dd-ep9-season-khatam-udhaar-teaser.mp4
+
+  - id: mon-seekho-demo-piece-kiske-paas
+    when: 2026-12-21 21:30
+    type: reel
+    title: "Reel · Seekho #10: Demo piece kiske paas? (49 s)"
+    media: media/reels/2026-12-21-seekho-demo-piece-kiske-paas.mp4
+    cover: media/covers/2026-12-21-seekho-demo-piece-kiske-paas-cover.jpg
+    caption: |
+      Aapke demo piece abhi kiske paas hain? A) pata hai B) andaaza hai C) pata nahi. Comment karo.
+
+      Demo laptop dealer ke showroom gaya, register mein bas 'diya' likha hai. 3 mahine baad koi nahi jaanta kahan hai. Teen ilaaj:
+      1. Bina phone ke: demo ka alag register, dealer ka sign, lautane ki tareekh
+      2. Phone se: dete waqt photo, usi tareekh pe dealer ko WhatsApp
+      3. System: har demo pe QR, scan karke do, 30 din pe dealer ko apne aap yaad
+
+      Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj pehla. 5 demo hain toh register kaafi hai. Follow karo, kal: 3 baje daana khatam?
+      Ye reel apne sales manager ko bhejo.
+
+      #distributor #computerhardware #electronicsbusiness #stockmanagement #modernsolution
+    youtube:
+      title: "Seekho #10: Demo piece kiske paas?"
+      description: |
+        Aapke demo piece abhi kiske paas hain? A) pata hai B) andaaza hai C) pata nahi. Comment karo.
+
+        Demo laptop dealer ke showroom gaya, register mein bas 'diya' likha hai. 3 mahine baad koi nahi jaanta kahan hai. Teen ilaaj:
+        1. Bina phone ke: demo ka alag register, dealer ka sign, lautane ki tareekh
+        2. Phone se: dete waqt photo, usi tareekh pe dealer ko WhatsApp
+        3. System: har demo pe QR, scan karke do, 30 din pe dealer ko apne aap yaad
+
+        Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj pehla. 5 demo hain toh register kaafi hai. Follow karo, kal: 3 baje daana khatam?
+        Ye reel apne sales manager ko bhejo.
+
+        #distributor #computerhardware #electronicsbusiness #stockmanagement #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "computer & electronics hardware distributor"]
+    first_comment: "Aapke demo ya sample piece abhi kiske paas hain? Jaise: dealer ke showroom mein, ya salesman ke ghar"
+
+  - id: mon-seekho-demo-piece-kiske-paas-teaser-story
+    when: 2026-12-21 21:32
+    type: story
+    title: "Video story: Seekho #10 teaser (7 s)"
+    media: media/stories/2026-12-21-seekho-demo-piece-kiske-paas-teaser.mp4
