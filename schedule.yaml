@@ -1456,3 +1456,51 @@ posts:
 
         Instagram: @modernsolution.in
       tags: ["Modern Solution", "business automation", "small business India", "WhatsApp automation", "transport", "logistics"]
+
+  # ───────────── Mon 21 Dec · reels ─────────────
+  - id: mon-dd-ep9-season-khatam-udhaar
+    when: 2026-12-21 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 9: Season khatam, udhaar shuru (Part 1) (39 s)"
+    media: media/reels/2026-12-21-dd-ep9-season-khatam-udhaar.mp4
+    cover: media/covers/2026-12-21-dd-ep9-season-khatam-udhaar-cover.jpg
+    caption: |
+      Season ke baad aapka kitna udhaar atka hai? A) 1 lakh tak B) 5 lakh tak C) ginti nahi ki. Comment karo.
+
+      Shaadi ka season gaya, bahi mein 23 naam laal. Roz phone karo toh party naraz, na karo toh paisa gaya.
+      Humara tareeka (poora Part 2 mein, kal 1:30 PM):
+      → ek bhi reminder call nahi
+      → us pal ka intezaar jab party khud message karti hai
+      → 23 mein se 9 ne khud paisa bheja
+
+      Dukaan Diaries · Hisaab ka season: har hafte ek party, ek hisaab. Follow karo taaki Part 2 na chhoote.
+      Ye reel apne munshi ji ko bhejo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #textilebusiness #udhaar #kapdawholesale #wholesalebusiness #modernsolution
+    youtube:
+      title: "Dukaan Diaries Ep 9: Season khatam, udhaar shuru (Part 1)"
+      description: |
+        Season ke baad aapka kitna udhaar atka hai? A) 1 lakh tak B) 5 lakh tak C) ginti nahi ki. Comment karo.
+
+        Shaadi ka season gaya, bahi mein 23 naam laal. Roz phone karo toh party naraz, na karo toh paisa gaya.
+        Humara tareeka (poora Part 2 mein, kal 1:30 PM):
+        → ek bhi reminder call nahi
+        → us pal ka intezaar jab party khud message karti hai
+        → 23 mein se 9 ne khud paisa bheja
+
+        Dukaan Diaries · Hisaab ka season: har hafte ek party, ek hisaab. Follow karo taaki Part 2 na chhoote.
+        Ye reel apne munshi ji ko bhejo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #textilebusiness #udhaar #kapdawholesale #wholesalebusiness #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "textile"]
+    first_comment: "Aapke yahan udhaar sabse zyada kab phansta hai? Jaise: shaadi season ke baad, ya naye retailer ke saath"
+
+  - id: mon-dd-ep9-season-khatam-udhaar-teaser-story
+    when: 2026-12-21 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 9 teaser (7 s)"
+    media: media/stories/2026-12-21-dd-ep9-season-khatam-udhaar-teaser.mp4
