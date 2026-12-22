@@ -1638,3 +1638,94 @@ posts:
     type: story
     title: "Video story: Seekho #11 teaser (7 s)"
     media: media/stories/2026-12-22-seekho-3-baje-daana-khatam-teaser.mp4
+
+  # ───────────── Wed 23 Dec · reels ─────────────
+  - id: wed-seekho-system-mein-6-rack
+    when: 2026-12-23 13:30
+    type: reel
+    title: "Reel · Seekho #12: System mein 6, rack mein zero (40 s)"
+    media: media/reels/2026-12-23-seekho-system-mein-6-rack.mp4
+    cover: media/covers/2026-12-23-seekho-system-mein-6-rack-cover.jpg
+    caption: |
+      Aapke yahan maal rack mein hokar bhi kitni baar nahi milta? A) kabhi nahi B) hafte mein C) roz. Comment karo.
+
+      System bolta hai 6 piece, rack khaali. Maal gaya nahi, galat rack mein pada hai, aur mistri counter pe khada hai. Teen ilaaj:
+      1. Bina phone ke: har rack pe number, bill pe bhi wahi rack number
+      2. Phone se: naya maal rakhte waqt rack ki photo, part number ke saath
+      3. System: har rack pe QR, pick list rack se bane, galat rack pe phone bole 'ruko'
+
+      Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj teesra. 100 part hain toh rack number kaafi hai. Follow karo, aaj raat 9:30: kabaad dugna?
+      Ye reel apne godown wale ladke ko bhejo.
+
+      #autoparts #spareparts #wholesalebusiness #godown #modernsolution
+    youtube:
+      title: "Seekho #12: System mein 6, rack mein zero"
+      description: |
+        Aapke yahan maal rack mein hokar bhi kitni baar nahi milta? A) kabhi nahi B) hafte mein C) roz. Comment karo.
+
+        System bolta hai 6 piece, rack khaali. Maal gaya nahi, galat rack mein pada hai, aur mistri counter pe khada hai. Teen ilaaj:
+        1. Bina phone ke: har rack pe number, bill pe bhi wahi rack number
+        2. Phone se: naya maal rakhte waqt rack ki photo, part number ke saath
+        3. System: har rack pe QR, pick list rack se bane, galat rack pe phone bole 'ruko'
+
+        Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj teesra. 100 part hain toh rack number kaafi hai. Follow karo, aaj raat 9:30: kabaad dugna?
+        Ye reel apne godown wale ladke ko bhejo.
+
+        #autoparts #spareparts #wholesalebusiness #godown #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "auto parts wholesaler"]
+    first_comment: "Aapke godown mein maal dhoondhne mein kitna time jaata hai? Jaise: 2 minute, ya mistri wapas chala jaata hai"
+
+  - id: wed-seekho-system-mein-6-rack-teaser-story
+    when: 2026-12-23 13:32
+    type: story
+    title: "Video story: Seekho #12 teaser (7 s)"
+    media: media/stories/2026-12-23-seekho-system-mein-6-rack-teaser.mp4
+
+  - id: wed-dd-ep10-kabaad-dugna
+    when: 2026-12-23 21:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 10: Kabaad dugna (36 s)"
+    media: media/reels/2026-12-23-dd-ep10-kabaad-dugna.mp4
+    cover: media/covers/2026-12-23-dd-ep10-kabaad-dugna-cover.jpg
+    caption: |
+      Aapki factory mein kabaad sabse zyada kahan se nikalta hai? Comment karo: sabse zyada aaya jawab = agla episode.
+
+      Kabaadi mahine mein ek baar tolta hai. 6 mahine kabaad dugna nikla, aur kisi ko pata nahi chala.
+      Humara tareeka:
+      → har shaam kabaad ke drum ka vazan + photo
+      → usi din ke job ke saamne, job-wise kabaad %
+      → ek job 19%, baaki 5%: usi din pata, usi din blade badli
+
+      Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj pehla. Follow karo, agla nuksaan kal.
+      Ye reel apne production supervisor ko bhejo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #fabrication #engineeringworks #factoryowner #steelfabrication #modernsolution
+    youtube:
+      title: "Dukaan Diaries Ep 10: Kabaad dugna"
+      description: |
+        Aapki factory mein kabaad sabse zyada kahan se nikalta hai? Comment karo: sabse zyada aaya jawab = agla episode.
+
+        Kabaadi mahine mein ek baar tolta hai. 6 mahine kabaad dugna nikla, aur kisi ko pata nahi chala.
+        Humara tareeka:
+        → har shaam kabaad ke drum ka vazan + photo
+        → usi din ke job ke saamne, job-wise kabaad %
+        → ek job 19%, baaki 5%: usi din pata, usi din blade badli
+
+        Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj pehla. Follow karo, agla nuksaan kal.
+        Ye reel apne production supervisor ko bhejo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #fabrication #engineeringworks #factoryowner #steelfabrication #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "engineering"]
+    first_comment: "Aapki factory mein kabaad sabse zyada kahan se nikalta hai? Jaise: cutting, ya galat naap"
+
+  - id: wed-dd-ep10-kabaad-dugna-teaser-story
+    when: 2026-12-23 21:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 10 teaser (7 s)"
+    media: media/stories/2026-12-23-dd-ep10-kabaad-dugna-teaser.mp4
