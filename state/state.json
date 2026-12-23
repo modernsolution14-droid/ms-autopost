@@ -259,16 +259,28 @@
    "at": "2026-12-20T08:40:47+05:30",
    "hash": "1d37cf1679a5680b"
   },
+  "thu-am-eway-1-sawaal": {
+   "at": "2026-12-24T02:59:55+05:30",
+   "hash": "62f9e55394aabe59"
+  },
+  "thu-am-eway-2-kahan": {
+   "at": "2026-12-24T02:59:55+05:30",
+   "hash": "5d96e0b1a59b2ba2"
+  },
+  "thu-am-eway-3-excel": {
+   "at": "2026-12-24T02:59:56+05:30",
+   "hash": "0cb85338ec290fde"
+  },
   "thu-am-tip-order-number": {
    "at": "2026-12-10T08:20:36+05:30",
    "hash": "700d0ff5bed5ac68"
   },
   "thu-dd-ep11-dealer-khaali": {
-   "at": "2026-12-24T02:59:02+05:30",
+   "at": "2026-12-24T02:59:56+05:30",
    "hash": "150120dacf39e326"
   },
   "thu-dd-ep11-dealer-khaali-teaser-story": {
-   "at": "2026-12-24T02:59:04+05:30",
+   "at": "2026-12-24T02:59:56+05:30",
    "hash": "f8cca7838ff88c34"
   },
   "thu-dd-ep6-design-number": {
@@ -300,11 +312,11 @@
    "hash": "56433bad29358d9d"
   },
   "thu-seekho-ginti-ke-liye-2": {
-   "at": "2026-12-24T02:59:48+05:30",
+   "at": "2026-12-24T02:59:57+05:30",
    "hash": "395ea72e7f0110a2"
   },
   "thu-seekho-ginti-ke-liye-2-teaser-story": {
-   "at": "2026-12-24T02:59:52+05:30",
+   "at": "2026-12-24T02:59:57+05:30",
    "hash": "4925afc7e0110f72"
   },
   "thu17-am-q-rate": {
@@ -589,15 +601,6 @@
  "holds": {
   "sat-mithu-ka-card": {
    "at": "2026-12-12T16:30:49+05:30"
-  },
-  "thu-am-eway-1-sawaal": {
-   "at": "2026-12-23T13:42:50+05:30"
-  },
-  "thu-am-eway-2-kahan": {
-   "at": "2026-12-23T13:42:52+05:30"
-  },
-  "thu-am-eway-3-excel": {
-   "at": "2026-12-23T13:42:56+05:30"
   },
   "thu17-pm-know-design": {
    "at": "2026-12-16T19:59:50+05:30"
@@ -2131,7 +2134,8 @@
   849050168,
   849050169,
   849050170,
-  849050171
+  849050171,
+  849050172
  ],
  "talk_at": "2026-12-24T02:58:07+05:30",
  "talk_sent": [
@@ -2144,7 +2148,7 @@
   "out-d849050166-01.json",
   "out-d849050167-01.json"
  ],
- "telegram_offset": 849050171,
+ "telegram_offset": 849050172,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
