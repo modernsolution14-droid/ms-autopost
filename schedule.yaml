@@ -1777,3 +1777,46 @@ posts:
     type: story
     title: "Video story: Dukaan Diaries ep 11 teaser (7 s)"
     media: media/stories/2026-12-24-dd-ep11-300-meter-wapas-teaser.mp4
+
+  - id: thu-seekho-ginti-ke-liye-2
+    when: 2026-12-24 21:30
+    type: reel
+    title: "Reel · Seekho #13: Ginti ke liye 2 din band (Part 1) (39 s)"
+    media: media/reels/2026-12-24-seekho-ginti-ke-liye-2.mp4
+    cover: media/covers/2026-12-24-seekho-ginti-ke-liye-2-cover.jpg
+    caption: |
+      Aapki aakhri poori ginti kab hui thi? A) Diwali pe B) March mein C) yaad nahi. Comment karo.
+
+      Ginti ke liye 2 din dukaan band, aur register se phir bhi 50,000 kam. Upar se 31 Dec se pehle saal ka hisaab. Aaj do ilaaj:
+      1. Bina phone ke: poori ginti nahi, roz bas ek rack, mahine mein poora godown
+      2. Phone se: rack ginke phone ki sheet mein, register se farak wahin
+      3. System: kal raat 9:30, Part 2 (maal gaya kahan, wo bhi dikhta hai)
+
+      Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj chautha. Follow karo taaki Part 2 na chhoote.
+      Ye reel apne munshi ji ko bhejo.
+
+      #electricalbusiness #wholesalebusiness #stockcount #godown #modernsolution
+    youtube:
+      title: "Seekho #13: Ginti ke liye 2 din band (Part 1)"
+      description: |
+        Aapki aakhri poori ginti kab hui thi? A) Diwali pe B) March mein C) yaad nahi. Comment karo.
+
+        Ginti ke liye 2 din dukaan band, aur register se phir bhi 50,000 kam. Upar se 31 Dec se pehle saal ka hisaab. Aaj do ilaaj:
+        1. Bina phone ke: poori ginti nahi, roz bas ek rack, mahine mein poora godown
+        2. Phone se: rack ginke phone ki sheet mein, register se farak wahin
+        3. System: kal raat 9:30, Part 2 (maal gaya kahan, wo bhi dikhta hai)
+
+        Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj chautha. Follow karo taaki Part 2 na chhoote.
+        Ye reel apne munshi ji ko bhejo.
+
+        #electricalbusiness #wholesalebusiness #stockcount #godown #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "electrical goods wholesaler"]
+    first_comment: "Aapki aakhri poori ginti kab hui thi? Jaise: Diwali pe, ya March mein"
+
+  - id: thu-seekho-ginti-ke-liye-2-teaser-story
+    when: 2026-12-24 21:32
+    type: story
+    title: "Video story: Seekho #13 teaser (7 s)"
+    media: media/stories/2026-12-24-seekho-ginti-ke-liye-2-teaser.mp4
