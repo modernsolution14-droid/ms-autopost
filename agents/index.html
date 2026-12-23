@@ -202,7 +202,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:10px}
   </div>
 </div></header>
 <nav><div class="wrap" id="tabs">
-  <a href="#now">Now</a><a href="#today">Today</a><a href="#numbers">Numbers</a><a href="#history">History</a><a href="#setup">Setup</a>
+  <a href="#now">Now</a><a href="#thinking">Thinking</a><a href="#today">Today</a><a href="#numbers">Numbers</a><a href="#history">History</a><a href="#setup">Setup</a>
 </div></nav>
 <main class="wrap">
   <div id="err" class="card need"></div>
@@ -218,6 +218,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:10px}
     </div>
     <p class="sub" id="upd" style="margin:12px 2px"></p>
   </section>
+
+  <section id="v-thinking" hidden><div class="card" style="margin-top:20px">Loading…</div></section>
 
   <section id="v-today" hidden>
     <h2>Today</h2><p class="hint">Every agent run and every post, in order. The red line is now.</p>
@@ -258,6 +260,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:10px}
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="grab"></div><div id="shBody"></div></aside>
 <footer>Checks GitHub every 20 seconds while open.</footer>
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script src="thinking.js"></script>
 <script>
 {
 const OWNER = "modernsolution14-droid", BRAIN = OWNER + "/ms-brain", POST = OWNER + "/ms-autopost";
@@ -391,15 +394,17 @@ async function loadFast() {
   S.live = Object.values(seen);
 }
 async function loadSlow() {
-  const [roster, schedule, followers, config, sent, outbox, dna] = await Promise.all([
+  const [roster, schedule, followers, config, sent, outbox, dna, decisions, ledger] = await Promise.all([
     soft(text(BRAIN, "plans/agents.json")), soft(text(POST, "schedule.yaml")), soft(text(BRAIN, "data/followers.json")),
-    soft(text(BRAIN, "config.yaml")), soft(list(BRAIN, "inbox/sent")), soft(list(BRAIN, "inbox/outbox")), soft(text(BRAIN, "data/postdna.json"))]);
+    soft(text(BRAIN, "config.yaml")), soft(list(BRAIN, "inbox/sent")), soft(list(BRAIN, "inbox/outbox")), soft(text(BRAIN, "data/postdna.json")),
+    soft(text(BRAIN, "plans/decisions.jsonl")), soft(text(BRAIN, "data/ledger.json"))]);
   if (!roster) throw new Error("plans/agents.json is not on ms-brain main yet.");
   S.roster = JSON.parse(roster).agents;
   for (const a of S.roster) if (!a.group) a.group = a.id === "daaku" || a.id === "brain" ? "bot" : a.id === "threads" ? "chat" : "agent";
   if (schedule) S.items = ((jsyaml.load(schedule, {schema: jsyaml.CORE_SCHEMA}) || {}).posts || []).map(p => ({...p, at: istDate(p.when)})).filter(p => p.at).sort((a, b) => a.at - b.at);
   if (followers) S.followers = JSON.parse(followers);
   if (dna) try { S.dna = JSON.parse(dna); } catch (e) {}
+  S.decisions = decisions || S.decisions || ""; if (ledger) try { S.ledger = JSON.parse(ledger); } catch (e) {}
   if (config) S.goals = [...config.matchAll(/followers:\s*(\d+),\s*by:\s*"([\d-]+)"/g)].map(m => ({n: +m[1], by: m[2]}));
   const dirs = (sent || []).filter(x => x.type === "dir").map(x => x.name).sort().slice(-3);
   const files = (await Promise.all(dirs.map(d => soft(list(BRAIN, "inbox/sent/" + d))))).flat().filter(Boolean)
@@ -552,6 +557,8 @@ function render() {
   const goal = (S.goals || []).find(g => new Date(g.by + "T23:59:00+05:30") > now);
   const daysLeft = goal ? Math.max(1, Math.ceil((new Date(goal.by + "T23:59:00+05:30") - now) / DAY)) : null;
   const perDay = goal && f ? Math.max(0, Math.ceil((goal.n - f.followers) / daysLeft)) : null;
+
+  Thinking.render($("#v-thinking"), S.decisions, S.ledger, {repo: BRAIN});
 
   // needs you
   const needs = [];
@@ -769,7 +776,7 @@ function tick() {
 
 // ---------- routing, refresh ----------
 function route() {
-  const v = (location.hash || "#now").slice(1), ok = ["now", "today", "numbers", "history", "setup"].includes(v) ? v : "now";
+  const v = (location.hash || "#now").slice(1), ok = ["now", "thinking", "today", "numbers", "history", "setup"].includes(v) ? v : "now";
   document.querySelectorAll("main>section").forEach(s => s.hidden = s.id !== "v-" + ok);
   document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + ok));
   if (ok === "now") requestAnimationFrame(drawEdges);
