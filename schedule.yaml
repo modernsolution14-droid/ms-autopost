@@ -1731,6 +1731,24 @@ posts:
     media: media/stories/2026-12-23-dd-ep10-kabaad-dugna-teaser.mp4
 
   # ───────────── Thu 24 Dec · reels ─────────────
+  - id: thu-am-eway-1-sawaal
+    when: 2026-12-24 09:00
+    type: story
+    title: "Morning story: E-way bill 14 digit ka, aapke software mein jagah hai? (1/3)"
+    media: media/stories/thu24-am-eway-1-sawaal.jpg
+
+  - id: thu-am-eway-2-kahan
+    when: 2026-12-24 09:01
+    type: story
+    title: "Morning story: 12 digit wala box kahan bacha hai? (2/3)"
+    media: media/stories/thu24-am-eway-2-kahan.jpg
+
+  - id: thu-am-eway-3-excel
+    when: 2026-12-24 09:02
+    type: story
+    title: "Morning story: Excel tip, column ko Text banaiye (3/3)"
+    media: media/stories/thu24-am-eway-3-excel.jpg
+
   - id: thu-dd-ep11-300-meter-wapas
     when: 2026-12-24 13:30
     type: reel
