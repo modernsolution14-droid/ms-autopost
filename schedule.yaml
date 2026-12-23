@@ -1796,6 +1796,53 @@ posts:
     title: "Morning story: Excel tip, column ko Text banaiye (3/3)"
     media: media/stories/thu24-am-eway-3-excel.jpg
 
+  - id: thu-dd-ep11-dealer-khaali
+    when: 2026-12-24 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 11: Dealer khaali (54 s)"
+    media: media/reels/2026-12-24-dd-ep11-dealer-khaali.mp4
+    cover: media/covers/2026-12-24-dd-ep11-dealer-khaali-cover.jpg
+    caption: |
+      Dealer ka stock khatam hone ki khabar aapko kab milti hai? Comment karo, us par episode banega.
+
+      Plumber 3 dukaan ghooma, aapka pipe nahi mila, doosri company ka laga diya. Dealer bolta raha 'sab theek hai'.
+      Humara tareeka:
+      → har Somvaar dealer ko WhatsApp pe 3 sawaal: 1/2", 3/4", 1" kitne?
+      → dealer 3 number likhta hai, order bhi wahin se
+      → koi size 10 se neeche, factory ko usi din alert + truck plan
+
+      Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj doosra. Follow karo, aaj raat 9:30: ginti ke liye 2 din dukaan band?
+      Ye reel apne sales head ko bhejo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #pipemanufacturer #plumbing #dealernetwork #manufacturing #modernsolution
+    youtube:
+      title: "Dukaan Diaries Ep 11: Dealer khaali"
+      description: |
+        Dealer ka stock khatam hone ki khabar aapko kab milti hai? Comment karo, us par episode banega.
+
+        Plumber 3 dukaan ghooma, aapka pipe nahi mila, doosri company ka laga diya. Dealer bolta raha 'sab theek hai'.
+        Humara tareeka:
+        → har Somvaar dealer ko WhatsApp pe 3 sawaal: 1/2", 3/4", 1" kitne?
+        → dealer 3 number likhta hai, order bhi wahin se
+        → koi size 10 se neeche, factory ko usi din alert + truck plan
+
+        Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj doosra. Follow karo, aaj raat 9:30: ginti ke liye 2 din dukaan band?
+        Ye reel apne sales head ko bhejo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #pipemanufacturer #plumbing #dealernetwork #manufacturing #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "CPVC"]
+    first_comment: "Dealer ka stock khatam hone ki khabar aapko kab milti hai? Jaise: salesman se, ya jab order hi nahi aata"
+
+  - id: thu-dd-ep11-dealer-khaali-teaser-story
+    when: 2026-12-24 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 11 teaser (7 s)"
+    media: media/stories/2026-12-24-dd-ep11-dealer-khaali-teaser.mp4
+
   - id: thu-seekho-ginti-ke-liye-2
     when: 2026-12-24 21:30
     type: reel
