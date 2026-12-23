@@ -1887,6 +1887,53 @@ posts:
     media: media/stories/2026-12-24-seekho-ginti-ke-liye-2-teaser.mp4
 
   # ───────────── Fri 25 Dec · reels ─────────────
+  - id: fri-dd-galat-shehar
+    when: 2026-12-25 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries: Galat shehar (58 s)"
+    media: media/reels/2026-12-25-dd-galat-shehar.mp4
+    cover: media/covers/2026-12-25-dd-galat-shehar-cover.jpg
+    caption: |
+      Aapka maal kabhi galat shehar ya galat pate pe pahuncha hai? Comment karo, us par episode banega.
+
+      Pump ka order Kanpur ka tha, truck Jaipur pahunch gaya. Ek hi naam ki do party, aur parchi pe shehar likha hi nahi. Bhaada do baar.
+      Humara tareeka:
+      → dispatch parchi order se bane: naam, shehar, phone number
+      → truck bharne se pehle party ko WhatsApp: 'isi pate pe bhejein?'
+      → jawab nahi aaya? Pehle phone, phir truck
+
+      Dukaan Diaries: ek owner, ek problem, ek naya tareeka. Follow karo, agla: 14 dabbe kahan gaye?
+      Ye reel apne dispatch incharge ko bhejo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #pumpmanufacturer #dispatch #transport #factoryowner #modernsolution
+    youtube:
+      title: "3 lakh ka maal galat shehar pahunch gaya? | Dukaan Diaries"
+      description: |
+        Aapka maal kabhi galat shehar ya galat pate pe pahuncha hai? Comment karo, us par episode banega.
+
+        Pump ka order Kanpur ka tha, truck Jaipur pahunch gaya. Ek hi naam ki do party, aur parchi pe shehar likha hi nahi. Bhaada do baar.
+        Humara tareeka:
+        → dispatch parchi order se bane: naam, shehar, phone number
+        → truck bharne se pehle party ko WhatsApp: 'isi pate pe bhejein?'
+        → jawab nahi aaya? Pehle phone, phir truck
+
+        Dukaan Diaries: ek owner, ek problem, ek naya tareeka. Follow karo, agla: 14 dabbe kahan gaye?
+        Ye reel apne dispatch incharge ko bhejo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #pumpmanufacturer #dispatch #transport #factoryowner #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "water pump manufacturer"]
+    first_comment: "Aapka maal kabhi galat jagah pahuncha hai? Jaise: galat shehar, ya party ka purana godown"
+
+  - id: fri-dd-galat-shehar-teaser-story
+    when: 2026-12-25 13:32
+    type: story
+    title: "Video story: Dukaan Diaries teaser (7 s)"
+    media: media/stories/2026-12-25-dd-galat-shehar-teaser.mp4
+
   - id: fri-seekho-ginti-ke-liye-2
     when: 2026-12-25 21:30
     type: reel
