@@ -30,6 +30,12 @@ GitHub Pages serves media/ so Instagram can fetch the files
 
 Messages you get: previews, the evening summary, "⚠️ Not approved yet" reminders, "✅ Live" with the link, and "❌" if something failed (with the reason).
 
+**Talk to Claude** (`autopost/talk.py`): any plain message or voice note to this bot goes to Claude, and the answer
+comes back in the same chat. Reply to a preview to talk about that reel. Claude can change scripts, drafts and the
+schedule; it can never approve. Only the owner's own Telegram account is passed on, and nothing that is said is
+saved or logged in this public repo. Needs two secrets: `CLAUDE_TALK_TOKEN` (the API token of the "Telegram desk"
+scheduled task on claude.ai) and `BRAIN_READ_TOKEN` (a fine-grained GitHub token: only ms-brain, Contents: read-only).
+
 ## One-time setup
 
 1. **Instagram**: Business account (not Creator: Instagram only lets apps publish stories to Business accounts).

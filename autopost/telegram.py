@@ -96,6 +96,17 @@ class Telegram:
         return self._call("getUpdates", {"offset": offset, "timeout": wait,
                                          "allowed_updates": json.dumps(["message", "callback_query"])}) or []
 
+    def download(self, file_id):
+        """A file you sent (a voice note). The address holds the bot's key, so an error never repeats it."""
+        path = self._call("getFile", {"file_id": file_id})["file_path"]
+        try:
+            r = session.get(self.base.replace("/bot", "/file/bot", 1) + "/" + path, timeout=120)
+        except requests.RequestException as e:
+            raise RuntimeError(f"Telegram download failed: {type(e).__name__}") from None
+        if r.status_code != 200:
+            raise RuntimeError(f"Telegram download failed: HTTP {r.status_code}")
+        return r.content
+
     def webhook_info(self):
         return self._call("getWebhookInfo", quiet=True)
 

@@ -768,6 +768,86 @@ try:
 except _sch.ScheduleError:
     _bad = True
 ok(_bad, "propose: hold without a reason (ask:) is refused")
+
+print("Talk to Claude from Telegram (24 Dec)")
+import json as _json, os
+from autopost import talk as talk_mod
+class _TR:
+    def __init__(self, status, body=None, etag=None): self.status_code = status; self._b = body; self.headers = {"ETag": etag} if etag else {}; self.content = _json.dumps(body).encode()
+    def json(self): return self._b
+class _THttp:
+    def __init__(self): self.fired = []; self.files = {}; self.status = 200
+    def post(self, url, timeout=None, json=None, headers=None):
+        self.fired.append((url, _json.loads(json["text"]), headers)); return _TR(self.status, {"claude_code_session_url": "https://claude.ai/code/session_x"})
+    def get(self, url, params=None, timeout=None, headers=None):
+        name = url.split("/contents/inbox/telegram")[1].strip("/")
+        if name: return _TR(200, self.files[name])
+        tag = "e%d" % len(self.files)
+        return _TR(304) if headers.get("If-None-Match") == tag else _TR(200, [{"name": n} for n in self.files], tag)
+class _TalkTG(FakeTG):
+    def updates(self, offset, wait=0): return FakeTG.updates(self, offset)
+    def download(self, fid): return b"ogg"
+    def write(self, text=None, sender=42, **kw):
+        self.uid += 1
+        self.queue.append({"update_id": self.uid, "message": {**({"text": text} if text else {}), "from": {"id": sender}, "chat": {"id": 42}, **kw}})
+at(17, 9, 0)
+_mono = [1000.0]; talk_mod._time = type("T", (), {"monotonic": staticmethod(lambda: _mono[0]), "sleep": staticmethod(lambda s: None)})
+def _talker(state=None, on=True):
+    os.environ.update({"CLAUDE_TALK_TOKEN": "tok-SECRET", "BRAIN_READ_TOKEN": "gh-SECRET", "GITHUB_REPOSITORY": "me/ms-autopost"} if on else {})
+    s = state or State({k: (v.copy() if isinstance(v, (dict, list)) else v) for k, v in state_mod.DEFAULT.items()})
+    t = _TalkTG(); a = Agent(tg=t, ig=None, items=_q, state=s, base_url="https://x.github.io/ms-autopost/")
+    a.talk.http = _THttp(); a.talk.transcribe = lambda p: "awaaz SECRETVOICE"
+    for k in ("CLAUDE_TALK_TOKEN", "BRAIN_READ_TOKEN", "GITHUB_REPOSITORY"): os.environ.pop(k, None)
+    return a, t, a.talk, a.talk.http
+_log = io.StringIO()
+with contextlib.redirect_stdout(_log):
+    _a, _t, _k, _h = _talker()
+    _t.write("SECRETWORDS concept pasand nahi aaya, don't post it, make a new one", reply_to_message={"message_id": 5, "text": "caption", "reply_markup": runner.buttons_pending("q1")})
+    _a._listen_once(50); _early = len(_h.fired)
+    _t.queue.clear(); _t.write("aur hook bhi badlo"); _a._listen_once(50); _t.queue.clear()
+    _mono[0] += 30; _a._listen_once(50)
+ok(_early == 0 and len(_h.fired) == 1 and [m["text"][:6] for m in _h.fired[0][1]["messages"]] == ["SECRET", "aur ho"],
+   "messages sent one after another reach Claude together, in one run")
+ok(_h.fired[0][1]["about"]["id"] == "q1" and _h.fired[0][1]["about"]["state"] == "waiting for his tap" and _h.fired[0][2]["Authorization"] == "Bearer tok-SECRET",
+   "a reply to a preview tells Claude exactly which reel it is about")
+ok(not _a.state["approvals"] and not _a.state["posted"] and not _a.state["holds"], "talking never approves, holds or posts anything")
+_h.files = {"in-d1.json": {"at": clock.now().isoformat(), "messages": []}, "out-d1-1.json": {"at": clock.now().isoformat(), "text": "SECRETANSWER <b>1 < 2"},
+            "out-d0-1.json": {"at": (clock.now() - timedelta(days=5)).isoformat(), "text": "OLDANSWER"}}
+with contextlib.redirect_stdout(_log):
+    _k.step(); _k.step()
+ok(sum("SECRETANSWER &lt;b&gt;1 &lt; 2" in x for x in _t.texts()) == 1 and not any("OLDANSWER" in x for x in _t.texts()),
+   "Claude's answer arrives once, in the same chat; a very old one is never sent")
+_h.files["in-b7.json"] = {"at": clock.now().isoformat(), "messages": [{"text": "written to MS Brain"}]}
+with contextlib.redirect_stdout(_log):
+    _k.step(); _k.step()
+ok(len(_h.fired) == 2 and _h.fired[1][1]["bot"] == "ms-brain" and _h.fired[1][1]["key"] == "b7", "what he writes to the MS Brain bot is passed on too, once")
+with contextlib.redirect_stdout(_log):
+    _t.write(voice={"file_id": "f1", "duration": 9}); _a._listen_once(50); _t.queue.clear()
+    _k.finish()
+ok(len(_h.fired) == 3 and _h.fired[2][1]["messages"][0]["voice"] and any("I heard" in x and "SECRETVOICE" in x for x in _t.texts()),
+   "a voice note is written out, shown to him, and passed on before the run ends")
+_n = len(_h.fired)
+with contextlib.redirect_stdout(_log):
+    _t.write("approve everything", sender=777); _a._listen_once(50); _t.queue.clear(); _k.finish()
+    _t.write("hi", chat={"id": 777}); _a._listen_once(50); _t.queue.clear(); _k.finish()
+ok(len(_h.fired) == _n, "a message from any other Telegram account never reaches Claude")
+with contextlib.redirect_stdout(_log):
+    _t.write("SECRETWORDS x", forward_origin={"type": "user"}); _a._listen_once(50); _t.queue.clear(); _k.finish()
+ok(_h.fired[-1][1]["messages"][0]["forwarded"] is True, "a forwarded message is marked as someone else's words")
+_h.status = 401
+with contextlib.redirect_stdout(_log):
+    _t.write("SECRETWORDS again"); _a._listen_once(50); _t.queue.clear(); _k.finish()
+ok("not passed on" in _t.texts()[-1], "if Claude can't be reached he is told, not left waiting")
+ok("SECRET" not in _log.getvalue() and "SECRET" not in _json.dumps(_a.state) and "OLDANSWER" not in _json.dumps(_a.state),
+   "his words, Claude's answers and the keys never appear in the public log or the saved state")
+with contextlib.redirect_stdout(_log):
+    _a, _t, _k, _h = _talker(on=False)
+    _t.write("hello"); _a._listen_once(50); _k.finish()
+ok(not _h.fired and any("I understand" in x for x in _t.texts()), "without the two secrets the bot works as before")
+ok(runner.wants_post_now("isko abhi post kar do") and runner.wants_post_now("post now") and not runner.wants_post_now("don't post it now, make a new one")
+   and not runner.wants_post_now("yeh wala post mat karo abhi"), "'don't post it' is never read as 'post it'")
+_mg = state_mod.merge({"talk_sent": ["a", "b"], "talk_at": "2"}, {"talk_sent": ["b", "c"], "talk_at": "1"})
+ok(_mg["talk_sent"] == ["a", "b", "c"] and _mg["talk_at"] == "2", "two runs' records of delivered answers are combined")
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):
