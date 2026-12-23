@@ -98,6 +98,16 @@ def action_test():
             ok = False
     else:
         print("· YouTube keys not set (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN): reels go to Instagram only")
+    talk = [n for n in ("CLAUDE_TALK_TOKEN", "BRAIN_TOKEN") if not env(n)]
+    if talk:
+        print("· Talk to Claude is off, secrets not set:", ", ".join(talk))
+    else:
+        from types import SimpleNamespace
+        from .talk import Talk
+        code = Talk(SimpleNamespace(state={}, items=[], tg=None))._get("README.md").status_code
+        print("✓ Talk to Claude: answers can be read (send the bot a message to test the rest)" if code == 200
+              else f"✗ Talk to Claude: BRAIN_TOKEN can't read ms-brain (HTTP {code})")
+        ok = ok and code == 200
     base = media_base_url()
     items = load()
     if not base:

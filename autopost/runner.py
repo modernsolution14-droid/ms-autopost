@@ -14,6 +14,7 @@ from .comments import ACTIONS as COMMENT_ACTIONS, Desk, card_target
 from .instagram import IGError
 from .schedule import load
 from .state import State
+from .talk import Talk
 from .telegram import esc, kb
 from .youtube import YTError
 
@@ -40,6 +41,14 @@ def buttons_postnow(iid):
 
 POSTNOW_WORDS = re.compile(r"\b(post|daal|dal|daalo|dalo|bhej|bhejo|upload)\b.*\b(now|abhi|kar ?do|do|it)\b|^/postnow\b|^post now\b",
                            re.IGNORECASE)
+NOT_AN_ORDER = re.compile(r"\b(nahi|nahin|nai|mat|no|not|don'?t|never|instead|change|remake|badal\w*|naya|new)\b|नहीं|मत", re.IGNORECASE)
+
+
+def wants_post_now(text):
+    """A short, plain order to post. "Don't post it, make a new one" is a message for Claude, not an order."""
+    return bool(POSTNOW_WORDS.search(text)) and len(text.split()) <= 7 and not NOT_AN_ORDER.search(text)
+
+
 REVIVE_HOURS = 24      # a missed item can be posted late, on your word, up to this long after its time
 COMMENT_EVERY_S = 300  # while a run listens, new Instagram comments are checked this often
 
@@ -61,6 +70,7 @@ class Agent:
         self.by_id = {i.id: i for i in self.items}
         self.state = state if state is not None else State.load()
         self.base_url = base_url if base_url is not None else media_base_url()
+        self.talk = Talk(self)      # your plain messages and voice notes go to Claude (see talk.py)
 
     # ------------------------------------------------------------------ helpers
     def approved(self, it):
@@ -146,9 +156,12 @@ class Agent:
     # ------------------------------------------------------------------ live listening (real runs only)
     live = False          # set by `python -m autopost tick` on GitHub; tests keep the old one-look behaviour
 
-    def _listen_once(self, seconds):
+    def _listen_once(self, seconds, talk=True):
         try:
-            return self.read_telegram(wait=max(1, int(seconds)))
+            n = self.read_telegram(wait=max(1, int(self.talk.wait_s(seconds))))
+            if talk:
+                self.talk.step()
+            return n
         except Exception as e:
             msg = str(e)
             print("telegram listen:", msg)
@@ -174,7 +187,7 @@ class Agent:
                 return
             if left < 3 or getattr(self, "_token_gone", False):
                 return clock.sleep_until(when)
-            self._listen_once(min(50, left - 1))
+            self._listen_once(min(50, left - 1), talk=left > 120)     # near the exact minute, posting comes first
 
     def listen(self, until):
         """After the run's work, keep listening until `until` (time.monotonic()): every tap is answered on your
@@ -185,6 +198,7 @@ class Agent:
         while True:
             left = until - _time.monotonic()
             if left < 3 or getattr(self, "_token_gone", False):
+                self.talk.finish()
                 return
             if self._listen_once(min(50, left - 2)):
                 self.post_due_now()
@@ -223,7 +237,8 @@ class Agent:
         if about and msg.get("text") and not msg["text"].startswith("/"):
             # your own reply to a comment card: post it under that comment
             return Desk(self).custom(msg["text"], about[0], about[1], msg["reply_to_message"].get("message_id"))
-        cmd = (msg.get("text") or "").strip().split()[0].lower() if msg.get("text") else ""
+        text = (msg.get("text") or "").strip()
+        cmd = text.split()[0].lower() if text else ""
         if cmd in ("/plan", "/next"):
             self.send_plan(days=3)
         elif cmd == "/status":
@@ -234,10 +249,15 @@ class Agent:
         elif cmd == "/resume":
             self.state["paused"] = False
             self.alert("▶️ <b>Resumed.</b> Approved posts will go out on time.")
-        elif cmd == "/postnow" or (msg.get("text") and not cmd.startswith("/")):
+        elif not cmd.startswith("/") and not wants_post_now(text) and self.talk.take(u):
+            pass                                     # yours to Claude: talk.py passes it on
+        elif cmd == "/postnow" or (text and not cmd.startswith("/")):
             self.handle_text(msg.get("text") or "", (msg.get("reply_to_message") or {}).get("message_id"))
         elif cmd in ("/start", "/help"):
             self.alert("I post to Instagram only what you approve here.\n\n"
+                       + ("<b>Talk to Claude:</b> write normally or send a voice note, in any language. To talk about one "
+                          "reel, reply to its preview, e.g. \"didn't like the concept, make a better one\".\n\n"
+                          if self.talk.on else "") +
                        "/plan – next 3 days\n/status – what's posted and what's next\n"
                        "/pause – stop all posting\n/resume – start again\n\n"
                        "New Instagram comments come here with two ready replies: tap one, or reply to the card "
@@ -313,7 +333,7 @@ class Agent:
     def handle_text(self, text, reply_to=None):
         """Plain messages. 'post now' (in any common Hinglish form) posts the item you missed: the one whose
         alert you replied to, or the only one missed in the last 3 hours; otherwise it asks which."""
-        if POSTNOW_WORDS.search(text):
+        if wants_post_now(text) or text.lower().startswith("/postnow"):
             now = clock.now()
             target = (self.state.get("alert_items") or {}).get(str(reply_to)) if reply_to else None
             if target in self.by_id:

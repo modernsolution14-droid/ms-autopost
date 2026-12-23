@@ -31,6 +31,8 @@ DEFAULT = {
     "yt_uploading": {},   # id -> {"at"}: written BEFORE uploading, so a lost reply is checked, never re-uploaded blindly
     "yt_failed": {},      # id -> {"error", "at", "attempts"}
     "comments": {},       # fingerprint of a comment id -> {"at", "s": new/replied/skipped/hidden/own/answered/old, "i"}
+    "talk_at": "",        # when you last wrote to Claude here (the time only, never the words)
+    "talk_sent": [],      # file names of Claude's answers already sent to you (newest 400)
     "comment_counts": {}, # fingerprint of a post id -> comments_count when last read
 }
 FIRST_WINS = ("posted", "missed", "removed", "yt_posted")   # the earliest record of these is the true one
@@ -46,6 +48,10 @@ def merge(remote, local):
             out[k] = {**v, **r} if k in FIRST_WINS else {**r, **v}
         elif k == "telegram_offset":
             out[k] = max(v or 0, r or 0)
+        elif k == "talk_sent":
+            out[k] = list(dict.fromkeys((r or []) + (v or [])))[-400:]
+        elif k == "talk_at":
+            out[k] = max(v or "", r or "")
         elif k == "seen_updates":
             out[k] = sorted(set(v or []) | set(r or []))[-300:]
         else:
