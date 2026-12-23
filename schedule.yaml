@@ -1885,3 +1885,47 @@ posts:
     type: story
     title: "Video story: Seekho #13 teaser (7 s)"
     media: media/stories/2026-12-24-seekho-ginti-ke-liye-2-teaser.mp4
+
+  # ───────────── Fri 25 Dec · reels ─────────────
+  - id: fri-seekho-ginti-ke-liye-2
+    when: 2026-12-25 21:30
+    type: reel
+    title: "Reel · Seekho #13: Ginti ke liye 2 din band (Part 2) (58 s)"
+    media: media/reels/2026-12-25-seekho-ginti-ke-liye-2.mp4
+    cover: media/covers/2026-12-25-seekho-ginti-ke-liye-2-cover.jpg
+    caption: |
+      Comment karo: aapka business + shehar. Agla sawaal aapke trade ka.
+
+      Part 2: register mein 50 dabbe MCB, rack mein 36: 14 dabbe, yaani ₹50,000 ka maal, gayab. Chori nahi thi, Tuesday shaam ka ek bill banna reh gaya tha. Teen ilaaj:
+      1. Bina phone ke: roz ek rack ginti
+      2. Phone se: phone ki sheet mein ginti, register se farak
+      3. System: rack QR scan se ginti, farak usi waqt, aur kisne kis bill pe nikala
+
+      Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj chautha. Sach: chhoti dukaan ke liye register hi sabse achha system hai. Follow karo, kal 1:30 PM: 40 box kahan gaye?
+      Ye reel apne munshi ji ko bhejo.
+
+      #electricalbusiness #wholesalebusiness #stockcount #inventorymanagement #modernsolution
+    youtube:
+      title: "Register mein 50, rack mein 36: 14 dabbe kahan gaye? | Seekho #13 Part 2"
+      description: |
+        Comment karo: aapka business + shehar. Agla sawaal aapke trade ka.
+
+        Part 2: register mein 50 dabbe MCB, rack mein 36: 14 dabbe, yaani ₹50,000 ka maal, gayab. Chori nahi thi, Tuesday shaam ka ek bill banna reh gaya tha. Teen ilaaj:
+        1. Bina phone ke: roz ek rack ginti
+        2. Phone se: phone ki sheet mein ginti, register se farak
+        3. System: rack QR scan se ginti, farak usi waqt, aur kisne kis bill pe nikala
+
+        Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj chautha. Sach: chhoti dukaan ke liye register hi sabse achha system hai. Follow karo, kal 1:30 PM: 40 box kahan gaye?
+        Ye reel apne munshi ji ko bhejo.
+
+        #electricalbusiness #wholesalebusiness #stockcount #inventorymanagement #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "electrical goods wholesaler"]
+    first_comment: "Aapka business kya hai, aur kis shehar mein? Jaise: electrical wholesale, Ghaziabad"
+
+  - id: fri-seekho-ginti-ke-liye-2-teaser-story
+    when: 2026-12-25 21:32
+    type: story
+    title: "Video story: Seekho #13 teaser (7 s)"
+    media: media/stories/2026-12-25-seekho-ginti-ke-liye-2-teaser.mp4
