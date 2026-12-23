@@ -47,7 +47,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           CLAUDE_TALK_TOKEN: ${{ secrets.CLAUDE_TALK_TOKEN }}   # talk to Claude from Telegram (autopost/talk.py)
-          BRAIN_READ_TOKEN: ${{ secrets.BRAIN_READ_TOKEN }}
+          BRAIN_TOKEN: ${{ secrets.BRAIN_TOKEN }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           DELETE_IDS: ${{ inputs.media_ids }}
         run: |

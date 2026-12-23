@@ -770,15 +770,18 @@ except _sch.ScheduleError:
 ok(_bad, "propose: hold without a reason (ask:) is refused")
 
 print("Talk to Claude from Telegram (24 Dec)")
-import json as _json, os
+import base64, json as _json, os
 from autopost import talk as talk_mod
 class _TR:
     def __init__(self, status, body=None, etag=None): self.status_code = status; self._b = body; self.headers = {"ETag": etag} if etag else {}; self.content = _json.dumps(body).encode()
     def json(self): return self._b
 class _THttp:
-    def __init__(self): self.fired = []; self.files = {}; self.status = 200
+    def __init__(self): self.fired = []; self.saved = []; self.files = {}; self.status = 200; self.busy = 0
+    def put(self, url, timeout=None, json=None, headers=None):
+        if self.busy: self.busy -= 1; return _TR(409)
+        self.saved.append((url, _json.loads(base64.b64decode(json["content"])), headers)); return _TR(201)
     def post(self, url, timeout=None, json=None, headers=None):
-        self.fired.append((url, _json.loads(json["text"]), headers)); return _TR(self.status, {"claude_code_session_url": "https://claude.ai/code/session_x"})
+        self.fired.append((url, json, headers)); return _TR(self.status, {"claude_code_session_url": "https://claude.ai/code/session_x"})
     def get(self, url, params=None, timeout=None, headers=None):
         name = url.split("/contents/inbox/telegram")[1].strip("/")
         if name: return _TR(200, self.files[name])
@@ -793,11 +796,11 @@ class _TalkTG(FakeTG):
 at(17, 9, 0)
 _mono = [1000.0]; talk_mod._time = type("T", (), {"monotonic": staticmethod(lambda: _mono[0]), "sleep": staticmethod(lambda s: None)})
 def _talker(state=None, on=True):
-    os.environ.update({"CLAUDE_TALK_TOKEN": "tok-SECRET", "BRAIN_READ_TOKEN": "gh-SECRET", "GITHUB_REPOSITORY": "me/ms-autopost"} if on else {})
+    os.environ.update({"CLAUDE_TALK_TOKEN": "tok-SECRET", "BRAIN_TOKEN": "gh-SECRET", "GITHUB_REPOSITORY": "me/ms-autopost"} if on else {})
     s = state or State({k: (v.copy() if isinstance(v, (dict, list)) else v) for k, v in state_mod.DEFAULT.items()})
     t = _TalkTG(); a = Agent(tg=t, ig=None, items=_q, state=s, base_url="https://x.github.io/ms-autopost/")
     a.talk.http = _THttp(); a.talk.transcribe = lambda p: "awaaz SECRETVOICE"
-    for k in ("CLAUDE_TALK_TOKEN", "BRAIN_READ_TOKEN", "GITHUB_REPOSITORY"): os.environ.pop(k, None)
+    for k in ("CLAUDE_TALK_TOKEN", "BRAIN_TOKEN", "GITHUB_REPOSITORY"): os.environ.pop(k, None)
     return a, t, a.talk, a.talk.http
 _log = io.StringIO()
 with contextlib.redirect_stdout(_log):
@@ -806,9 +809,10 @@ with contextlib.redirect_stdout(_log):
     _a._listen_once(50); _early = len(_h.fired)
     _t.queue.clear(); _t.write("aur hook bhi badlo"); _a._listen_once(50); _t.queue.clear()
     _mono[0] += 30; _a._listen_once(50)
-ok(_early == 0 and len(_h.fired) == 1 and [m["text"][:6] for m in _h.fired[0][1]["messages"]] == ["SECRET", "aur ho"],
+ok(_early == 0 and len(_h.fired) == 1 and [m["text"][:6] for m in _h.saved[0][1]["messages"]] == ["SECRET", "aur ho"],
    "messages sent one after another reach Claude together, in one run")
-ok(_h.fired[0][1]["about"]["id"] == "q1" and _h.fired[0][1]["about"]["state"] == "waiting for his tap" and _h.fired[0][2]["Authorization"] == "Bearer tok-SECRET",
+ok(_h.fired[0][1] == {} and _h.saved[0][0].endswith("/me/ms-brain/contents/inbox/telegram/in-d1.json"), "his words go only to the private repo, before Claude starts")
+ok(_h.saved[0][1]["about"]["id"] == "q1" and _h.saved[0][1]["about"]["state"] == "waiting for his tap" and _h.fired[0][2]["Authorization"] == "Bearer tok-SECRET",
    "a reply to a preview tells Claude exactly which reel it is about")
 ok(not _a.state["approvals"] and not _a.state["posted"] and not _a.state["holds"], "talking never approves, holds or posts anything")
 _h.files = {"in-d1.json": {"at": clock.now().isoformat(), "messages": []}, "out-d1-1.json": {"at": clock.now().isoformat(), "text": "SECRETANSWER <b>1 < 2"},
@@ -820,11 +824,11 @@ ok(sum("SECRETANSWER &lt;b&gt;1 &lt; 2" in x for x in _t.texts()) == 1 and not a
 _h.files["in-b7.json"] = {"at": clock.now().isoformat(), "messages": [{"text": "written to MS Brain"}]}
 with contextlib.redirect_stdout(_log):
     _k.step(); _k.step()
-ok(len(_h.fired) == 2 and _h.fired[1][1]["bot"] == "ms-brain" and _h.fired[1][1]["key"] == "b7", "what he writes to the MS Brain bot is passed on too, once")
+ok(len(_h.fired) == 2 and len(_h.saved) == 1, "what he writes to the MS Brain bot starts Claude too, once")
 with contextlib.redirect_stdout(_log):
     _t.write(voice={"file_id": "f1", "duration": 9}); _a._listen_once(50); _t.queue.clear()
     _k.finish()
-ok(len(_h.fired) == 3 and _h.fired[2][1]["messages"][0]["voice"] and any("I heard" in x and "SECRETVOICE" in x for x in _t.texts()),
+ok(len(_h.fired) == 3 and _h.saved[1][1]["messages"][0]["voice"] and any("I heard" in x and "SECRETVOICE" in x for x in _t.texts()),
    "a voice note is written out, shown to him, and passed on before the run ends")
 _n = len(_h.fired)
 with contextlib.redirect_stdout(_log):
@@ -832,12 +836,13 @@ with contextlib.redirect_stdout(_log):
     _t.write("hi", chat={"id": 777}); _a._listen_once(50); _t.queue.clear(); _k.finish()
 ok(len(_h.fired) == _n, "a message from any other Telegram account never reaches Claude")
 with contextlib.redirect_stdout(_log):
-    _t.write("SECRETWORDS x", forward_origin={"type": "user"}); _a._listen_once(50); _t.queue.clear(); _k.finish()
-ok(_h.fired[-1][1]["messages"][0]["forwarded"] is True, "a forwarded message is marked as someone else's words")
+    _h.busy = 1; _t.write("SECRETWORDS x sk-ant-abcdefgh12345", forward_origin={"type": "user"}); _a._listen_once(50); _t.queue.clear(); _k.finish()
+ok(_h.saved[-1][1]["messages"][0]["forwarded"] is True and "sk-ant" not in _json.dumps(_h.saved[-1][1]),
+   "a forwarded message is marked as someone else's words; a key pasted by mistake is removed; a busy moment is retried")
 _h.status = 401
 with contextlib.redirect_stdout(_log):
     _t.write("SECRETWORDS again"); _a._listen_once(50); _t.queue.clear(); _k.finish()
-ok("not passed on" in _t.texts()[-1], "if Claude can't be reached he is told, not left waiting")
+ok("is saved, but Claude couldn't start" in _t.texts()[-1], "if Claude can't start he is told, and the message is kept")
 ok("SECRET" not in _log.getvalue() and "SECRET" not in _json.dumps(_a.state) and "OLDANSWER" not in _json.dumps(_a.state),
    "his words, Claude's answers and the keys never appear in the public log or the saved state")
 with contextlib.redirect_stdout(_log):

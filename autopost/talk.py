@@ -1,16 +1,18 @@
 """Talk to Claude from Telegram: a plain message or voice note to this bot starts Claude, and Claude's answer comes
 back to the same chat.
 
-You write -> this bot (already listening) starts a Claude run with your words -> Claude works in the private ms-brain
-repo and leaves its answer in ms-brain inbox/telegram/ -> this bot reads that folder and sends you the answer.
+You write -> this bot (already listening) saves your words in the private ms-brain repo (inbox/telegram/) and starts a
+Claude run -> Claude does the work and leaves its answer in the same folder -> this bot sends you the answer. Because
+your words are saved before Claude starts, a message is never lost if Claude can't start at that moment.
 
 This repo and its Actions logs are public. So your words and Claude's answers are never printed, never put in an
 error message and never saved here: the state only keeps file names of answers already sent. Only messages whose
 sender is your own Telegram account are passed on. Claude can change drafts, scripts and the schedule, but it can
 never approve: posting still needs your tap.
 
-Secrets: CLAUDE_TALK_TOKEN (starts that one Claude task, nothing else) and BRAIN_READ_TOKEN (GitHub, read-only,
-ms-brain only). Without them the bot behaves as before."""
+Secrets: CLAUDE_TALK_TOKEN (starts that one Claude task, nothing else) and BRAIN_TOKEN (GitHub, only ms-brain,
+Contents: read and write). Without them the bot behaves as before."""
+import base64
 import json
 import queue
 import re
@@ -41,6 +43,8 @@ WHISPER = ("faster-whisper==1.2.1", "av==18.0.0")     # newer av breaks this ver
 WHISPER_MODEL = "large-v3-turbo"
 NAME = re.compile(r"(in|out)-([bd]\d+)(?:-\d+)?\.json$")
 
+SECRET = re.compile(r"sk-ant-[\w-]{8,}|gh[pousr]_\w{20,}|github_pat_\w{20,}|\b\d{8,10}:[\w-]{30,}|EAA\w{40,}|ya29\.[\w-]{20,}")
+
 
 class TalkError(Exception):
     """Carries only a short reason that is safe in public logs."""
@@ -70,7 +74,7 @@ class Talk:
         self.a = agent
         self.http = http
         self.token = env("CLAUDE_TALK_TOKEN")
-        self.reader = env("BRAIN_READ_TOKEN")
+        self.brain = env("BRAIN_TOKEN")
         owner = (env("GITHUB_REPOSITORY") or "/").split("/")[0]
         self.repo = env("BRAIN_REPO") or f"{owner}/ms-brain"
         self.transcribe = heard or transcribe
@@ -82,7 +86,7 @@ class Talk:
 
     @property
     def on(self):
-        return bool(self.token and self.reader)
+        return bool(self.token and self.brain)
 
     # ------------------------------------------------------------------ your messages
     def take(self, update):
@@ -181,37 +185,66 @@ class Talk:
             t.join(timeout=300)
         self.step(force=True)
 
-    def pass_on(self, batch, bot="daaku"):
-        payload = {"key": batch[0]["key"], "bot": bot, "at": batch[0]["at"], "messages": []}
+    def pass_on(self, batch):
+        """Saves your messages for Claude, then starts Claude."""
+        key = batch[0]["key"]
+        note = {"key": key, "bot": "daaku", "at": batch[0]["at"], "messages": []}
         for m in batch:
-            payload["messages"].append({k: m[k] for k in ("text", "voice", "forwarded", "note", "about", "quoted") if k in m})
+            note["messages"].append({k: m[k] for k in ("text", "voice", "forwarded", "note", "about", "quoted") if k in m})
         for k in ("about", "quoted"):        # the usual case: one thing is being talked about
             seen = [m[k] for m in batch if k in m]
             if seen and all(s == seen[0] for s in seen):
-                payload[k] = seen[0]
-                for m in payload["messages"]:
+                note[k] = seen[0]
+                for m in note["messages"]:
                     m.pop(k, None)
         try:
-            link = self.fire(json.dumps(payload, ensure_ascii=False))
+            self.save(f"in-{key}.json", SECRET.sub("[removed: looks like a secret key]", json.dumps(note, ensure_ascii=False, indent=2)))
+        except TalkError as e:
+            print("talk: couldn't save for Claude:", e)
+            self.tell(f"⚠️ I couldn't pass this to Claude ({e}). Please send it again in a few minutes.")
+            return
+        self.start_claude()
+
+    def save(self, name, text):
+        """A new file in the private repo. A second try with the same name can't make a second copy."""
+        body = {"message": "telegram: message in [skip ci]", "branch": "main", "content": base64.b64encode(text.encode()).decode()}
+        for attempt in range(4):
+            try:
+                r = self.http.put(f"https://api.github.com/repos/{self.repo}/contents/{FOLDER}/{name}", json=body, timeout=30,
+                                  headers={"Authorization": f"Bearer {self.brain}", "X-GitHub-Api-Version": "2022-11-28"})
+                code = r.status_code
+            except requests.RequestException:
+                code = 0
+            if code in (200, 201) or (code == 422 and attempt):      # 422 on a retry: the first try did save it
+                return
+            if code in (401, 403, 404):
+                raise TalkError("the BRAIN_TOKEN secret is wrong, expired, or can't write to ms-brain")
+            _time.sleep(2 * (attempt + 1))                           # 409: someone else saved at the same moment
+        raise TalkError(f"GitHub didn't answer, code {code}")
+
+    def start_claude(self):
+        self.a.state["talk_at"] = clock.now().isoformat(timespec="seconds")
+        try:
+            link = self.fire()
         except TalkError as e:
             print("talk: couldn't start Claude:", e)
-            self.tell(f"⚠️ I couldn't reach Claude ({e}). Your message was not passed on; please send it again later.")
-            return False
-        self.a.state["talk_at"] = clock.now().isoformat(timespec="seconds")
+            self.tell(f"⚠️ Your message is saved, but Claude couldn't start right now ({e}). It is picked up on the "
+                      "Strategist's next run (every 2 hours, 10 AM to midnight), or write again later.")
+        else:
+            print("talk: passed on")
+            self.tell("🧠 Claude is on it. The answer comes here."
+                      + (f"\n<a href=\"{esc(link)}\">Watch it work</a>" if link.startswith("https://claude.ai/") else ""), html=True)
         self.a.state.save("talk")
-        print("talk: passed on")
-        self.tell("🧠 Claude is on it. The answer comes here."
-                  + (f"\n<a href=\"{esc(link)}\">Watch it work</a>" if link.startswith("https://claude.ai/") else ""), html=True)
-        return True
 
-    def fire(self, text):
+    def fire(self):
+        """Starts the Telegram desk task. It carries no words: the run reads them from ms-brain."""
         url = FIRE_URL.format(env("CLAUDE_TALK_TASK") or TASK_ID)
         for attempt in range(3):
             try:
-                r = self.http.post(url, timeout=60, json={"text": text[:65000]},
-                                   headers={"Authorization": f"Bearer {self.token}", "anthropic-version": "2023-06-01"})
+                r = self.http.post(url, timeout=60, json={}, headers={"Authorization": f"Bearer {self.token}",
+                                                                      "anthropic-version": "2023-06-01"})
             except requests.RequestException:
-                raise TalkError("no connection") from None     # it may have started: never send it twice blindly
+                raise TalkError("no connection") from None     # it may have started: never start it twice blindly
             if r.status_code == 200:
                 return str((r.json() or {}).get("claude_code_session_url") or "")
             if r.status_code == 503 and attempt < 2:
@@ -223,10 +256,10 @@ class Talk:
 
     def _get(self, path, **headers):
         return self.http.get(f"https://api.github.com/repos/{self.repo}/contents/{path}", params={"ref": "main"}, timeout=30,
-                             headers={"Authorization": f"Bearer {self.reader}", "X-GitHub-Api-Version": "2022-11-28", **headers})
+                             headers={"Authorization": f"Bearer {self.brain}", "X-GitHub-Api-Version": "2022-11-28", **headers})
 
     def deliver(self):
-        """Sends Claude's new answers (out-*), and passes on what you wrote to the MS Brain bot (in-b*)."""
+        """Sends Claude's new answers (out-*), and starts Claude for what you wrote to the MS Brain bot (in-b*)."""
         extra = {"If-None-Match": self.etag} if self.etag else {}
         r = self._get(FOLDER, Accept="application/vnd.github+json", **extra)
         if r.status_code in (304, 404):
@@ -247,17 +280,20 @@ class Talk:
                 if g.status_code != 200:
                     return                        # try the whole list again on the next look
                 waiting.append((m, name, json.loads(g.content)))
+        start = False
         waiting.sort(key=lambda w: w[2].get("at") or "")
         for m, name, body in waiting:
             fresh = clock.now() - datetime.fromisoformat(body["at"]) < timedelta(hours=MAX_AGE_H)
             if m.group(1) == "out" and fresh:
                 self.tell(body["text"])
             elif m.group(1) == "in" and fresh and m.group(2) not in answered:
-                self.pass_on([{"key": m.group(2), "at": body["at"], **x} for x in body["messages"]], bot="ms-brain")
+                start = True
             sent.append(name)
         if waiting:
             self.a.state["talk_sent"] = sent[-KEEP_SENT:]
             self.a.state.save("talk")
+        if start:
+            self.start_claude()
         self.etag = r.headers.get("ETag")
 
     def tell(self, text, html=False):

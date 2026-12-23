@@ -34,7 +34,7 @@ Messages you get: previews, the evening summary, "⚠️ Not approved yet" remin
 comes back in the same chat. Reply to a preview to talk about that reel. Claude can change scripts, drafts and the
 schedule; it can never approve. Only the owner's own Telegram account is passed on, and nothing that is said is
 saved or logged in this public repo. Needs two secrets: `CLAUDE_TALK_TOKEN` (the API token of the "Telegram desk"
-scheduled task on claude.ai) and `BRAIN_READ_TOKEN` (a fine-grained GitHub token: only ms-brain, Contents: read-only).
+scheduled task on claude.ai) and `BRAIN_TOKEN` (a fine-grained GitHub token: only ms-brain, Contents: read and write).
 
 ## One-time setup
 
