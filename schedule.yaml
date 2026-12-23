@@ -1729,3 +1729,51 @@ posts:
     type: story
     title: "Video story: Dukaan Diaries ep 10 teaser (7 s)"
     media: media/stories/2026-12-23-dd-ep10-kabaad-dugna-teaser.mp4
+
+  # ───────────── Thu 24 Dec · reels ─────────────
+  - id: thu-dd-ep11-300-meter-wapas
+    when: 2026-12-24 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 11: 300 meter wapas (55 s)"
+    media: media/reels/2026-12-24-dd-ep11-300-meter-wapas.mp4
+    cover: media/covers/2026-12-24-dd-ep11-300-meter-wapas-cover.jpg
+    caption: |
+      Shade galat hone se aapka maal kitni baar wapas aata hai? A) kabhi nahi B) mahine mein 1-2 baar C) har hafte. Comment karo.
+
+      Do lot dekhne mein ek jaise, dhoop mein rang alag. Parchi packing mein giri, 300 meter ka order wapas, bhaada dono taraf ka.
+      Humara tareeka:
+      → har lot ka QR tag, grey se packing tak thaan ke saath
+      → packing pe thaan ki photo, shade card ke saath
+      → dispatch pe sirf wahi lot scan hota hai jo order mein likha hai
+
+      Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj doosra. Follow karo, aaj raat 9:30: ginti ke liye 2 din dukaan band?
+      Ye reel apne dispatch incharge ko bhejo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #textileindustry #dyeinghouse #fabricmanufacturer #textileprocessing #modernsolution
+    youtube:
+      title: "Dukaan Diaries Ep 11: 300 meter wapas"
+      description: |
+        Shade galat hone se aapka maal kitni baar wapas aata hai? A) kabhi nahi B) mahine mein 1-2 baar C) har hafte. Comment karo.
+
+        Do lot dekhne mein ek jaise, dhoop mein rang alag. Parchi packing mein giri, 300 meter ka order wapas, bhaada dono taraf ka.
+        Humara tareeka:
+        → har lot ka QR tag, grey se packing tak thaan ke saath
+        → packing pe thaan ki photo, shade card ke saath
+        → dispatch pe sirf wahi lot scan hota hai jo order mein likha hai
+
+        Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj doosra. Follow karo, aaj raat 9:30: ginti ke liye 2 din dukaan band?
+        Ye reel apne dispatch incharge ko bhejo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #textileindustry #dyeinghouse #fabricmanufacturer #textileprocessing #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "dyeing"]
+    first_comment: "Aapke yahan shade galat jaane ki sabse badi wajah kya hai? Jaise: parchi gir gayi, ya do lot ek jaise dikhe"
+
+  - id: thu-dd-ep11-300-meter-wapas-teaser-story
+    when: 2026-12-24 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 11 teaser (7 s)"
+    media: media/stories/2026-12-24-dd-ep11-300-meter-wapas-teaser.mp4
