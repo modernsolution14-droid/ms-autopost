@@ -2023,3 +2023,94 @@ posts:
     type: story
     title: "Video story: Seekho #13 teaser (7 s)"
     media: media/stories/2026-12-25-seekho-ginti-ke-liye-2-teaser.mp4
+
+  # ───────────── Sat 26 Dec · reels ─────────────
+  - id: sat-seekho-system-chori-rokega
+    when: 2026-12-26 13:30
+    type: reel
+    title: "Reel · Seekho #14: System chori rokega? (58 s)"
+    media: media/reels/2026-12-26-seekho-system-chori-rokega.mp4
+    cover: media/covers/2026-12-26-seekho-system-chori-rokega-cover.jpg
+    caption: |
+      Tiles ka kaam hai? Roz ek naya ilaaj, follow karo.
+
+      Sach: koi system chori nahi rokta. CCTV bhi, software bhi, phir bhi 40 box tile kam. Par stock ka farak kis din shuru hua, ye pata chal sakta hai. Teen ilaaj:
+      1. Bina phone ke: roz shaam ek rack ki ginti, malik khud
+      2. Phone se: har truck ki kaanta parchi aur har bill ki photo, ek group mein
+      3. System: har bill se stock apne aap ghate, shaam ko farak aapke phone pe
+
+      Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj paanchva. Khud counter pe baithte ho toh roz ki ginti kaafi hai. Aaj raat 9:30: signal zero.
+      Ye reel apne partner ko bhejo.
+
+      #tilesdealer #sanitaryware #tilesbusiness #stockmanagement #modernsolution
+    youtube:
+      title: "40 box tile kam, CCTV bhi thi. Farak kab shuru hua? | Seekho"
+      description: |
+        Aapko stock ka farak kitne din baad pata chalta hai? A) usi din B) mahine mein C) saal ki ginti pe. Comment karo.
+
+        Sach: koi system chori nahi rokta. CCTV bhi, software bhi, phir bhi 40 box tile kam. Par farak kis din shuru hua, ye pata chal sakta hai. Teen ilaaj:
+        1. Bina phone ke: roz shaam ek rack ki ginti, malik khud
+        2. Phone se: har truck ki kaanta parchi aur har bill ki photo, ek group mein
+        3. System: har bill se stock apne aap ghate, shaam ko farak aapke phone pe
+
+        Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj paanchva. Khud counter pe baithte ho toh roz ki ginti kaafi hai. Follow karo, aaj raat 9:30: signal zero.
+        Ye reel apne partner ko bhejo.
+
+        #tilesdealer #sanitaryware #tilesbusiness #stockmanagement #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "tiles & sanitaryware dealer"]
+    first_comment: "Aapko stock ka farak kitne din baad pata chalta hai? Jaise: usi din, ya saal ki ginti pe"
+
+  - id: sat-seekho-system-chori-rokega-teaser-story
+    when: 2026-12-26 13:32
+    type: story
+    title: "Video story: Seekho #14 teaser (7 s)"
+    media: media/stories/2026-12-26-seekho-system-chori-rokega-teaser.mp4
+
+  - id: sat-dd-ep12-signal-zero-part-1
+    when: 2026-12-26 21:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 12: Signal zero (Part 1) (58 s)"
+    media: media/reels/2026-12-26-dd-ep12-signal-zero-part-1.mp4
+    cover: media/covers/2026-12-26-dd-ep12-signal-zero-part-1-cover.jpg
+    caption: |
+      Aapke godown mein phone ka signal kaisa hai? A) poora B) kabhi kabhi C) bilkul nahi. Comment karo.
+
+      Godown mein signal zero, stock ki entry copy mein. Munshi copy mein likhta hai, raat ko phone mein chadhata hai, aadhi bori ginti se bahar. App laga, wo bhi 'loading'.
+      Humara tareeka (poora Part 2 mein, kal 1:30 PM):
+      → godown mein network laane ki zaroorat nahi
+      → copy mein ek bhi line nahi
+      → har shaam har bori ka hisaab, vazan ke saath, malik ke phone pe
+
+      Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj teesra. Follow karo taaki Part 2 na chhoote.
+      Ye reel apne godown munshi ko bhejo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #ricemill #agribusiness #godown #warehouse #modernsolution
+    youtube:
+      title: "200 bori ki entry gayab? Godown mein signal zero | Dukaan Diaries"
+      description: |
+        Aapke godown mein phone ka signal kaisa hai? A) poora B) kabhi kabhi C) bilkul nahi. Comment karo.
+
+        Godown mein signal zero, stock ki entry copy mein. Munshi copy mein likhta hai, raat ko phone mein chadhata hai, aadhi bori ginti se bahar. App laga, wo bhi 'loading'.
+        Humara tareeka (poora Part 2 mein, kal 1:30 PM):
+        → godown mein network laane ki zaroorat nahi
+        → copy mein ek bhi line nahi
+        → har shaam har bori ka hisaab, vazan ke saath, malik ke phone pe
+
+        Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj teesra. Follow karo taaki Part 2 na chhoote.
+        Ye reel apne godown munshi ko bhejo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #ricemill #agribusiness #godown #warehouse #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "rice mill"]
+    first_comment: "Aapke godown mein phone ka signal kaisa hai? Jaise: poora, kabhi kabhi, ya bilkul nahi"
+
+  - id: sat-dd-ep12-signal-zero-part-1-teaser-story
+    when: 2026-12-26 21:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 12 teaser (7 s)"
+    media: media/stories/2026-12-26-dd-ep12-signal-zero-part-1-teaser.mp4
