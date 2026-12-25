@@ -2114,3 +2114,51 @@ posts:
     type: story
     title: "Video story: Dukaan Diaries ep 12 teaser (7 s)"
     media: media/stories/2026-12-26-dd-ep12-signal-zero-part-1-teaser.mp4
+
+  # ───────────── Sun 27 Dec · reels ─────────────
+  - id: sun-dd-ep12-signal-zero-part-2
+    when: 2026-12-27 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 12: Signal zero (Part 2) (58 s)"
+    media: media/reels/2026-12-27-dd-ep12-signal-zero-part-2.mp4
+    cover: media/covers/2026-12-27-dd-ep12-signal-zero-part-2-cover.jpg
+    caption: |
+      Aapke godown ki entry kaun karta hai? A) munshi copy mein B) guard gate pe C) koi nahi. Comment karo.
+
+      Part 2: godown mein signal zero, phir bhi 200 bori ka hisaab usi shaam malik ke phone pe.
+      Humara tareeka:
+      → phone bina network ke bori ka tag scan karke entry rakh leta hai
+      → munshi gate se guzarta hai jahan signal hai, entry apne aap chali jaati hai
+      → copy mein ek bhi line nahi, hisaab usi shaam poora
+
+      Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj teesra poora. Follow karo, kal 1:30 PM: 100 mein 7 piece wapas, kisne sile?
+      Ye reel apne godown munshi ko bhejo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #ricemill #agribusiness #godown #warehouse #modernsolution
+    youtube:
+      title: "200 bori ka hisaab gayab, godown mein signal zero (Part 2) | Dukaan Diaries"
+      description: |
+        Aapke godown ki entry kaun karta hai? A) munshi copy mein B) guard gate pe C) koi nahi. Comment karo.
+
+        Part 2: godown mein signal zero, phir bhi 200 bori ka hisaab usi shaam malik ke phone pe.
+        Humara tareeka:
+        → phone bina network ke bori ka tag scan karke entry rakh leta hai
+        → munshi gate se guzarta hai jahan signal hai, entry apne aap chali jaati hai
+        → copy mein ek bhi line nahi, hisaab usi shaam poora
+
+        Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj teesra poora. Follow karo, kal 1:30 PM: 100 mein 7 piece wapas, kisne sile?
+        Ye reel apne godown munshi ko bhejo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #ricemill #agribusiness #godown #warehouse #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "rice mill"]
+    first_comment: "Aapke godown ki entry kaun karta hai? Jaise: munshi copy mein, ya guard gate pe"
+
+  - id: sun-dd-ep12-signal-zero-part-2-teaser-story
+    when: 2026-12-27 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 12 teaser (7 s)"
+    media: media/stories/2026-12-27-dd-ep12-signal-zero-part-2-teaser.mp4
