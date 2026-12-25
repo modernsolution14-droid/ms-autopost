@@ -2162,3 +2162,48 @@ posts:
     type: story
     title: "Video story: Dukaan Diaries ep 12 teaser (7 s)"
     media: media/stories/2026-12-27-dd-ep12-signal-zero-part-2-teaser.mp4
+
+  - id: sun-seekho-38-hazaar-phanse
+    when: 2026-12-27 21:30
+    type: reel
+    title: "Reel · Seekho #15: 38 hazaar phanse (58 s)"
+    media: media/reels/2026-12-27-seekho-38-hazaar-phanse.mp4
+    cover: media/covers/2026-12-27-seekho-38-hazaar-phanse-cover.jpg
+    caption: |
+      Wholesaler hain? Roz ek naya ilaaj, follow karo.
+
+      Tax aapne bill ke saath de diya. Supplier ne bill portal pe chadhaya hi nahi, toh aapka credit atka, aur utna paisa jeb se bharna pada. Teen ilaaj:
+      1. Bina phone ke: purchase register mein ek khaana, 'bill chadha ya nahi'
+      2. Phone se: har mahine portal ki list apne bill se milao
+      3. System: list daalo, jo bill chhoota wo saamne, aur supplier ko message
+
+      Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj chhatha. Mahine ke 20 bill hain toh register kaafi hai. Kal 1:30 PM: 100 mein 7 piece wapas, kisne sile?
+      Ye reel apne accountant ko bhejo, aur apna hisaab CA se confirm karo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #wholesaler #manufacturer #gstindia #purchase #modernsolution
+    youtube:
+      title: "Supplier ne GST bill nahi chadhaya, credit atka. Ab kya? | Seekho"
+      description: |
+        Supplier ne bill nahi chadhaya, ye aapko kab pata chalta hai? Comment karo: us par episode banega.
+
+        Tax aapne bill ke saath de diya. Supplier ne bill portal pe chadhaya hi nahi, toh aapka credit atka, aur utna paisa jeb se bharna pada. Teen ilaaj:
+        1. Bina phone ke: purchase register mein ek khaana, 'bill chadha ya nahi'
+        2. Phone se: har mahine portal ki list apne bill se milao
+        3. System: list daalo, jo bill chhoota wo saamne, aur supplier ko message
+
+        Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj chhatha. Mahine ke 20 bill hain toh register kaafi hai. Follow karo, kal 1:30 PM: 100 mein 7 piece wapas, kisne sile?
+        Ye reel apne accountant ko bhejo, aur apna hisaab CA se confirm karo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #wholesaler #manufacturer #gstindia #purchase #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "hardware & tools wholesaler (purchase bills)"]
+    first_comment: "Aapke yahan supplier ke bill kaun milata hai? Jaise: accountant mahine ke end mein, ya koi nahi"
+
+  - id: sun-seekho-38-hazaar-phanse-teaser-story
+    when: 2026-12-27 21:32
+    type: story
+    title: "Video story: Seekho #15 teaser (7 s)"
+    media: media/stories/2026-12-27-seekho-38-hazaar-phanse-teaser.mp4
