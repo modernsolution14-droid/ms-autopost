@@ -722,6 +722,13 @@
    "media_id": "18195939043404493",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4049650967625609047"
   },
+  "fri-dd-galat-shehar": {
+   "ai_label": true,
+   "at": "2026-12-25T13:30:13+05:30",
+   "late_min": 0,
+   "media_id": "18086843549372145",
+   "permalink": "https://www.instagram.com/reel/DhXSpP0hUkp/"
+  },
   "fri-question-story": {
    "at": "2026-12-11T13:00:05+05:30",
    "late_min": 0,
@@ -2016,12 +2023,7 @@
    "message_id": 380
   }
  },
- "publishing": {
-  "fri-dd-galat-shehar": {
-   "at": "2026-12-25T13:30:00+05:30",
-   "container": "18112672751041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "fri-seekho-sunday-ki-line": "22d773d3313138d1",
   "fri-seekho-sunday-ki-line-teaser-story": "04e8c8f2361324de",
