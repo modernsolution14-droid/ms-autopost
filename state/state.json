@@ -2292,6 +2292,11 @@
    "url": "https://youtube.com/shorts/o2PS04V1dT0",
    "video_id": "o2PS04V1dT0"
   },
+  "fri-dd-galat-shehar": {
+   "at": "2026-12-25T13:32:12+05:30",
+   "url": "https://youtube.com/shorts/WSbMCEWIj7M",
+   "video_id": "WSbMCEWIj7M"
+  },
   "mon-dd-ep4-sofa-kab-aayega": {
    "at": "2026-12-14T13:32:14+05:30",
    "url": "https://youtube.com/shorts/BeolzUEX2MA",
@@ -2473,9 +2478,5 @@
    "video_id": "x7VwpSwNSQ8"
   }
  },
- "yt_uploading": {
-  "fri-dd-galat-shehar": {
-   "at": "2026-12-25T13:32:08+05:30"
-  }
- }
+ "yt_uploading": {}
 }
