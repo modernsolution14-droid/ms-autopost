@@ -2255,3 +2255,48 @@ posts:
     type: story
     title: "Video story: Dukaan Diaries ep 13 teaser (7 s)"
     media: media/stories/2026-12-28-dd-ep13-7-piece-wapas-teaser.mp4
+
+  - id: mon-seekho-19-drum-kahan
+    when: 2026-12-28 21:30
+    type: reel
+    title: "Reel · Seekho #16: 19 drum kahan? (58 s)"
+    media: media/reels/2026-12-28-seekho-19-drum-kahan.mp4
+    cover: media/covers/2026-12-28-seekho-19-drum-kahan-cover.jpg
+    caption: |
+      Factory hai? Roz ek naya ilaaj, follow karo.
+
+      Maal ka paisa aa gaya, par khaali drum nahi aaye. Bill mein maal likha hota hai, drum kahin nahi. Isliye har mahine naye drum kharidne padte hain. Teen ilaaj:
+      1. Bina phone ke: delivery parchi par ek aur khaana. Kitne drum gaye, kitne khaali aaye, party ke sign
+      2. Phone se: gaadi lautte hi khaali drum ki photo, party ke naam ke saath
+      3. System: har party ke do khaate, ek paise ka, ek drum ka. Naye order par baaki drum saamne
+
+      Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj saatvaan. 5 party hain toh parchi kaafi hai. Kal 1:30 PM: 60 AC purane rate pe kyun bik gaye?
+      Ye reel apne dispatch wale ko bhejo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #chemicalmanufacturer #paintmanufacturer #distributor #dispatch #modernsolution
+    youtube:
+      title: "Maal ka paisa aa gaya, par 19 khaali drum kahan gaye? | Seekho"
+      description: |
+        Aapka kya party ke paas reh jaata hai: drum, crate, cylinder ya pallet? Comment mein likhiye, us par episode banega.
+
+        Maal ka paisa aa gaya, par khaali drum nahi aaye. Bill mein maal likha hota hai, drum kahin nahi. Isliye har mahine naye drum kharidne padte hain. Teen ilaaj:
+        1. Bina phone ke: delivery parchi par ek aur khaana. Kitne drum gaye, kitne khaali aaye, party ke sign
+        2. Phone se: gaadi lautte hi khaali drum ki photo, party ke naam ke saath
+        3. System: har party ke do khaate, ek paise ka, ek drum ka. Naye order par baaki drum saamne
+
+        Seekho: ek problem, teen ilaaj. Maal ke 10 sawaal, aaj saatvaan. 5 party hain toh parchi kaafi hai. Follow karo, kal 1:30 PM: 60 AC purane rate pe kyun bik gaye?
+        Ye reel apne dispatch wale ko bhejo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #chemicalmanufacturer #paintmanufacturer #distributor #dispatch #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "chemical"]
+    first_comment: "Hamare hisaab se sabse zyada: drum ya crate? Aapke yahan kaunsi cheez wapas nahi aati?"
+
+  - id: mon-seekho-19-drum-kahan-teaser-story
+    when: 2026-12-28 21:32
+    type: story
+    title: "Video story: Seekho #16 teaser (7 s)"
+    media: media/stories/2026-12-28-seekho-19-drum-kahan-teaser.mp4
