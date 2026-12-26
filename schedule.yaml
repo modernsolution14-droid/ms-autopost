@@ -2207,3 +2207,51 @@ posts:
     type: story
     title: "Video story: Seekho #15 teaser (7 s)"
     media: media/stories/2026-12-27-seekho-38-hazaar-phanse-teaser.mp4
+
+  # ───────────── Mon 28 Dec · reels ─────────────
+  - id: mon-dd-ep13-7-piece-wapas
+    when: 2026-12-28 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries ep 13: 7 piece wapas (59 s)"
+    media: media/reels/2026-12-28-dd-ep13-7-piece-wapas.mp4
+    cover: media/covers/2026-12-28-dd-ep13-7-piece-wapas-cover.jpg
+    caption: |
+      Aapka maal sabse zyada kyun wapas aata hai: silaai, size ya shade? Comment karo, us par episode banega.
+
+      Garment factory. Har 100 mein 7 piece wapas. Dher lag gaya, par kis bundle ke the, kisi ko pata nahi.
+      Humara tareeka:
+      → har bundle pe ek tag: kaata, sila, pack kiya
+      → wapas aaya piece scan karo, bundle saamne
+      → packing pe bhi scan, galat size dibbe se pehle pakdo
+
+      Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj chautha. Follow karo, kal 1:30 PM Raju phir phansega: 60 AC, purana rate.
+      Ye reel apne packing incharge ko bhejo.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #garmentfactory #garmentmanufacturer #textilebusiness #factoryowner #modernsolution
+    youtube:
+      title: "100 mein 7 piece wapas. Kisne sile? | Dukaan Diaries ep 13"
+      description: |
+        Aapka maal sabse zyada kyun wapas aata hai: silaai, size ya shade? Comment karo, us par episode banega.
+
+        Garment factory. Har 100 mein 7 piece wapas. Dher lag gaya, par kis bundle ke the, kisi ko pata nahi.
+        Humara tareeka:
+        → har bundle pe ek tag: kaata, sila, pack kiya
+        → wapas aaya piece scan karo, bundle saamne
+        → packing pe bhi scan, galat size dibbe se pehle pakdo
+
+        Dukaan Diaries · Factory ke 10 chhupe nuksaan, aaj chautha. Follow karo, kal 1:30 PM Raju phir phansega: 60 AC, purana rate.
+        Ye reel apne packing incharge ko bhejo.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #garmentfactory #garmentmanufacturer #textilebusiness #factoryowner #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "garment manufacturing"]
+    first_comment: "Aapka maal sabse zyada kyun wapas aata hai? Jaise: silaai, size, ya shade"
+
+  - id: mon-dd-ep13-7-piece-wapas-teaser-story
+    when: 2026-12-28 13:32
+    type: story
+    title: "Video story: Dukaan Diaries ep 13 teaser (7 s)"
+    media: media/stories/2026-12-28-dd-ep13-7-piece-wapas-teaser.mp4
