@@ -2494,6 +2494,11 @@
    "url": "https://youtube.com/shorts/wEES0QObRhk",
    "video_id": "wEES0QObRhk"
   },
+  "sat-dd-ep12-signal-zero-part-1": {
+   "at": "2026-12-26T21:32:13+05:30",
+   "url": "https://youtube.com/shorts/41T-eq7unrg",
+   "video_id": "41T-eq7unrg"
+  },
   "sat-dd-ep2-kursi-khaali": {
    "at": "2026-12-12T13:32:12+05:30",
    "url": "https://youtube.com/shorts/zFFhw9QeqDQ",
@@ -2660,9 +2665,5 @@
    "video_id": "x7VwpSwNSQ8"
   }
  },
- "yt_uploading": {
-  "sat-dd-ep12-signal-zero-part-1": {
-   "at": "2026-12-26T21:32:10+05:30"
-  }
- }
+ "yt_uploading": {}
 }
