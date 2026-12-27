@@ -2366,11 +2366,11 @@ posts:
     title: "Video story: Dukaan Diaries teaser (7 s)"
     media: media/stories/2026-12-31-dd-laal-dabba-pakdo-teaser.mp4
 
-  - id: thu-dd-laal-dabba-pakdo-day-story
+  - id: thu-new-year-eve-wish
     when: 2026-12-31 21:30
     type: story
-    title: "Story: Dukaan Diaries: Laal dabba pakdo, cover with 'Aaj ki reel, profile par'"
-    media: media/stories/2026-12-31-dd-laal-dabba-pakdo-day.jpg
+    title: "Story: New Year's Eve wish, shutter down ('Ab aap nikliye')"
+    media: media/stories/2026-12-31-new-year-eve-wish.jpg
 
   # ───────────── Fri 1 Jan · one reel, two stories ─────────────
   - id: wed-dd-aakhri-over
@@ -2422,11 +2422,11 @@ posts:
     title: "Video story: Dukaan Diaries teaser (7 s)"
     media: media/stories/2026-12-30-dd-aakhri-over-teaser.mp4
 
-  - id: wed-dd-aakhri-over-day-story
+  - id: fri-new-year-wish
     when: 2027-01-01 21:30
     type: story
-    title: "Story: Dukaan Diaries: Aakhri over, cover with 'Aaj ki reel, profile par'"
-    media: media/stories/2026-12-30-dd-aakhri-over-day.jpg
+    title: "Story: New Year wish, shutter up ('Naya saal mubarak')"
+    media: media/stories/2027-01-01-new-year-wish.jpg
 
   # ───────────── Sat 2 Jan · one reel, two stories ─────────────
   - id: fri-dd-chhutti-par-malik
