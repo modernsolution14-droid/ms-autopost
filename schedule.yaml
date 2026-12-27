@@ -2260,7 +2260,58 @@ posts:
     title: "Video story: Seekho teaser (7 s)"
     media: media/stories/2026-12-30-seekho-saal-ke-75-din-teaser.mp4
 
-  # Tue 29 Dec 21:30: the 3D film "Phone dooba. Kaam nahi." comes here once abhay has seen it
+  - id: tue-3d-phone-dooba-aaj-raat-story
+    when: 2026-12-29 13:30
+    type: story
+    title: "Story: 3D film tonight at 9:30 PM"
+    media: media/stories/2026-12-29-3d-phone-dooba-aaj-raat.jpg
+
+  - id: tue-3d-phone-dooba
+    when: 2026-12-29 21:30
+    type: reel
+    title: "Reel · 3D film: Phone dooba. Kaam nahi. (62 s)"
+    media: media/reels/2026-12-29-3d-phone-dooba.mp4
+    cover: media/covers/2026-12-29-3d-phone-dooba-cover.jpg
+    caption: |
+      Aapka phone ek ghanta band ho jaye, toh sabse pehle kaun rukega?
+
+      Phone paani mein gira. Driver, counter, godown, sab wahin patthar ho gaye, kyunki har jawab sirf Seth ji ke paas tha.
+
+      Doosri baar wahi phone gira, par kaam nahi ruka:
+      → gaadi kahan jaani hai, ye likha hua tha
+      → rate kya hai, ye likha hua tha
+      → maal kiska hai, ye bhi likha hua tha
+
+      Aapka din bhi staff ke call uthane mein jaata hai? Comment mein MS likhiye. Hum poochenge ki aapko kaisa system chahiye, aur batayenge ki kya ban sakta hai.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #factoryowner #wholesaler #manufacturer #msmeindia #modernsolution
+    youtube:
+      title: "Phone paani mein gira, poori dukaan patthar ho gayi | 3D film"
+      description: |
+        Aapka phone ek ghanta band ho jaye, toh sabse pehle kaun rukega?
+
+        Phone paani mein gira. Driver, counter, godown, sab wahin patthar ho gaye, kyunki har jawab sirf Seth ji ke paas tha.
+
+        Doosri baar wahi phone gira, par kaam nahi ruka:
+        → gaadi kahan jaani hai, ye likha hua tha
+        → rate kya hai, ye likha hua tha
+        → maal kiska hai, ye bhi likha hua tha
+
+        Aapka din bhi staff ke call uthane mein jaata hai? Comment mein MS likhiye. Hum poochenge ki aapko kaisa system chahiye, aur batayenge ki kya ban sakta hai.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #factoryowner #wholesaler #manufacturer #msmeindia #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "3D animation", "business automation", "small business India", "factory owner", "wholesaler"]
+    first_comment: "Aapke yahan sabse pehle kaun rukega: driver, counter ya godown? Bas MS likhiye. Follow kar lijiye, warna hamara message Requests mein chhup sakta hai."
+
+  - id: tue-3d-phone-dooba-teaser-story
+    when: 2026-12-29 21:32
+    type: story
+    title: "Video story: 3D film teaser (7 s)"
+    media: media/stories/2026-12-29-3d-phone-dooba-teaser.mp4
 
   # ───────────── Wed 30 Dec · one reel, two stories ─────────────
   - id: tue-seekho-paanch-ungli-ka-test-day-story
