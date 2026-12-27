@@ -685,6 +685,17 @@ ok(cig.hidden.get("17900000000000006") == "true" and "Hidden" in ctg2.buttons[1]
 
 ok([cm.intent(t) for t in ("Interested! DM me", "Yeh kaise hota hai?", "3 baar", "🔥🔥", "Badhiya bhai", "ठीक है", "कितना खर्चा?")]
    == ["lead", "question", "answer", "praise", "praise", "other", "lead"], "comments are sorted into the right kind")
+ok(all(cm.intent(x) == "connect" for x in ["MS", "ms", "Ms 🙏", "M.S.", "m s", "#MS", "MS?", "MS sir", "MS interested",
+                                           "Modern Solution", "modern solutions", "ModernSolution", "Modren solution ji",
+                                           "MS, Surat mein textile ka kaam hai", "एमएस", "एम एस", "मॉडर्न सॉल्यूशन"]),
+   "MS or Modern Solution, however it is typed, means: wants to connect")
+_not = {x: cm.intent(x) for x in ["MS pipe ka rate kya hai", "ms sheet", "M/s Gupta Traders", "problems", "items",
+                                  "@modernsolution.in nice", "MS Dhoni", "Modern Solution kya karta hai?", "MS price?"]}
+ok("connect" not in _not.values() and _not["Modern Solution kya karta hai?"] == "question" and _not["MS price?"] == "lead",
+   "mild steel, a firm's M/s, a tag of our page and real questions are not taken for it")
+ok("business" in cm.replies("connect")[0] and "system" in cm.replies("connect")[1] and cm.EPISODE not in cm.replies("connect")
+   and len(cm.replies("connect")) == 3, "an MS comment's replies ask which business it is and what system they want")
+ok(not any("AUTOMATE" in x for k in cm.REPLIES for x in cm.replies(k)), "no ready reply asks for AUTOMATE any more")
 
 # a key without comment permission: one clear alert a day, and the run goes on
 cig.deny = True; s11["comments_ready"] = True; n = len(ctg2.sent)

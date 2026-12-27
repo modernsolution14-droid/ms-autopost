@@ -21,15 +21,21 @@ ACTIONS = ("cr", "cs", "ch", "cu", "cd", "cx")
 
 # Two replies for each kind of comment. Hinglish, no prices, no promises we can't keep.
 REPLIES = {
-    "lead": ["Shukriya! 🙏 Humein DM mein AUTOMATE likh dijiye, aapke business ke hisaab se poora tareeka samjha denge.",
+    # "connect": they did what the reel asked and wrote MS (27 Dec). We ask what they run and what system they want.
+    "connect": ["Shukriya! 🙏 Aap kaunsa business chalate hain, aur usme kaunsa kaam sabse pehle aasaan karna hai? "
+                "Yahin likh dijiye ya DM kar dijiye.",
+                "Zaroor baat karte hain! 🙌 Aapko kaisa system chahiye: order, dispatch, payment, staff, ya kuch aur? "
+                "Apna business bhi bata dijiye."],
+    "lead": ["Shukriya! 🙏 Aap kaunsa business chalate hain, aur kaisa system chahiye? DM kar dijiye, aapke kaam ke "
+             "hisaab se samjha denge.",
              "Zaroor! DM mein bas itna likh dijiye: kaunsa business hai aur roz kitne orders ya customers aate hain. "
              "Hum bata denge kahan se shuru karein."],
-    "question": ["Bahut accha sawaal! 🙏 Har business mein jawab thoda alag hota hai. DM mein AUTOMATE likhiye, "
+    "question": ["Bahut accha sawaal! 🙏 Har business mein jawab thoda alag hota hai. Apna business DM mein bata dijiye, "
                  "aapke case ka seedha jawab denge.",
                  "Accha sawaal! Aap kaunsa business chalate hain? Uske hisaab se short mein yahin bata dete hain 🙏"],
     "answer": ["Itna! 😮 Yahi number asli kahani batata hai. Isko kam kaise karein, aane wale episodes mein "
                "dikhayenge. Follow kar lijiye 🙏",
-               "Shukriya batane ke liye! 🙏 Agar yeh roz ki dikkat hai to DM mein AUTOMATE likhiye, hum bata denge "
+               "Shukriya batane ke liye! 🙏 Agar yeh roz ki dikkat hai to DM kar dijiye, hum bata denge "
                "kahan se shuru karein."],
     "praise": ["Dil se shukriya! 🙏 Aapke business mein sabse zyada time kis kaam mein jaata hai?",
                "Shukriya! 🙌 Roz ek naya business, ek nayi problem. Follow karte rahiye."],
@@ -40,12 +46,15 @@ REPLIES = {
 # goes on the list for an episode. The brain counts problems across comments; the most-asked ones get made.
 EPISODE = "Bahut zaroori baat 🙏 Is problem pe hum ek episode bana rahe hain. Follow kar lijiye, aate hi dikh jaayega."
 
+# Someone who wrote MS told us no problem yet, so their third option says you are messaging them.
+CONNECT_DM = "Shukriya! 🙏 Aapko DM kar rahe hain, wahin baat karte hain."
+
 
 def replies(kind):
-    return REPLIES.get(kind, REPLIES["other"]) + [EPISODE]
+    return REPLIES.get(kind, REPLIES["other"]) + [CONNECT_DM if kind == "connect" else EPISODE]
 
 
-LABELS = {"lead": "wants details", "question": "a question", "answer": "answered our question",
+LABELS = {"connect": "wants to connect", "lead": "wants details", "question": "a question", "answer": "answered our question",
           "praise": "praise", "other": "comment"}
 
 _LEAD = {"automate", "automation", "interested", "intrested", "interest", "price", "pricing", "cost", "kitna", "kitne",
@@ -59,9 +68,30 @@ _PRAISE = {"nice", "good", "great", "superb", "awesome", "amazing", "wow", "badh
            "zabardast", "sahi", "best", "love", "helpful", "useful", "op", "osm", "bdiya", "shandaar", "accha", "acha"}
 _PRAISE_EMOJI = "🔥👍👏❤😍🙌💯⭐✨💪😂🤣😄"
 
+# The reels ask owners to comment "MS" or "Modern Solution". In our audience MS is also mild steel (MS pipe, MS sheet),
+# and M/s stands before a firm's name, so those don't count.
+_NOT_US = ("pipe|pipes|sheet|sheets|rod|rods|angle|angles|plate|plates|steel|channel|bar|bars|flat|beam|tube|tubes|coil|"
+           "wire|scrap|patti|sariya|excel|office|word|dhoni")
+_INVITE = re.compile(r"(?<![\w@/.])(?:m[.\s]?s(?![\w/])(?!\.\w)(?!\W+(?:" + _NOT_US + r")\b)"
+                     r"|(?:modern|modren|mordern|morden)\s*solutions?(?!\w))"
+                     r"|एम\.?\s?एस(?![\u0900-\u097F])|म[ॉाो]डर्न\s*स[ॉो]ल्यू?शन")
+
+
+def _wants_to_connect(t):
+    """They wrote the word the reel asked for. A real question about us ("Modern Solution kya karta hai?") stays a
+    question, so it gets an answer."""
+    if not _INVITE.search(t):
+        return False
+    rest = _INVITE.sub(" ", t)
+    if not re.search(r"[^\W\d_]", rest):
+        return True                 # only MS, with or without emojis and punctuation
+    return not ("?" in rest or set(re.findall(r"[a-z]+", rest)) & _QUESTION or any(w in rest for w in _HINDI_QUESTION))
+
 
 def intent(text):
     t = (text or "").lower()
+    if _wants_to_connect(t):
+        return "connect"
     words = set(re.findall(r"[a-z]+", t))
     if words & _LEAD or any(w in t for w in _HINDI_LEAD):
         return "lead"
