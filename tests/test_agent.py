@@ -853,6 +853,27 @@ ok(runner.wants_post_now("isko abhi post kar do") and runner.wants_post_now("pos
    and not runner.wants_post_now("yeh wala post mat karo abhi"), "'don't post it' is never read as 'post it'")
 _mg = state_mod.merge({"talk_sent": ["a", "b"], "talk_at": "2"}, {"talk_sent": ["b", "c"], "talk_at": "1"})
 ok(_mg["talk_sent"] == ["a", "b", "c"] and _mg["talk_at"] == "2", "two runs' records of delivered answers are combined")
+# ---- keys never appear in error messages
+import autopost.instagram as igmod
+def _error(fn):
+    try: fn()
+    except Exception as e: return str(e)
+    return ""
+def _offline(method, url, params=None, **k):
+    raise requests.ConnectionError("can't reach " + requests.Request(method, url, params=params).prepare().url)
+class _Echo:
+    ok, status_code = False, 400
+    def json(self): return {"error": {"message": "Malformed access token KEY123", "code": 100}}
+_old_ig, _old_tg = igmod.session, tgmod.session
+igmod.session = type("S", (), {"request": staticmethod(_offline)})
+tgmod.session = type("S", (), {"post": staticmethod(lambda url, **k: _offline("POST", url))})
+_e = [_error(lambda: Instagram("KEY123", "1")._call("GET", "1/media")), _error(lambda: tgmod.Telegram("9:KEY123", "1").send("hi"))]
+igmod.session = type("S", (), {"request": staticmethod(lambda *a, **k: _Echo())})
+_e.append(_error(lambda: Instagram("KEY123", "1")._call("GET", "1/media")))
+igmod.session, tgmod.session = _old_ig, _old_tg
+ok(all(_e) and not any("KEY123" in x for x in _e) and "ConnectionError" in _e[0] and "Malformed" in _e[2],
+   "an error message still says what went wrong, but never contains a key")
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):

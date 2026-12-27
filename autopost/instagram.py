@@ -58,7 +58,7 @@ class Instagram:
                 r = session.request(method, url, params=params if q else None,
                                     data=None if q else params, timeout=60)
             except requests.RequestException as e:
-                last = IGError(f"network error: {e}", transient=True)
+                last = IGError(f"network error: {type(e).__name__}", transient=True)   # its text can hold the key
             else:
                 try:
                     body = r.json()
@@ -71,6 +71,8 @@ class Instagram:
                 msg = err.get("error_user_msg") or err.get("message") or f"HTTP {r.status_code}"
                 if err.get("code") == 190:
                     msg = "Instagram key expired or was removed. Generate a new one in the Meta app and update IG_ACCESS_TOKEN. " + msg
+                if self.token:
+                    msg = msg.replace(self.token, "***")
                 last = IGError(msg,
                                code=code, subcode=err.get("error_subcode"), status=r.status_code,
                                transient=bool(err.get("is_transient")) or r.status_code >= 500 or code in TRANSIENT_CODES)

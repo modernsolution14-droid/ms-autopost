@@ -37,7 +37,7 @@ class Telegram:
                     continue
                 if quiet:
                     return None
-                raise RuntimeError(f"Telegram {method} failed: {e}")
+                raise RuntimeError(f"Telegram {method} failed: {type(e).__name__}") from None   # its text can hold the key
         if not body.get("ok"):
             if quiet:
                 return None
