@@ -2206,155 +2206,12 @@ posts:
       tags: ["Modern Solution", "business automation", "small business India", "wholesale business", "dispatch system", "3D animation"]
     first_comment: "Aapke yahan do order ek saath aa jayein, to pehle kiska maal jaata hai? Vaada, purana customer, ya jo zyada phone kare?"
 
-
-  # ───────────── Mon 28 Dec · reels ─────────────
-
-  # ───────────── Tue 29 Dec · reels ─────────────
-  - id: tue-dd-60-ac-purana-rate
+  # ───────────── Mon 28 Dec · one reel, two stories ─────────────
+  - id: wed-seekho-saal-ke-75-din-day-story
     when: 2026-12-28 13:30
-    type: reel
-    title: "Reel · Dukaan Diaries: 60 AC, purana rate (ulti reel) (58 s)"
-    media: media/reels/2026-12-29-dd-60-ac-purana-rate.mp4
-    cover: media/covers/2026-12-29-dd-60-ac-purana-rate-cover.jpg
-    caption: |
-      Aapke group mein jo rate list padi hai, wo kis mahine ki hai?
-
-      60 AC purane rate pe bik gaye. Ye kahani ulti chalti hai, isliye galti kiski thi, ye aakhir mein pata chalta hai.
-
-      Humara tareeka:
-      → har rate ke saath aakhri taareekh
-      → taareekh nikli, toh us rate pe bill banega hi nahi
-      → chhoti dukaan? List ke upar haath se taareekh likh do, kaafi hai
-
-      Ye reel apne salesman ko bhejo.
-      Follow karo, aaj raat 9:30 PM: aapke saal ke 75 din kaun le jaata hai?
-      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-
-      #acdealer #electronicsdealer #distributor #wholesaler #modernsolution
-    youtube:
-      title: "Rate badla, phir bhi purane rate pe bill kyun bana? | Dukaan Diaries"
-      description: |
-        Aapke group mein jo rate list padi hai, wo kis mahine ki hai?
-
-        60 AC purane rate pe bik gaye. Ye kahani ulti chalti hai, isliye galti kiski thi, ye aakhir mein pata chalta hai.
-
-        Humara tareeka:
-        → har rate ke saath aakhri taareekh
-        → taareekh nikli, toh us rate pe bill banega hi nahi
-        → chhoti dukaan? List ke upar haath se taareekh likh do, kaafi hai
-
-        Ye reel apne salesman ko bhejo.
-        Follow karo, aaj raat 9:30 PM: aapke saal ke 75 din kaun le jaata hai?
-        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-
-        #acdealer #electronicsdealer #distributor #wholesaler #modernsolution
-
-        Instagram: @modernsolution.in
-      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "AC & appliance dealer"]
-    first_comment: "Aapke group mein jo rate list padi hai, us par taareekh likhi hai? Jaise: haan, ya mahine ka andaza"
-
-  - id: tue-dd-60-ac-purana-rate-teaser-story
-    when: 2026-12-28 13:32
     type: story
-    title: "Video story: Dukaan Diaries teaser (7 s)"
-    media: media/stories/2026-12-29-dd-60-ac-purana-rate-teaser.mp4
-
-  - id: tue-seekho-paanch-ungli-ka-test
-    when: 2026-12-29 21:30
-    type: reel
-    title: "Reel · Seekho: Paanch ungli ka test (56 s)"
-    media: media/reels/2026-12-29-seekho-paanch-ungli-ka-test.mp4
-    cover: media/covers/2026-12-29-seekho-paanch-ungli-ka-test-cover.jpg
-    caption: |
-      Aapki kitni ungliyan mudi? 0 se 5, bas number likhiye.
-
-      Paanch sawaal, har haan pe ek ungli. Aakhir mein pata chalega: aap malik hain, ya apne hi business ka enquiry counter.
-
-      Ek ungli aaj hi khol sakte hain:
-      → kiska maal pehle jaayega, ye list deewar pe laga do
-      → saamaan kahan hai, rack pe number likh do
-      → udhaar kise dena hai, wo ungli aapki hi rahegi
-
-      Seekho, khelte khelte. Ye test apne partner ko bhejo, dekho kiski zyada mudti hain.
-      Follow karo, kal 1:30 PM: 6 order, 6 minute, aur malik gaayab.
-
-      #businessowner #factoryowner #wholesaler #msmeindia #modernsolution
-    youtube:
-      title: "Staff har baat malik se kyun poochta hai? 5 sawaal ka test | Seekho"
-      description: |
-        Aapki kitni ungliyan mudi? 0 se 5, bas number likhiye.
-
-        Paanch sawaal, har haan pe ek ungli. Aakhir mein pata chalega: aap malik hain, ya apne hi business ka enquiry counter.
-
-        Ek ungli aaj hi khol sakte hain:
-        → kiska maal pehle jaayega, ye list deewar pe laga do
-        → saamaan kahan hai, rack pe number likh do
-        → udhaar kise dena hai, wo ungli aapki hi rahegi
-
-        Seekho, khelte khelte. Ye test apne partner ko bhejo, dekho kiski zyada mudti hain.
-        Follow karo, kal 1:30 PM: 6 order, 6 minute, aur malik gaayab.
-
-        #businessowner #factoryowner #wholesaler #msmeindia #modernsolution
-
-        Instagram: @modernsolution.in
-      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "any owner-run business"]
-    first_comment: "Kaunsi ungli pehle kholni hai, saath mein dekhte hain. Bas MS likhiye. Follow kar lijiye, warna hamara message Requests mein chhup sakta hai."
-
-  - id: tue-seekho-paanch-ungli-ka-test-teaser-story
-    when: 2026-12-29 21:32
-    type: story
-    title: "Video story: Seekho teaser (7 s)"
-    media: media/stories/2026-12-29-seekho-paanch-ungli-ka-test-teaser.mp4
-
-  # ───────────── Wed 30 Dec · reels ─────────────
-  - id: wed-dd-aakhri-over
-    when: 2026-12-30 13:30
-    type: reel
-    title: "Reel · Dukaan Diaries: Aakhri over (55 s)"
-    media: media/reels/2026-12-30-dd-aakhri-over.mp4
-    cover: media/covers/2026-12-30-dd-aakhri-over-cover.jpg
-    caption: |
-      Aap chhutti pe hon, toh order time pe nikalta hai? Comment karo: haan ya na.
-
-      6 order, 6 minute, gaadi start, aur malik chhutti pe. Dispatch ka aakhri over, live commentary ke saath.
-
-      Match kaise jeeta:
-      → har dibbe pe rack number aur party ka naam
-      → list mein jiska vaada pehle, uska maal pehle
-      → ye sab ek shaam pehle set, isliye phone ki zaroorat nahi padi
-
-      Ye reel apne dispatch wale ko bhejo, asli khiladi wahi hai.
-      Follow karo, kal 1:30 PM: laal dabba, 10 second. Dhoondh paoge?
-      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-
-      #dispatch #wholesaler #distributor #warehouse #modernsolution
-    youtube:
-      title: "Order time pe dispatch kaise ho, jab malik chhutti pe ho? | Dukaan Diaries"
-      description: |
-        Aap chhutti pe hon, toh order time pe nikalta hai? Comment karo: haan ya na.
-
-        6 order, 6 minute, gaadi start, aur malik chhutti pe. Dispatch ka aakhri over, live commentary ke saath.
-
-        Match kaise jeeta:
-        → har dibbe pe rack number aur party ka naam
-        → list mein jiska vaada pehle, uska maal pehle
-        → ye sab ek shaam pehle set, isliye phone ki zaroorat nahi padi
-
-        Ye reel apne dispatch wale ko bhejo, asli khiladi wahi hai.
-        Follow karo, kal 1:30 PM: laal dabba, 10 second. Dhoondh paoge?
-        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
-
-        #dispatch #wholesaler #distributor #warehouse #modernsolution
-
-        Instagram: @modernsolution.in
-      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "wholesaler"]
-    first_comment: "Aapki team bhi bina phone ke gaadi nikaal de? MS likhiye, hum message karenge. Follow rakhiye, message inbox mein milega."
-
-  - id: wed-dd-aakhri-over-teaser-story
-    when: 2026-12-30 13:32
-    type: story
-    title: "Video story: Dukaan Diaries teaser (7 s)"
-    media: media/stories/2026-12-30-dd-aakhri-over-teaser.mp4
+    title: "Story: Seekho: Saal ke 75 din phone pe, cover with 'Aaj raat 9:30 baje'"
+    media: media/stories/2026-12-30-seekho-saal-ke-75-din-day.jpg
 
   - id: wed-seekho-saal-ke-75-din
     when: 2026-12-28 21:30
@@ -2373,7 +2230,7 @@ posts:
       Sab phone nahi hatenge, aur hatne bhi nahi chahiye. Par "saamaan kahan hai" aur "paisa aaya kya" jaise phone ka jawab team mein kisi ko pehle se pata hota hai. Wo ek baar likh de, sabko dikh jaaye.
 
       Seekho: ek hisaab jo har malik ko jodna chahiye. Save kar lo.
-      Follow karo, kal raat 9:30 PM: aap malik hain ya qaidi? Paanch ungli ka test.
+      Follow karo, isi hafte: aap malik hain ya qaidi? Paanch ungli ka test.
 
       #businessowner #factoryowner #timemanagement #wholesaler #modernsolution
     youtube:
@@ -2389,7 +2246,7 @@ posts:
         Sab phone nahi hatenge, aur hatne bhi nahi chahiye. Par "saamaan kahan hai" aur "paisa aaya kya" jaise phone ka jawab team mein kisi ko pehle se pata hota hai. Wo ek baar likh de, sabko dikh jaaye.
 
         Seekho: ek hisaab jo har malik ko jodna chahiye. Save kar lo.
-        Follow karo, kal raat 9:30 PM: aap malik hain ya qaidi? Paanch ungli ka test.
+        Follow karo, isi hafte: aap malik hain ya qaidi? Paanch ungli ka test.
 
         #businessowner #factoryowner #timemanagement #wholesaler #modernsolution
 
@@ -2403,11 +2260,67 @@ posts:
     title: "Video story: Seekho teaser (7 s)"
     media: media/stories/2026-12-30-seekho-saal-ke-75-din-teaser.mp4
 
-  # ───────────── Thu 31 Dec · reels ─────────────
+  # Tue 29 Dec 21:30: the 3D film "Phone dooba. Kaam nahi." comes here once abhay has seen it
+
+  # ───────────── Wed 30 Dec · one reel, two stories ─────────────
+  - id: tue-seekho-paanch-ungli-ka-test-day-story
+    when: 2026-12-30 13:30
+    type: story
+    title: "Story: Seekho: Paanch ungli ka test, cover with 'Aaj raat 9:30 baje'"
+    media: media/stories/2026-12-29-seekho-paanch-ungli-ka-test-day.jpg
+
+  - id: tue-seekho-paanch-ungli-ka-test
+    when: 2026-12-30 21:30
+    type: reel
+    title: "Reel · Seekho: Paanch ungli ka test (56 s)"
+    media: media/reels/2026-12-29-seekho-paanch-ungli-ka-test.mp4
+    cover: media/covers/2026-12-29-seekho-paanch-ungli-ka-test-cover.jpg
+    caption: |
+      Aapki kitni ungliyan mudi? 0 se 5, bas number likhiye.
+
+      Paanch sawaal, har haan pe ek ungli. Aakhir mein pata chalega: aap malik hain, ya apne hi business ka enquiry counter.
+
+      Ek ungli aaj hi khol sakte hain:
+      → kiska maal pehle jaayega, ye list deewar pe laga do
+      → saamaan kahan hai, rack pe number likh do
+      → udhaar kise dena hai, wo ungli aapki hi rahegi
+
+      Seekho, khelte khelte. Ye test apne partner ko bhejo, dekho kiski zyada mudti hain.
+      Follow karo, agli kahani aapke godown ki.
+
+      #businessowner #factoryowner #wholesaler #msmeindia #modernsolution
+    youtube:
+      title: "Staff har baat malik se kyun poochta hai? 5 sawaal ka test | Seekho"
+      description: |
+        Aapki kitni ungliyan mudi? 0 se 5, bas number likhiye.
+
+        Paanch sawaal, har haan pe ek ungli. Aakhir mein pata chalega: aap malik hain, ya apne hi business ka enquiry counter.
+
+        Ek ungli aaj hi khol sakte hain:
+        → kiska maal pehle jaayega, ye list deewar pe laga do
+        → saamaan kahan hai, rack pe number likh do
+        → udhaar kise dena hai, wo ungli aapki hi rahegi
+
+        Seekho, khelte khelte. Ye test apne partner ko bhejo, dekho kiski zyada mudti hain.
+        Follow karo, agli kahani aapke godown ki.
+
+        #businessowner #factoryowner #wholesaler #msmeindia #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Seekho", "business automation", "small business India", "WhatsApp automation", "any owner-run business"]
+    first_comment: "Kaunsi ungli pehle kholni hai, saath mein dekhte hain. Bas MS likhiye. Follow kar lijiye, warna hamara message Requests mein chhup sakta hai."
+
+  - id: tue-seekho-paanch-ungli-ka-test-teaser-story
+    when: 2026-12-30 21:32
+    type: story
+    title: "Video story: Seekho teaser (7 s)"
+    media: media/stories/2026-12-29-seekho-paanch-ungli-ka-test-teaser.mp4
+
+  # ───────────── Thu 31 Dec · one reel, two stories ─────────────
   - id: thu-dd-laal-dabba-pakdo
     when: 2026-12-31 13:30
     type: reel
-    title: "Reel · Dukaan Diaries: Laal dabba pakdo (55 s)"
+    title: "Reel · Dukaan Diaries: Laal dabba pakdo (55 s, stands by for the year-end reel)"
     media: media/reels/2026-12-31-dd-laal-dabba-pakdo.mp4
     cover: media/covers/2026-12-31-dd-laal-dabba-pakdo-cover.jpg
     caption: |
@@ -2421,7 +2334,7 @@ posts:
       → 5,000 item hain, tab system: naam likho, rack saamne
 
       Ye reel apne godown wale ko bhejo, dekho usse kitne second lagte hain.
-      Follow karo, agla: saal ke 5 ghise hue sawaal, number 1 dukaan ka nahi hai.
+      Follow karo, kal phir ek nayi kahani.
       Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
 
       #godown #warehouse #wholesaler #hardwarestore #modernsolution
@@ -2438,7 +2351,7 @@ posts:
         → 5,000 item hain, tab system: naam likho, rack saamne
 
         Ye reel apne godown wale ko bhejo, dekho usse kitne second lagte hain.
-        Follow karo, agla: saal ke 5 ghise hue sawaal, number 1 dukaan ka nahi hai.
+        Follow karo, kal phir ek nayi kahani.
         Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
 
         #godown #warehouse #wholesaler #hardwarestore #modernsolution
@@ -2453,9 +2366,71 @@ posts:
     title: "Video story: Dukaan Diaries teaser (7 s)"
     media: media/stories/2026-12-31-dd-laal-dabba-pakdo-teaser.mp4
 
-  # ───────────── Fri 1 Jan · reels ─────────────
-  - id: fri-dd-chhutti-par-malik
+  - id: thu-dd-laal-dabba-pakdo-day-story
+    when: 2026-12-31 21:30
+    type: story
+    title: "Story: Dukaan Diaries: Laal dabba pakdo, cover with 'Aaj ki reel, profile par'"
+    media: media/stories/2026-12-31-dd-laal-dabba-pakdo-day.jpg
+
+  # ───────────── Fri 1 Jan · one reel, two stories ─────────────
+  - id: wed-dd-aakhri-over
     when: 2027-01-01 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries: Aakhri over (55 s, stands by for the New Year reel)"
+    media: media/reels/2026-12-30-dd-aakhri-over.mp4
+    cover: media/covers/2026-12-30-dd-aakhri-over-cover.jpg
+    caption: |
+      Aap chhutti pe hon, toh order time pe nikalta hai? Comment karo: haan ya na.
+
+      6 order, 6 minute, gaadi start, aur malik chhutti pe. Dispatch ka aakhri over, live commentary ke saath.
+
+      Match kaise jeeta:
+      → har dibbe pe rack number aur party ka naam
+      → list mein jiska vaada pehle, uska maal pehle
+      → ye sab ek shaam pehle set, isliye phone ki zaroorat nahi padi
+
+      Ye reel apne dispatch wale ko bhejo, asli khiladi wahi hai.
+      Follow karo, kal 1:30 PM: jungle mein ek malik dikha hai.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #dispatch #wholesaler #distributor #warehouse #modernsolution
+    youtube:
+      title: "Order time pe dispatch kaise ho, jab malik chhutti pe ho? | Dukaan Diaries"
+      description: |
+        Aap chhutti pe hon, toh order time pe nikalta hai? Comment karo: haan ya na.
+
+        6 order, 6 minute, gaadi start, aur malik chhutti pe. Dispatch ka aakhri over, live commentary ke saath.
+
+        Match kaise jeeta:
+        → har dibbe pe rack number aur party ka naam
+        → list mein jiska vaada pehle, uska maal pehle
+        → ye sab ek shaam pehle set, isliye phone ki zaroorat nahi padi
+
+        Ye reel apne dispatch wale ko bhejo, asli khiladi wahi hai.
+        Follow karo, kal 1:30 PM: jungle mein ek malik dikha hai.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #dispatch #wholesaler #distributor #warehouse #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "wholesaler"]
+    first_comment: "Aapki team bhi bina phone ke gaadi nikaal de? MS likhiye, hum message karenge. Follow rakhiye, message inbox mein milega."
+
+  - id: wed-dd-aakhri-over-teaser-story
+    when: 2027-01-01 13:32
+    type: story
+    title: "Video story: Dukaan Diaries teaser (7 s)"
+    media: media/stories/2026-12-30-dd-aakhri-over-teaser.mp4
+
+  - id: wed-dd-aakhri-over-day-story
+    when: 2027-01-01 21:30
+    type: story
+    title: "Story: Dukaan Diaries: Aakhri over, cover with 'Aaj ki reel, profile par'"
+    media: media/stories/2026-12-30-dd-aakhri-over-day.jpg
+
+  # ───────────── Sat 2 Jan · one reel, two stories ─────────────
+  - id: fri-dd-chhutti-par-malik
+    when: 2027-01-02 13:30
     type: reel
     title: "Reel · Dukaan Diaries: Chhutti par malik (58 s)"
     media: media/reels/2027-01-01-dd-chhutti-par-malik.mp4
@@ -2471,7 +2446,7 @@ posts:
       → nayi party ya bada udhaar ho, tab phone zaroor aaye
 
       Us malik ko bhejo jo abhi bhi phone pe hai.
-      Follow karo, agla: register bola 4 chhutti, asli mein 14.
+      Follow karo, kal 1:30 PM: 1 photo, aur 90,000 doobe.
       Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
 
       #businessowner #factoryowner #shopowner #msmeindia #modernsolution
@@ -2488,7 +2463,7 @@ posts:
         → nayi party ya bada udhaar ho, tab phone zaroor aaye
 
         Us malik ko bhejo jo abhi bhi phone pe hai.
-        Follow karo, agla: register bola 4 chhutti, asli mein 14.
+        Follow karo, kal 1:30 PM: 1 photo, aur 90,000 doobe.
         Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
 
         #businessowner #factoryowner #shopowner #msmeindia #modernsolution
@@ -2498,7 +2473,69 @@ posts:
     first_comment: "Jhaadi wale malik aap hi hain? MS likhiye. Hum message karenge, aur follow kar lenge to wo inbox mein hi dikhega."
 
   - id: fri-dd-chhutti-par-malik-teaser-story
-    when: 2027-01-01 13:32
+    when: 2027-01-02 13:32
     type: story
     title: "Video story: Dukaan Diaries teaser (7 s)"
     media: media/stories/2027-01-01-dd-chhutti-par-malik-teaser.mp4
+
+  - id: fri-dd-chhutti-par-malik-day-story
+    when: 2027-01-02 21:30
+    type: story
+    title: "Story: Dukaan Diaries: Chhutti par malik, cover with 'Aaj ki reel, profile par'"
+    media: media/stories/2027-01-01-dd-chhutti-par-malik-day.jpg
+
+  # ───────────── Sun 3 Jan · one reel, two stories ─────────────
+  - id: tue-dd-60-ac-purana-rate
+    when: 2027-01-03 13:30
+    type: reel
+    title: "Reel · Dukaan Diaries: 60 AC, purana rate (ulti reel) (58 s)"
+    media: media/reels/2026-12-29-dd-60-ac-purana-rate.mp4
+    cover: media/covers/2026-12-29-dd-60-ac-purana-rate-cover.jpg
+    caption: |
+      Aapke group mein jo rate list padi hai, wo kis mahine ki hai?
+
+      60 AC purane rate pe bik gaye. Ye kahani ulti chalti hai, isliye galti kiski thi, ye aakhir mein pata chalta hai.
+
+      Humara tareeka:
+      → har rate ke saath aakhri taareekh
+      → taareekh nikli, toh us rate pe bill banega hi nahi
+      → chhoti dukaan? List ke upar haath se taareekh likh do, kaafi hai
+
+      Ye reel apne salesman ko bhejo.
+      Follow karo, agli kahani aapke dhande ki.
+      Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+      #acdealer #electronicsdealer #distributor #wholesaler #modernsolution
+    youtube:
+      title: "Rate badla, phir bhi purane rate pe bill kyun bana? | Dukaan Diaries"
+      description: |
+        Aapke group mein jo rate list padi hai, wo kis mahine ki hai?
+
+        60 AC purane rate pe bik gaye. Ye kahani ulti chalti hai, isliye galti kiski thi, ye aakhir mein pata chalta hai.
+
+        Humara tareeka:
+        → har rate ke saath aakhri taareekh
+        → taareekh nikli, toh us rate pe bill banega hi nahi
+        → chhoti dukaan? List ke upar haath se taareekh likh do, kaafi hai
+
+        Ye reel apne salesman ko bhejo.
+        Follow karo, agli kahani aapke dhande ki.
+        Kahani kaalpanik hai. Problem asli hai. System hum banate hain.
+
+        #acdealer #electronicsdealer #distributor #wholesaler #modernsolution
+
+        Instagram: @modernsolution.in
+      tags: ["Modern Solution", "Dukaan Diaries", "business automation", "small business India", "WhatsApp automation", "AC & appliance dealer"]
+    first_comment: "Aapke group mein jo rate list padi hai, us par taareekh likhi hai? Jaise: haan, ya mahine ka andaza"
+
+  - id: tue-dd-60-ac-purana-rate-teaser-story
+    when: 2027-01-03 13:32
+    type: story
+    title: "Video story: Dukaan Diaries teaser (7 s)"
+    media: media/stories/2026-12-29-dd-60-ac-purana-rate-teaser.mp4
+
+  - id: tue-dd-60-ac-purana-rate-day-story
+    when: 2027-01-03 21:30
+    type: story
+    title: "Story: Dukaan Diaries: 60 AC, purana rate, cover with 'Aaj ki reel, profile par'"
+    media: media/stories/2026-12-29-dd-60-ac-purana-rate-day.jpg
