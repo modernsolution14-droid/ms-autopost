@@ -47,7 +47,7 @@ REPLIES = {
 EPISODE = "Bahut zaroori baat 🙏 Is problem pe hum ek episode bana rahe hain. Follow kar lijiye, aate hi dikh jaayega."
 
 # Someone who wrote MS told us no problem yet, so their third option says you are messaging them.
-CONNECT_DM = "Shukriya! 🙏 Aapko DM kar rahe hain, wahin baat karte hain."
+CONNECT_DM = "Shukriya! 🙏 Aapko message kar rahe hain. Inbox mein na dikhe to Message Requests dekh lijiye."
 
 
 def replies(kind):
