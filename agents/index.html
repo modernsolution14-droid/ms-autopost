@@ -501,12 +501,13 @@ function plain(msg) {
 const STEP = {"Set up job": "Starting up", "Save data": "Saving what it found", "Run": "Reading Instagram, YouTube and your Telegram", "Run autopost": "Posting what's due, then listening for your taps"};
 const stepName = s => STEP[s] || (/^(Run actions|Run pip)/.test(s) ? "Getting ready" : s);
 function firstLine(t) { return String(t || "").split("\n").map(x => x.trim()).filter(x => x && !/^#/.test(x) && !/·\s*(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(x))[0] || ""; }
-const SHORT = {daaku: "Posting bot", brain: "MS Brain", analyst: "Pattern Analyst", growth: "Growth lead", reelmaker: "Reel Maker", strategist: "Strategist", campaign: "Campaign planner", trends: "Trend radar", scout: "Tech scout", seo: "SEO scout"};
+const SHORT = {daaku: "Posting bot", brain: "MS Brain", analyst: "Pattern Analyst", growth: "Growth lead", reelmaker: "Reel Maker", strategist: "Content Strategist", campaign: "Campaign planner", trends: "Trend radar", scout: "Tech scout", seo: "SEO scout", watch: "Strategist", student: "Reel student", checker: "Reel checker"};
 const ICON = {
   brain: '<path d="M4 18V10M10 18V6M16 18v-5M22 18H2"/>', analyst: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
   trends: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', scout: '<path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/>',
   seo: '<circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6"/>', growth: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
-  strategist: '<path d="M4 20h16M6 16l10-10 3 3-10 10H6z"/>', campaign: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  watch: '<path d="M4 20h16M6 16l10-10 3 3-10 10H6z"/>', student: '<path d="M3 5h6a3 3 0 013 3v12a2 2 0 00-2-2H3z"/><path d="M21 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/>',
+  checker: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>', campaign: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   reelmaker: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>', daaku: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
   you: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/>', ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>'};
 const svgIc = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id] || ICON.growth}</svg>`;
@@ -514,14 +515,16 @@ const svgIc = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id] || I
 // ---------- the map ----------
 const ROWS = [
   {label: "NUMBERS", ids: ["brain"]},
-  {label: "LEARN", ids: ["analyst"]},
-  {label: "SCOUTS", ids: ["trends", "scout", "seo"]},
+  {label: "LEARN", ids: ["analyst", "student"]},
+  {label: "SCOUTS", ids: ["watch", "scout", "seo"]},
+  {label: "PLAN", ids: ["campaign"]},
   {label: "DECIDE", ids: ["growth"]},
-  {label: "MAKE", ids: ["strategist", "campaign", "reelmaker"]},
+  {label: "MAKE", ids: ["reelmaker"]},
+  {label: "CHECK", ids: ["checker"]},
   {label: "POST", ids: ["daaku"]},
   {label: "", ids: ["you", "ig"]},
 ];
-const EDGES = [["brain","analyst"],["analyst","growth"],["trends","growth"],["scout","growth"],["seo","growth"],["growth","strategist"],["growth","campaign"],["growth","reelmaker"],["reelmaker","daaku"],["daaku","you"],["you","ig"],["ig","brain","loop"]];
+const EDGES = [["brain","analyst"],["analyst","growth"],["student","growth"],["watch","growth"],["scout","growth"],["seo","growth"],["campaign","growth"],["growth","reelmaker"],["reelmaker","checker"],["checker","daaku"],["daaku","you"],["you","ig"],["ig","brain","loop"]];
 function drawEdges() {
   const map = $("#map"); if (!map || !map.offsetWidth) return;
   const box = map.getBoundingClientRect(), pt = (id, side) => { const el = map.querySelector(`[data-node="${id}"]`); if (!el) return null;
@@ -629,12 +632,13 @@ function render() {
   const node = id => {
     if (id === "you") { const w = taps.length; return `<button class="node you ${w ? "s-warn" : ""}" data-node="you"><span class="nh"><span class="ic">${svgIc("you")}</span><span class="nn">You</span></span><span class="ns">${w ? w + " waiting for your tap" : "Approve on Telegram"}</span></button>`; }
     if (id === "ig") return `<button class="node ${postedToday.length ? "s-ok" : ""}" data-node="ig"><span class="nh"><span class="ic">${svgIc("ig")}</span><span class="nn">Instagram + YouTube</span></span><span class="ns">${postedToday.length} posted today</span></button>`;
-    const x = byId[id]; if (!x) return "";
+    const x = byId[id]; if (!x || x.a.retired) return "";
     const {a, s} = x;
     const line = s.busy ? (s.lv?.step || (s.liveRun ? "running" : "working")) : s.st === "ok" && s.next ? "Next " + when(s.next).replace(/^today /, "") : s.word;
     return `<button class="node ${a.group === "bot" ? "bot" : ""} s-${esc(s.st)}" data-node="${esc(id)}"><span class="nh"><span class="ic">${svgIc(id)}</span><span class="nn">${esc(SHORT[id] || a.name)}</span></span><span class="ns">${esc(s.busy ? "● " + line : line)}</span></button>`;
   };
-  $("#map").innerHTML = ROWS.map(r => `<div class="mrow">${r.label ? `<span class="mlabel">${r.label}</span>` : ""}${r.ids.map(node).join("")}</div>`).join("");
+  $("#map").innerHTML = ROWS.map(r => ({label: r.label, nodes: r.ids.map(node).join("")})).filter(r => r.nodes)
+    .map(r => `<div class="mrow">${r.label ? `<span class="mlabel">${r.label}</span>` : ""}${r.nodes}</div>`).join("");
   $("#map").querySelectorAll(".node").forEach(b => b.onclick = () => openSheet(b.dataset.node));
   ro.disconnect(); ro.observe($("#map")); requestAnimationFrame(drawEdges);
 
