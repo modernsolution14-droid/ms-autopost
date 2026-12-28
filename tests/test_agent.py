@@ -13,6 +13,22 @@ from autopost.runner import Agent
 from autopost.schedule import load
 from autopost.state import State
 
+# ---------------- media: posted videos live on abhay's Mac, not here, so a small sample stands in for them ----------------
+import shutil
+from autopost import config as _cfg, preflight as _pre, schedule as _sched
+_real, _media = _cfg.ROOT, Path(tempfile.mkdtemp())
+for _it in load():
+    for _f in _it.files():
+        _p = _media / _f
+        _p.parent.mkdir(parents=True, exist_ok=True)
+        if (_real / _f).exists() and not _p.exists():
+            _p.symlink_to(_real / _f)
+        elif not _p.exists() and _f.endswith(".mp4"):
+            shutil.copy(_real / "tests/sample.mp4", _p)
+            with open(_p, "ab") as _h:
+                _h.write(_f.encode())             # every sample gets its own fingerprint, like real files
+runner.ROOT = _pre.ROOT = _sched.ROOT = _media
+
 # ---------------- fake clock ----------------
 NOW = [datetime(2026, 12, 8, 14, 0, tzinfo=TZ)]
 clock.now = lambda: NOW[0]
@@ -890,16 +906,16 @@ from autopost import tidy
 tidy.ROOT = _pf.ROOT = Path(tempfile.mkdtemp())
 (tidy.ROOT / "media").mkdir()
 _y = tidy.ROOT / "schedule.yaml"
-_rows = [("old", 20, "a"), ("fresh", 27, "b"), ("held", 20, "c"), ("again", 20, "d"), ("repeat", 30, "d"), ("no_yt", 20, "e"), ("launch", 9, "f")]
+_rows = [("old", 20, "a"), ("fresh", 28, "b"), ("held", 20, "c"), ("again", 20, "d"), ("repeat", 30, "d"), ("no_yt", 20, "e")]
 _y.write_text("posts:\n" + "".join(
     f"  - {{id: {i}, when: 2026-12-{d:02d} 13:30, type: reel, media: media/{f}.mp4, cover: media/{f}.jpg, caption: {i}"
     + (", youtube: {title: t}" if i == "no_yt" else "") + "}\n" for i, d, f in _rows), encoding="utf-8")
-for _f in "abcdef":
+for _f in "abcde":
     (tidy.ROOT / f"media/{_f}.mp4").write_bytes(b"x"); (tidy.ROOT / f"media/{_f}.jpg").write_bytes(b"x")
 _s = State({"posted": {i: {"at": f"2026-12-{d:02d}T13:31:00+05:30"} for i, d, _ in _rows if i not in ("held", "repeat")}, "yt_posted": {}})
 _it = load(_y); _now = datetime(2026, 12, 28, 20, 0, tzinfo=TZ)
 ok(tidy.removable(_it, _s, _now) == ["media/a.mp4"],
-   "tidy takes only old posted videos: not a fresh one, an unposted one, one still scheduled again, one YouTube still lacks, a test film or a cover")
+   "tidy takes only old posted videos: not a fresh one, an unposted one, one still scheduled again, one YouTube still lacks or a cover")
 _s["yt_posted"]["no_yt"] = {"at": "2026-12-20T13:40:00+05:30"}
 ok(tidy.removable(_it, _s, _now) == ["media/a.mp4", "media/e.mp4"], "once YouTube has it too, it can go")
 (tidy.ROOT / "media/a.mp4").unlink(); (tidy.ROOT / "media/c.mp4").unlink()

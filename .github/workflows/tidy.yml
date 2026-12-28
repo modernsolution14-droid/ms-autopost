@@ -1,5 +1,5 @@
 name: tidy media page
-# Every night: videos posted more than 3 days ago leave the media page, so it stays under GitHub's 1 GB (autopost/tidy.py).
+# Every night: videos posted more than a day ago leave GitHub (autopost/tidy.py). abhay's copies are on his Mac.
 # Covers stay, and git history keeps every file.
 on:
   workflow_dispatch:
