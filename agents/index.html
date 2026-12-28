@@ -393,6 +393,9 @@ async function loadFast() {
   }));
   S.live = Object.values(seen);
 }
+// The voice maker runs on abhay's Mac, so it has no scheduled task and is not in agents.json. This page sees only what it pushes.
+const VOICE = {id: "voice", name: "Voice maker (your Mac)", group: "bot", kind: "mac", commits: "\\(Mac worker\\)", idle: "When your Mac is on",
+  job: "Records the Hindi voices of the coming reels, tests every take, and sends the good ones to GitHub. It looks for new scripts every hour while your Mac is on."};
 async function loadSlow() {
   const [roster, schedule, followers, config, sent, outbox, dna, decisions, ledger] = await Promise.all([
     soft(text(BRAIN, "plans/agents.json")), soft(text(POST, "schedule.yaml")), soft(text(BRAIN, "data/followers.json")),
@@ -401,6 +404,7 @@ async function loadSlow() {
   if (!roster) throw new Error("plans/agents.json is not on ms-brain main yet.");
   S.roster = JSON.parse(roster).agents;
   for (const a of S.roster) if (!a.group) a.group = a.id === "daaku" || a.id === "brain" ? "bot" : a.id === "threads" ? "chat" : "agent";
+  if (!S.roster.find(a => a.id === "voice")) S.roster.unshift(VOICE);
   if (schedule) S.items = ((jsyaml.load(schedule, {schema: jsyaml.CORE_SCHEMA}) || {}).posts || []).map(p => ({...p, at: istDate(p.when)})).filter(p => p.at).sort((a, b) => a.at - b.at);
   if (followers) S.followers = JSON.parse(followers);
   if (dna) try { S.dna = JSON.parse(dna); } catch (e) {}
@@ -449,8 +453,9 @@ function statusOf(a, now) {
   const prev = a.cron ? cronStep(a.cron, now, -1) : null, next = a.cron ? cronStep(a.cron, now, 1) : null;
   const out = {last, next, prev, runs, recent: mine.slice(0, 4), lv};
   if (a.workflow) {
+    // on a busy day other jobs push its runs off the list GitHub gives us: then its last save counts
     const live = runs.find(r => r.status !== "completed"), done = runs.find(r => r.status === "completed");
-    out.lastRun = done ? new Date(done.run_started_at || done.created_at) : null; out.liveRun = live; out.runUrl = (live || done)?.html_url;
+    out.lastRun = done ? new Date(done.run_started_at || done.created_at) : last ? last.at : null; out.liveRun = live; out.runUrl = (live || done)?.html_url;
     if (live) return {...out, word: "Working now", st: "run", busy: true};
     if (done && done.conclusion === "failure") return {...out, word: "Last run failed", st: "bad", bad: true};
     const gap = out.lastRun ? (now - out.lastRun) / MIN : 1e9;
@@ -461,6 +466,7 @@ function statusOf(a, now) {
   if (isFreshLive(lv)) return {...out, word: "Working now", st: "run", busy: true};
   if (lv && lv.state === "failed" && Date.now() - new Date(lv.updated) < DAY) return {...out, word: "Failed", st: "bad", bad: true};
   const born = a.since ? new Date(a.since + "T00:00:00+05:30") : null;
+  if (!last && !a.cron) return {...out, word: a.idle || "Works when you ask", st: ""};
   if (!last && (!prev || (born && prev < born))) return {...out, word: "First run " + ago(next), st: ""};
   const didThisRun = last && prev && last.at >= new Date(+prev - 30 * MIN);
   if (prev && !didThisRun && (now - prev) < 75 * MIN) return {...out, word: "Probably working", st: "run", busy: true, guess: true};
@@ -501,8 +507,10 @@ function plain(msg) {
 const STEP = {"Set up job": "Starting up", "Save data": "Saving what it found", "Run": "Reading Instagram, YouTube and your Telegram", "Run autopost": "Posting what's due, then listening for your taps"};
 const stepName = s => STEP[s] || (/^(Run actions|Run pip)/.test(s) ? "Getting ready" : s);
 function firstLine(t) { return String(t || "").split("\n").map(x => x.trim()).filter(x => x && !/^#/.test(x) && !/·\s*(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(x))[0] || ""; }
-const SHORT = {daaku: "Posting bot", brain: "MS Brain", analyst: "Pattern Analyst", growth: "Growth lead", reelmaker: "Reel Maker", strategist: "Content Strategist", campaign: "Campaign planner", trends: "Trend radar", scout: "Tech scout", seo: "SEO scout", watch: "Strategist", student: "Reel student", checker: "Reel checker"};
+const SHORT = {daaku: "Posting bot", brain: "MS Brain", analyst: "Pattern Analyst", growth: "Growth lead", reelmaker: "Reel Maker", strategist: "Content Strategist", campaign: "Campaign planner", trends: "Trend radar", scout: "Tech scout", seo: "SEO scout", watch: "Strategist", student: "Reel student", desk: "Telegram desk", threads: "Claude in chats", voice: "Voice maker", checker: "Reel checker"};
 const ICON = {
+  voice: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>', desk: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+  threads: '<path d="M3 4h12v9H8l-3 3v-3H3z"/><path d="M18 9h3v8h-2v3l-3-3h-5"/>',
   brain: '<path d="M4 18V10M10 18V6M16 18v-5M22 18H2"/>', analyst: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
   trends: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', scout: '<path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/>',
   seo: '<circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6"/>', growth: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
@@ -515,16 +523,18 @@ const svgIc = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id] || I
 // ---------- the map ----------
 const ROWS = [
   {label: "NUMBERS", ids: ["brain"]},
-  {label: "LEARN", ids: ["analyst", "student"]},
-  {label: "SCOUTS", ids: ["watch", "scout", "seo"]},
+  {label: "LEARN", ids: ["analyst", "student", "watch"]},
+  {label: "SCOUTS", ids: ["scout", "seo"]},
   {label: "PLAN", ids: ["campaign"]},
   {label: "DECIDE", ids: ["growth"]},
+  {label: "VOICE", ids: ["voice"]},
   {label: "MAKE", ids: ["reelmaker"]},
   {label: "CHECK", ids: ["checker"]},
   {label: "POST", ids: ["daaku"]},
   {label: "", ids: ["you", "ig"]},
+  {label: "ASK", ids: ["desk", "threads"]},
 ];
-const EDGES = [["brain","analyst"],["analyst","growth"],["student","growth"],["watch","growth"],["scout","growth"],["seo","growth"],["campaign","growth"],["growth","reelmaker"],["reelmaker","checker"],["checker","daaku"],["daaku","you"],["you","ig"],["ig","brain","loop"]];
+const EDGES = [["brain","analyst"],["analyst","growth"],["student","growth"],["watch","growth"],["scout","growth"],["seo","growth"],["campaign","growth"],["growth","voice"],["voice","reelmaker"],["reelmaker","checker"],["checker","daaku"],["daaku","you"],["you","ig"],["you","desk"],["you","threads"],["ig","brain","loop"]];
 function drawEdges() {
   const map = $("#map"); if (!map || !map.offsetWidth) return;
   const box = map.getBoundingClientRect(), pt = (id, side) => { const el = map.querySelector(`[data-node="${id}"]`); if (!el) return null;
@@ -733,9 +743,9 @@ function openSheet(id, keep) {
     const x = R.byId[id]; if (!x) return; const {a, s} = x, now = new Date();
     const cls = {ok: "c-ok", run: "c-run", warn: "c-warn", bad: "c-bad"}[s.st] || "";
     h = head(a.name, s.word, cls) + `<p style="margin:10px 0 4px">${esc(a.job)}</p>`;
-    h += `<div class="kv"><i>Type</i><span>${a.group === "bot" ? "Bot: plain code on a timer, no thinking" : "AI agent: Claude thinks and writes"}</span></div>`;
+    h += `<div class="kv"><i>Type</i><span>${a.kind === "mac" ? "Program on your Mac, no Claude in it" : a.group === "bot" ? "Bot: plain code on a timer, no thinking" : "AI agent: Claude thinks and writes"}</span></div>`;
     if (a.cron) h += `<div class="kv"><i>Runs</i><span>${esc(a.id === "daaku" ? "Every 10 minutes, 6:30 AM to midnight" : a.id === "brain" ? "Every hour" : cronText(a.cron))}</span></div>`;
-    h += `<div class="kv"><i>Last</i><span>${esc(s.busy ? "Working right now" : s.lastRun ? when(s.lastRun) : s.last ? when(s.last.at) : "Not yet")}</span></div>`;
+    h += `<div class="kv"><i>Last</i><span>${esc(s.busy ? "Working right now" : s.lastRun ? when(s.lastRun) : s.last ? when(s.last.at) : a.cron ? "Not yet" : "Nothing recent")}</span></div>`;
     if (s.next) h += `<div class="kv"><i>Next</i><span>${esc(when(s.next))} · in <b class="cd" data-cd="${+s.next}"></b></span></div>`;
     if (s.liveRun) { const job = S.jobs[s.liveRun.id], steps = (job?.steps || []).filter(z => !/^(Post |Complete job)/.test(z.name));
       h += `<div class="sec">Right now</div>` + steps.map(z => `<div class="kv"><i>${z.status === "completed" ? "✓ done" : z.status === "in_progress" ? "● now" : "· next"}</i><span>${esc(stepName(z.name))}</span></div>`).join(""); }
