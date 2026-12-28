@@ -2210,11 +2210,11 @@ posts:
   - id: wed-seekho-saal-ke-75-din-day-story
     when: 2026-12-28 13:30
     type: story
-    title: "Story: Seekho: Saal ke 75 din phone pe, cover with 'Aaj raat 9:30 baje'"
-    media: media/stories/2026-12-30-seekho-saal-ke-75-din-day.jpg
+    title: "Story: Seekho: Saal ke 75 din phone pe, cover with 'Aaj shaam 6:00 baje'"
+    media: media/stories/2026-12-30-seekho-saal-ke-75-din-day-6pm.jpg
 
   - id: wed-seekho-saal-ke-75-din
-    when: 2026-12-28 21:30
+    when: 2026-12-28 18:00
     type: reel
     title: "Reel · Seekho: Saal ke 75 din phone pe (58 s)"
     media: media/reels/2026-12-30-seekho-saal-ke-75-din.mp4
@@ -2255,7 +2255,7 @@ posts:
     first_comment: "Roz ke phone kam karne hain? Bas MS likhiye, hum message karenge. Follow karenge to message seedha inbox mein aayega."
 
   - id: wed-seekho-saal-ke-75-din-teaser-story
-    when: 2026-12-28 21:32
+    when: 2026-12-28 18:02
     type: story
     title: "Video story: Seekho teaser (7 s)"
     media: media/stories/2026-12-30-seekho-saal-ke-75-din-teaser.mp4
@@ -2263,11 +2263,11 @@ posts:
   - id: tue-3d-phone-dooba-aaj-raat-story
     when: 2026-12-29 13:30
     type: story
-    title: "Story: 3D film tonight at 9:30 PM"
-    media: media/stories/2026-12-29-3d-phone-dooba-aaj-raat.jpg
+    title: "Story: 3D film today at 6 PM"
+    media: media/stories/2026-12-29-3d-phone-dooba-aaj-shaam.jpg
 
   - id: tue-3d-phone-dooba
-    when: 2026-12-29 21:30
+    when: 2026-12-29 18:00
     type: reel
     title: "Reel · 3D film: Phone dooba. Kaam nahi. (62 s)"
     media: media/reels/2026-12-29-3d-phone-dooba.mp4
@@ -2308,7 +2308,7 @@ posts:
     first_comment: "Aapke yahan sabse pehle kaun rukega: driver, counter ya godown? Bas MS likhiye. Follow kar lijiye, warna hamara message Requests mein chhup sakta hai."
 
   - id: tue-3d-phone-dooba-teaser-story
-    when: 2026-12-29 21:32
+    when: 2026-12-29 18:02
     type: story
     title: "Video story: 3D film teaser (7 s)"
     media: media/stories/2026-12-29-3d-phone-dooba-teaser.mp4
@@ -2317,11 +2317,11 @@ posts:
   - id: tue-seekho-paanch-ungli-ka-test-day-story
     when: 2026-12-30 13:30
     type: story
-    title: "Story: Seekho: Paanch ungli ka test, cover with 'Aaj raat 9:30 baje'"
-    media: media/stories/2026-12-29-seekho-paanch-ungli-ka-test-day.jpg
+    title: "Story: Seekho: Paanch ungli ka test, cover with 'Aaj shaam 6:00 baje'"
+    media: media/stories/2026-12-29-seekho-paanch-ungli-ka-test-day-6pm.jpg
 
   - id: tue-seekho-paanch-ungli-ka-test
-    when: 2026-12-30 21:30
+    when: 2026-12-30 18:00
     type: reel
     title: "Reel · Seekho: Paanch ungli ka test (56 s)"
     media: media/reels/2026-12-29-seekho-paanch-ungli-ka-test.mp4
@@ -2362,7 +2362,7 @@ posts:
     first_comment: "Kaunsi ungli pehle kholni hai, saath mein dekhte hain. Bas MS likhiye. Follow kar lijiye, warna hamara message Requests mein chhup sakta hai."
 
   - id: tue-seekho-paanch-ungli-ka-test-teaser-story
-    when: 2026-12-30 21:32
+    when: 2026-12-30 18:02
     type: story
     title: "Video story: Seekho teaser (7 s)"
     media: media/stories/2026-12-29-seekho-paanch-ungli-ka-test-teaser.mp4
