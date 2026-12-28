@@ -1,0 +1,33 @@
+name: tidy media page
+# Every night: videos posted more than a day ago leave GitHub (autopost/tidy.py). abhay's copies are on his Mac.
+# Covers stay, and git history keeps every file.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 21 * * *"     # 2:40 AM IST, while the posting bot sleeps
+concurrency:
+  group: autopost             # never at the same moment as the posting bot
+permissions:
+  contents: write
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: python -m autopost.tidy --delete
+      - name: Save
+        run: |
+          git config user.name "autopost"
+          git config user.email "autopost@users.noreply.github.com"
+          git add -A media
+          git diff --cached --quiet && exit 0
+          git commit -qm "autopost: tidy posted videos off the media page"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
