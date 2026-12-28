@@ -885,6 +885,27 @@ igmod.session, tgmod.session = _old_ig, _old_tg
 ok(all(_e) and not any("KEY123" in x for x in _e) and "ConnectionError" in _e[0] and "Malformed" in _e[2],
    "an error message still says what went wrong, but never contains a key")
 
+# ---------------- tidy: posted videos leave the media page (GitHub allows it 1 GB) ----------------
+from autopost import tidy
+tidy.ROOT = _pf.ROOT = Path(tempfile.mkdtemp())
+(tidy.ROOT / "media").mkdir()
+_y = tidy.ROOT / "schedule.yaml"
+_rows = [("old", 20, "a"), ("fresh", 27, "b"), ("held", 20, "c"), ("again", 20, "d"), ("repeat", 30, "d"), ("no_yt", 20, "e"), ("launch", 9, "f")]
+_y.write_text("posts:\n" + "".join(
+    f"  - {{id: {i}, when: 2026-12-{d:02d} 13:30, type: reel, media: media/{f}.mp4, cover: media/{f}.jpg, caption: {i}"
+    + (", youtube: {title: t}" if i == "no_yt" else "") + "}\n" for i, d, f in _rows), encoding="utf-8")
+for _f in "abcdef":
+    (tidy.ROOT / f"media/{_f}.mp4").write_bytes(b"x"); (tidy.ROOT / f"media/{_f}.jpg").write_bytes(b"x")
+_s = State({"posted": {i: {"at": f"2026-12-{d:02d}T13:31:00+05:30"} for i, d, _ in _rows if i not in ("held", "repeat")}, "yt_posted": {}})
+_it = load(_y); _now = datetime(2026, 12, 28, 20, 0, tzinfo=TZ)
+ok(tidy.removable(_it, _s, _now) == ["media/a.mp4"],
+   "tidy takes only old posted videos: not a fresh one, an unposted one, one still scheduled again, one YouTube still lacks, a test film or a cover")
+_s["yt_posted"]["no_yt"] = {"at": "2026-12-20T13:40:00+05:30"}
+ok(tidy.removable(_it, _s, _now) == ["media/a.mp4", "media/e.mp4"], "once YouTube has it too, it can go")
+(tidy.ROOT / "media/a.mp4").unlink(); (tidy.ROOT / "media/c.mp4").unlink()
+_miss = {i: [e for e in r["errors"] if "missing file" in e] for i, r in _pf.check(_it, posted=set(_s["posted"])).items()}
+ok(not _miss.get("old") and _miss["held"], "a tidied video of a posted item is fine, a missing one of an unposted item is an error")
+
 print("\nSample Telegram messages:")
 for k, t in tg.sent:
     if k == "text" and ("<b>Caption</b>" in t and "Reel" in t or "Tomorrow" in t):

@@ -121,7 +121,9 @@ def check(items, now=None, posted=()):
         for f in it.media:
             p = ROOT / f
             if not p.exists():
-                r["errors"].append(f"missing file: {f}"); continue
+                if it.id not in posted:            # posted videos are taken off the page after a few days (tidy.py)
+                    r["errors"].append(f"missing file: {f}")
+                continue
             kind = "carousel" if it.type == "carousel" else it.type
             if f.lower().endswith(VIDEO_EXT):
                 e, w = _video_problems(p, "story" if kind == "story" else ("reel" if kind in ("reel", "short") else "carousel"))

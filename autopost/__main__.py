@@ -121,7 +121,7 @@ def action_test():
             else:
                 print(f"✗ GitHub Pages returned HTTP {r.status_code} for {base}{probe}. Turn on Pages (Settings → Pages → main / root) and wait 2 minutes.")
                 ok = False
-    rep = preflight.check(items)
+    rep = preflight.check(items, posted=set(State.load()["posted"]))
     errs = sum(len(r["errors"]) for r in rep.values())
     print(("✓" if not errs else "✗") + f" Schedule: {len(items)} items, {errs} errors")
     if errs:
