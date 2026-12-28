@@ -3,7 +3,7 @@
    holes() mirrors msbrain/decide.py holes(): an empty box is shown as a hole, never hidden. No data lives in this file. */
 window.Thinking = (() => {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-  const WHO = {watch: "Strategist", growth: "Growth lead", scout: "Tech scout", campaign: "Campaign planner", reelmaker: "Reel Maker", seo: "SEO scout", analyst: "Pattern Analyst", chat: "Claude in chat", abhay: "You"};
+  const WHO = {watch: "Strategist", growth: "Growth lead", scout: "Tech scout", campaign: "Campaign planner", reelmaker: "Reel Maker", seo: "SEO scout", analyst: "Pattern Analyst", student: "Reel student", checker: "Reel checker", desk: "Telegram desk", chat: "Claude in chat", abhay: "You"};
   const OPEN = ["proposed", "running", "waiting"];
   const ST = {proposed: ["Not decided yet", "c-warn"], running: ["Testing now", "c-run"], waiting: ["Waiting for you", "c-clay"],
     worked: ["Worked", "c-ok"], failed: ["Didn't work", "c-bad"], unclear: ["Can't tell", "c-warn"], stopped: ["Stopped", "c-bad"]};
