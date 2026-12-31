@@ -358,7 +358,7 @@
    "hash": "8d87ec886cf18236"
   },
   "thu-dd-laal-dabba-pakdo-teaser-story": {
-   "at": "2026-12-31T14:34:40+05:30",
+   "at": "2026-12-31T14:34:53+05:30",
    "hash": "fc44556ebc66d86b"
   },
   "thu-new-year-eve-wish": {
@@ -2521,13 +2521,16 @@
    "at": "2026-12-12T11:52:31+05:30",
    "hash": "f2b83532239ce065"
   },
+  "thu-dd-laal-dabba-pakdo-teaser-story": {
+   "at": "2026-12-31T14:34:53+05:30",
+   "hash": "fc44556ebc66d86b"
+  },
   "wed-live-story": {
    "at": "2026-12-09T20:16:05+05:30",
    "hash": "e9e67ecbceae6f4b"
   }
  },
  "seen_updates": [
-  849050027,
   849050028,
   849050029,
   849050030,
@@ -2826,7 +2829,8 @@
   849050323,
   849050324,
   849050325,
-  849050326
+  849050326,
+  849050327
  ],
  "talk_at": "2026-12-30T18:13:43+05:30",
  "talk_sent": [
@@ -2851,7 +2855,7 @@
   "out-d849050210-01.json",
   "out-d849050210-02.json"
  ],
- "telegram_offset": 849050326,
+ "telegram_offset": 849050327,
  "token": {},
  "yt_failed": {},
  "yt_posted": {
