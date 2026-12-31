@@ -3050,6 +3050,11 @@
    "url": "https://youtube.com/shorts/tRj1zpcnAMM",
    "video_id": "tRj1zpcnAMM"
   },
+  "thu-dd-laal-dabba-pakdo": {
+   "at": "2026-12-31T14:42:34+05:30",
+   "url": "https://youtube.com/shorts/vta-q-1DsvM",
+   "video_id": "vta-q-1DsvM"
+  },
   "thu-seekho-aaj-ka-rate": {
    "at": "2026-12-17T21:32:19+05:30",
    "url": "https://youtube.com/shorts/hD3AWsj4Pf8",
@@ -3116,9 +3121,5 @@
    "video_id": "x7VwpSwNSQ8"
   }
  },
- "yt_uploading": {
-  "thu-dd-laal-dabba-pakdo": {
-   "at": "2026-12-31T14:42:31+05:30"
-  }
- }
+ "yt_uploading": {}
 }
