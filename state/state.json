@@ -1445,6 +1445,12 @@
    "media_id": "17928722220225887",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4064179356013248897"
   },
+  "thu-new-year-eve-wish": {
+   "at": "2026-12-31T21:30:06+05:30",
+   "late_min": 0,
+   "media_id": "18106662665420085",
+   "permalink": "https://www.instagram.com/stories/modernsolution.in/4064383098153858699"
+  },
   "thu-orders-poll-story": {
    "at": "2026-12-10T13:10:59+05:30",
    "late_min": 10,
@@ -2519,12 +2525,7 @@
    "message_id": 380
   }
  },
- "publishing": {
-  "thu-new-year-eve-wish": {
-   "at": "2026-12-31T21:30:00+05:30",
-   "container": "18114424100041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "fri-seekho-sunday-ki-line": "22d773d3313138d1",
   "fri-seekho-sunday-ki-line-teaser-story": "04e8c8f2361324de",
