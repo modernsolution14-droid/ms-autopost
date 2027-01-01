@@ -988,6 +988,12 @@
    "media_id": "17939357850420687",
    "permalink": "https://www.instagram.com/stories/modernsolution.in/4059797702438730640"
   },
+  "fri-new-year-wish": {
+   "at": "2027-01-01T21:30:05+05:30",
+   "late_min": 0,
+   "media_id": "17919918876575589",
+   "permalink": "https://www.instagram.com/stories/modernsolution.in/4065107827789453828"
+  },
   "fri-question-story": {
    "at": "2026-12-11T13:00:05+05:30",
    "late_min": 0,
@@ -2595,12 +2601,7 @@
    "message_id": 380
   }
  },
- "publishing": {
-  "fri-new-year-wish": {
-   "at": "2027-01-01T21:30:00+05:30",
-   "container": "18114805289041021"
-  }
- },
+ "publishing": {},
  "reminded": {
   "fri-seekho-sunday-ki-line": "22d773d3313138d1",
   "fri-seekho-sunday-ki-line-teaser-story": "04e8c8f2361324de",
