@@ -3025,6 +3025,11 @@
  "token": {},
  "yt_failed": {},
  "yt_posted": {
+  "fri-dd-chhutti-par-malik": {
+   "at": "2027-01-02T13:32:14+05:30",
+   "url": "https://youtube.com/shorts/aP89g2dj7oE",
+   "video_id": "aP89g2dj7oE"
+  },
   "fri-dd-ep1-kal-pakka": {
    "at": "2026-12-11T13:32:15+05:30",
    "url": "https://youtube.com/shorts/o2PS04V1dT0",
@@ -3266,9 +3271,5 @@
    "video_id": "x7VwpSwNSQ8"
   }
  },
- "yt_uploading": {
-  "fri-dd-chhutti-par-malik": {
-   "at": "2027-01-02T13:32:11+05:30"
-  }
- }
+ "yt_uploading": {}
 }
