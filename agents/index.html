@@ -782,6 +782,7 @@ function cronText(c) {
       ? `every ${gap} hours, ${at(day[0])} to ${at(day[day.length - 1])}` : day.map(at).join(", ");
   })();
   const T = t[0].toUpperCase() + t.slice(1);
+  if (/^2(-\d+)?\/2$/.test(dom)) return `Every 2nd day (even dates), ${t}`;
   if (dom !== "*") return `On the ${dom.split(",").map(d => d + "th").join(" and ")} of each month, ${t}`;
   if (dow !== "*") return `Every ${[...field(dow, 0, 6)].map(d => days[d]).join(" and ")}, ${t}`;
   return hours.length === 1 ? "Every day, " + t : T;
